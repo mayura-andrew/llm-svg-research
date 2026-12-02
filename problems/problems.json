@@ -1,0 +1,87 @@
+{
+  "_readme": "Pilot problem bank. Each problem has a DENSE and a PLAIN wording that must contain exactly the same numbers, shapes and unknown. Role names and their descriptions are shown to the model in BOTH wordings, so they must be neutral: never write 'inverted', 'pointing down', 'below', etc. in a role description. 'forbidden' lists strings that count as answer leakage if they appear as text in the SVG. 'checks' drive scripts/auto_check.py. Problems P3-P5 are templates: replace every TODO before Dec 5.",
+  "problems": [
+    {
+      "id": "P1",
+      "topic": "work (pumping)",
+      "source": "Author-written, modelled on the pumping-work problems in OpenStax Calculus Vol. 1, Sec. 6.5. TODO: replace with the exact OpenStax exercise you adapt, or keep and state it is author-written.",
+      "unknown": "the work integral W",
+      "dense": "An inverted pyramid tank is 18 ft tall with a 10 ft square top, filled to a depth of 12 ft. Set up the work integral to pump all the water over the top edge.",
+      "plain": "A tank has the shape of a pyramid with its point at the bottom and its square opening at the top. The tank is 18 ft tall. Each side of the square top is 10 ft long. Water fills the tank to a depth of 12 ft, measured from the point. Set up an integral for the work needed to lift all the water up to the top of the tank.",
+      "language_features": ["inverted (everyday word, technical orientation meaning)", "over the top edge (prepositional phrase hides lift distance)", "filled to a depth (implicit reference point)", "nominalisation: the work integral"],
+      "roles": [
+        {"role": "tank", "describe": "the outline of the tank"},
+        {"role": "water_surface", "describe": "the line showing the surface of the water"},
+        {"role": "water", "describe": "the region filled with water (optional)"}
+      ],
+      "checks": [
+        {"id": "has_tank", "type": "exists", "role": "tank"},
+        {"id": "has_water_surface", "type": "exists", "role": "water_surface"},
+        {"id": "points_down", "type": "narrow_end", "role": "tank", "end": "bottom"},
+        {"id": "water_depth", "type": "level_ratio", "container": "tank", "level": "water_surface", "from": "bottom", "expected": 0.6667, "tol": 0.10},
+        {"id": "tank_shape", "type": "aspect_ratio", "role": "tank", "expected": 0.5556, "tol": 0.15, "required": false},
+        {"id": "labels", "type": "labels_present", "values": ["10", "18", "12"]}
+      ],
+      "forbidden": ["99840", "99,840", "99 840", "1600", "∫", "integral"]
+    },
+    {
+      "id": "P2",
+      "topic": "related rates",
+      "source": "Author-written, modelled on the conical-tank related-rates problems in OpenStax Calculus Vol. 1, Sec. 4.1. TODO: replace with the exact OpenStax exercise you adapt, or keep and state it is author-written.",
+      "unknown": "the rate dh/dt at h = 6 m",
+      "dense": "Water drains from an inverted conical tank with a base radius of 4 m and an altitude of 10 m at a rate of 2 m³/min. How fast is the water level falling when the water is 6 m deep?",
+      "plain": "A tank has the shape of a cone with its point at the bottom. The circle at the top has a radius of 4 m. The tank is 10 m tall. Water flows out of the tank at 2 m³ per minute. How fast does the water level go down when the water is 6 m deep?",
+      "language_features": ["inverted (orientation)", "base radius (base is at the TOP for an inverted cone)", "altitude (technical word for height)", "falling (rate sign hidden in a verb)"],
+      "roles": [
+        {"role": "tank", "describe": "the outline of the tank"},
+        {"role": "water_surface", "describe": "the line showing the surface of the water"},
+        {"role": "water", "describe": "the region filled with water (optional)"}
+      ],
+      "checks": [
+        {"id": "has_tank", "type": "exists", "role": "tank"},
+        {"id": "has_water_surface", "type": "exists", "role": "water_surface"},
+        {"id": "points_down", "type": "narrow_end", "role": "tank", "end": "bottom"},
+        {"id": "water_depth", "type": "level_ratio", "container": "tank", "level": "water_surface", "from": "bottom", "expected": 0.6, "tol": 0.10},
+        {"id": "tank_shape", "type": "aspect_ratio", "role": "tank", "expected": 0.8, "tol": 0.15, "required": false},
+        {"id": "labels", "type": "labels_present", "values": ["4", "10", "6"]}
+      ],
+      "forbidden": ["0.11", "0.110", "0.1105", "0.111", "5/(", "dh/dt ="]
+    },
+    {
+      "id": "P3",
+      "topic": "optimisation (TODO: e.g. open box from a sheet, or fence along a river)",
+      "source": "TODO: OpenStax Calculus Vol. 1, Sec. 4.7 exercise number",
+      "unknown": "TODO",
+      "dense": "TODO",
+      "plain": "TODO",
+      "language_features": ["TODO"],
+      "roles": [{"role": "TODO", "describe": "TODO (neutral wording)"}],
+      "checks": [{"id": "TODO", "type": "exists", "role": "TODO"}],
+      "forbidden": ["TODO: the optimal value(s)"]
+    },
+    {
+      "id": "P4",
+      "topic": "hydrostatic force or volume of revolution (TODO)",
+      "source": "TODO: OpenStax Calculus Vol. 1, Sec. 6.2 or 6.5 exercise number",
+      "unknown": "TODO",
+      "dense": "TODO",
+      "plain": "TODO",
+      "language_features": ["TODO"],
+      "roles": [{"role": "TODO", "describe": "TODO (neutral wording)"}],
+      "checks": [{"id": "TODO", "type": "exists", "role": "TODO"}],
+      "forbidden": ["TODO"]
+    },
+    {
+      "id": "P5",
+      "topic": "algebraic modelling: inverse proportion or rate-distance (TODO)",
+      "source": "TODO: OpenStax College Algebra exercise number",
+      "unknown": "TODO",
+      "dense": "TODO",
+      "plain": "TODO",
+      "language_features": ["TODO"],
+      "roles": [{"role": "TODO", "describe": "TODO (neutral wording)"}],
+      "checks": [{"id": "TODO", "type": "exists", "role": "TODO"}],
+      "forbidden": ["TODO"]
+    }
+  ]
+}

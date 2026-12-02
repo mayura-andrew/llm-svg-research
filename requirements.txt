@@ -1,0 +1,4 @@
+google-genai      # Gemini API (frontier run)
+lxml              # parse SVG
+cairosvg          # render SVG to PNG (needs the Cairo library; use Kaggle/Colab if it will not install)
+svgelements       # geometry of shapes after transforms
