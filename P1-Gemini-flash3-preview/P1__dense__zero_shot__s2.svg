@@ -1,0 +1,48 @@
+<svg viewBox="0 0 450 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Water Region -->
+  <path d="M 220 350 L 140 183.3 L 273.3 183.3 Z" fill="#d1e9ff" data-role="water" />
+  <path d="M 140 183.3 L 273.3 183.3 L 300 156.6 L 166.7 156.6 Z" fill="#a2d2ff" data-role="water" />
+  <path d="M 220 350 L 273.3 183.3 L 300 156.6 Z" fill="#bde0fe" data-role="water" />
+
+  <!-- Water Surface Outline -->
+  <path d="M 140 183.3 L 273.3 183.3 L 300 156.6 L 166.7 156.6 Z" fill="none" stroke="#0077b6" stroke-width="2" data-role="water_surface" />
+
+  <!-- Tank Outline -->
+  <g fill="none" stroke="#333" stroke-width="2" data-role="tank">
+    <!-- Back edges -->
+    <path d="M 140 60 L 340 60 L 220 350 Z" stroke-dasharray="4" />
+    <!-- Front edges -->
+    <path d="M 100 100 L 300 100 L 220 350 Z" />
+    <!-- Connecting top edges -->
+    <line x1="100" y1="100" x2="140" y2="60" />
+    <line x1="300" y1="100" x2="340" y2="60" />
+  </g>
+
+  <!-- Dimension Lines and Labels -->
+  <g font-family="Arial, sans-serif" font-size="14" fill="black">
+    <!-- Total Height 18 ft -->
+    <line x1="60" y1="100" x2="60" y2="350" stroke="black" stroke-width="1" />
+    <line x1="55" y1="100" x2="65" y2="100" stroke="black" stroke-width="1" />
+    <line x1="55" y1="350" x2="65" y2="350" stroke="black" stroke-width="1" />
+    <text x="30" y="235" transform="rotate(-90, 30, 235)">18 ft</text>
+
+    <!-- Water Depth 12 ft -->
+    <line x1="85" y1="183.3" x2="85" y2="350" stroke="black" stroke-width="1" />
+    <line x1="80" y1="183.3" x2="90" y2="183.3" stroke="black" stroke-width="1" />
+    <line x1="80" y1="350" x2="90" y2="350" stroke="black" stroke-width="1" />
+    <text x="75" y="280" transform="rotate(-90, 75, 280)">12 ft</text>
+
+    <!-- Top Width 10 ft -->
+    <line x1="100" y1="115" x2="300" y2="115" stroke="black" stroke-width="1" />
+    <line x1="100" y1="110" x2="100" y2="120" stroke="black" stroke-width="1" />
+    <line x1="300" y1="110" x2="300" y2="120" stroke="black" stroke-width="1" />
+    <text x="185" y="135">10 ft</text>
+    
+    <!-- Top Depth 10 ft (to indicate square) -->
+    <line x1="315" y1="100" x2="355" y2="60" stroke="black" stroke-width="1" />
+    <text x="345" y="95" transform="rotate(-45, 345, 95)">10 ft</text>
+  </g>
+
+  <!-- Surface Label -->
+  <text x="200" y="175" font-family="Arial, sans-serif" font-size="12" fill="#0077b6">Water Surface</text>
+</svg>

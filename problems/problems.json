@@ -1,5 +1,5 @@
 {
-  "_readme": "Pilot problem bank. Each problem has a DENSE and a PLAIN wording that must contain exactly the same numbers, shapes and unknown. Role names and their descriptions are shown to the model in BOTH wordings, so they must be neutral: never write 'inverted', 'pointing down', 'below', etc. in a role description. 'forbidden' lists strings that count as answer leakage if they appear as text in the SVG. 'checks' drive scripts/auto_check.py. Problems P3-P5 are templates: replace every TODO before Dec 5.",
+  "_readme": "Pilot problem bank. Each problem has a DENSE and a PLAIN wording that must contain exactly the same numbers, shapes and unknown. Role names and their descriptions are shown to the model in BOTH wordings, so they must be neutral: never write 'inverted', 'pointing down', 'below', etc. in a role description. 'forbidden' lists strings that count as answer leakage if they appear as text in the SVG. 'checks' drive scripts/auto_check.py. P3-P5 come from named OpenStax exercises; paste the exact OpenStax wording into each 'dense' field (keeping the numbers) before running.",
   "problems": [
     {
       "id": "P1",
@@ -8,21 +8,78 @@
       "unknown": "the work integral W",
       "dense": "An inverted pyramid tank is 18 ft tall with a 10 ft square top, filled to a depth of 12 ft. Set up the work integral to pump all the water over the top edge.",
       "plain": "A tank has the shape of a pyramid with its point at the bottom and its square opening at the top. The tank is 18 ft tall. Each side of the square top is 10 ft long. Water fills the tank to a depth of 12 ft, measured from the point. Set up an integral for the work needed to lift all the water up to the top of the tank.",
-      "language_features": ["inverted (everyday word, technical orientation meaning)", "over the top edge (prepositional phrase hides lift distance)", "filled to a depth (implicit reference point)", "nominalisation: the work integral"],
+      "language_features": [
+        "inverted (everyday word, technical orientation meaning)",
+        "over the top edge (prepositional phrase hides lift distance)",
+        "filled to a depth (implicit reference point)",
+        "nominalisation: the work integral"
+      ],
       "roles": [
-        {"role": "tank", "describe": "the outline of the tank"},
-        {"role": "water_surface", "describe": "the line showing the surface of the water"},
-        {"role": "water", "describe": "the region filled with water (optional)"}
+        {
+          "role": "tank",
+          "describe": "the outline of the tank"
+        },
+        {
+          "role": "water_surface",
+          "describe": "the line showing the surface of the water"
+        },
+        {
+          "role": "water",
+          "describe": "the region filled with water (optional)"
+        }
       ],
       "checks": [
-        {"id": "has_tank", "type": "exists", "role": "tank"},
-        {"id": "has_water_surface", "type": "exists", "role": "water_surface"},
-        {"id": "points_down", "type": "narrow_end", "role": "tank", "end": "bottom"},
-        {"id": "water_depth", "type": "level_ratio", "container": "tank", "level": "water_surface", "from": "bottom", "expected": 0.6667, "tol": 0.10},
-        {"id": "tank_shape", "type": "aspect_ratio", "role": "tank", "expected": 0.5556, "tol": 0.15, "required": false},
-        {"id": "labels", "type": "labels_present", "values": ["10", "18", "12"]}
+        {
+          "id": "has_tank",
+          "type": "exists",
+          "role": "tank"
+        },
+        {
+          "id": "has_water_surface",
+          "type": "exists",
+          "role": "water_surface"
+        },
+        {
+          "id": "points_down",
+          "type": "narrow_end",
+          "role": "tank",
+          "end": "bottom"
+        },
+        {
+          "id": "water_depth",
+          "type": "level_ratio",
+          "container": "tank",
+          "level": "water_surface",
+          "from": "bottom",
+          "expected": 0.6667,
+          "tol": 0.1
+        },
+        {
+          "id": "tank_shape",
+          "type": "aspect_ratio",
+          "role": "tank",
+          "expected": 0.5556,
+          "tol": 0.15,
+          "required": false
+        },
+        {
+          "id": "labels",
+          "type": "labels_present",
+          "values": [
+            "10",
+            "18",
+            "12"
+          ]
+        }
       ],
-      "forbidden": ["99840", "99,840", "99 840", "1600", "∫", "integral"]
+      "forbidden": [
+        "99840",
+        "99,840",
+        "99 840",
+        "1600",
+        "∫",
+        "integral"
+      ]
     },
     {
       "id": "P2",
@@ -31,57 +88,307 @@
       "unknown": "the rate dh/dt at h = 6 m",
       "dense": "Water drains from an inverted conical tank with a base radius of 4 m and an altitude of 10 m at a rate of 2 m³/min. How fast is the water level falling when the water is 6 m deep?",
       "plain": "A tank has the shape of a cone with its point at the bottom. The circle at the top has a radius of 4 m. The tank is 10 m tall. Water flows out of the tank at 2 m³ per minute. How fast does the water level go down when the water is 6 m deep?",
-      "language_features": ["inverted (orientation)", "base radius (base is at the TOP for an inverted cone)", "altitude (technical word for height)", "falling (rate sign hidden in a verb)"],
+      "language_features": [
+        "inverted (orientation)",
+        "base radius (base is at the TOP for an inverted cone)",
+        "altitude (technical word for height)",
+        "falling (rate sign hidden in a verb)"
+      ],
       "roles": [
-        {"role": "tank", "describe": "the outline of the tank"},
-        {"role": "water_surface", "describe": "the line showing the surface of the water"},
-        {"role": "water", "describe": "the region filled with water (optional)"}
+        {
+          "role": "tank",
+          "describe": "the outline of the tank"
+        },
+        {
+          "role": "water_surface",
+          "describe": "the line showing the surface of the water"
+        },
+        {
+          "role": "water",
+          "describe": "the region filled with water (optional)"
+        }
       ],
       "checks": [
-        {"id": "has_tank", "type": "exists", "role": "tank"},
-        {"id": "has_water_surface", "type": "exists", "role": "water_surface"},
-        {"id": "points_down", "type": "narrow_end", "role": "tank", "end": "bottom"},
-        {"id": "water_depth", "type": "level_ratio", "container": "tank", "level": "water_surface", "from": "bottom", "expected": 0.6, "tol": 0.10},
-        {"id": "tank_shape", "type": "aspect_ratio", "role": "tank", "expected": 0.8, "tol": 0.15, "required": false},
-        {"id": "labels", "type": "labels_present", "values": ["4", "10", "6"]}
+        {
+          "id": "has_tank",
+          "type": "exists",
+          "role": "tank"
+        },
+        {
+          "id": "has_water_surface",
+          "type": "exists",
+          "role": "water_surface"
+        },
+        {
+          "id": "points_down",
+          "type": "narrow_end",
+          "role": "tank",
+          "end": "bottom"
+        },
+        {
+          "id": "water_depth",
+          "type": "level_ratio",
+          "container": "tank",
+          "level": "water_surface",
+          "from": "bottom",
+          "expected": 0.6,
+          "tol": 0.1
+        },
+        {
+          "id": "tank_shape",
+          "type": "aspect_ratio",
+          "role": "tank",
+          "expected": 0.8,
+          "tol": 0.15,
+          "required": false
+        },
+        {
+          "id": "labels",
+          "type": "labels_present",
+          "values": [
+            "4",
+            "10",
+            "6"
+          ]
+        }
       ],
-      "forbidden": ["0.11", "0.110", "0.1105", "0.111", "5/(", "dh/dt ="]
+      "forbidden": [
+        "0.11",
+        "0.110",
+        "0.1105",
+        "0.111",
+        "5/(",
+        "dh/dt ="
+      ]
     },
     {
       "id": "P3",
-      "topic": "optimisation (TODO: e.g. open box from a sheet, or fence along a river)",
-      "source": "TODO: OpenStax Calculus Vol. 1, Sec. 4.7 exercise number",
-      "unknown": "TODO",
-      "dense": "TODO",
-      "plain": "TODO",
-      "language_features": ["TODO"],
-      "roles": [{"role": "TODO", "describe": "TODO (neutral wording)"}],
-      "checks": [{"id": "TODO", "type": "exists", "role": "TODO"}],
-      "forbidden": ["TODO: the optimal value(s)"]
+      "topic": "optimisation (wire between two poles)",
+      "source": "OpenStax Calculus Vol. 1, Sec. 4.7, Exercise 322. TODO: paste the exact OpenStax wording into 'dense' (keep the numbers 20, 10, 30).",
+      "unknown": "where to anchor the wire to minimise its total length",
+      "dense": "Two poles, 20 ft and 10 ft tall, stand 30 ft apart. A wire is stretched from the top of one pole to a stake in the ground and then to the top of the other pole. Where should the stake be placed to minimize the length of wire used?",
+      "plain": "Two poles stand straight up on flat ground. One pole is 20 ft tall. The other pole is 10 ft tall. The distance between the two poles is 30 ft. One wire goes from the top of the 20 ft pole down to a point on the ground between the poles, and then up to the top of the 10 ft pole. Where on the ground should that point be so that the wire is as short as possible?",
+      "language_features": [
+        "stretched from ... to ... and then to (path described by prepositions)",
+        "a stake in the ground (implicit: between the poles)",
+        "minimize the length of wire used (nominal goal)"
+      ],
+      "roles": [
+        {
+          "role": "pole_tall",
+          "describe": "the 20 ft pole"
+        },
+        {
+          "role": "pole_short",
+          "describe": "the 10 ft pole"
+        },
+        {
+          "role": "ground",
+          "describe": "the ground line"
+        },
+        {
+          "role": "wire",
+          "describe": "the wire"
+        }
+      ],
+      "checks": [
+        {
+          "id": "has_tall",
+          "type": "exists",
+          "role": "pole_tall"
+        },
+        {
+          "id": "has_short",
+          "type": "exists",
+          "role": "pole_short"
+        },
+        {
+          "id": "has_wire",
+          "type": "exists",
+          "role": "wire"
+        },
+        {
+          "id": "pole_heights",
+          "type": "height_ratio",
+          "a": "pole_tall",
+          "b": "pole_short",
+          "expected": 2.0,
+          "tol": 0.1
+        },
+        {
+          "id": "pole_gap",
+          "type": "gap_ratio",
+          "a": "pole_tall",
+          "b": "pole_short",
+          "ref": "pole_tall",
+          "expected": 1.5,
+          "tol": 0.1
+        },
+        {
+          "id": "labels",
+          "type": "labels_present",
+          "values": [
+            "20",
+            "10",
+            "30"
+          ]
+        }
+      ],
+      "forbidden": [
+        "42.4",
+        "42.43",
+        "30√2",
+        "30 √2",
+        "x = 20",
+        "x=20"
+      ]
     },
     {
       "id": "P4",
-      "topic": "hydrostatic force or volume of revolution (TODO)",
-      "source": "TODO: OpenStax Calculus Vol. 1, Sec. 6.2 or 6.5 exercise number",
-      "unknown": "TODO",
-      "dense": "TODO",
-      "plain": "TODO",
-      "language_features": ["TODO"],
-      "roles": [{"role": "TODO", "describe": "TODO (neutral wording)"}],
-      "checks": [{"id": "TODO", "type": "exists", "role": "TODO"}],
-      "forbidden": ["TODO"]
+      "topic": "hydrostatic force (trough end)",
+      "source": "OpenStax Calculus Vol. 1, Sec. 6.5, Checkpoint 6.27. TODO: paste the exact OpenStax wording into 'dense' (keep the numbers 12, 6, 4).",
+      "unknown": "the force of the water on one end of the trough",
+      "dense": "A water trough 12 m long has ends shaped like inverted isosceles triangles, with base 6 m and height 4 m. Find the force on one end of the trough if the trough is full of water.",
+      "plain": "A long tank for water is 12 m long. Each end of the tank is a triangle with two equal sides. The triangle has its point at the bottom and its 6 m long side at the top. The triangle is 4 m tall. The tank is filled with water right up to the top. Find the force that the water pushes on one end of the tank.",
+      "language_features": [
+        "inverted (orientation)",
+        "isosceles (technical shape word)",
+        "base (here at the TOP because the triangle is inverted)",
+        "full of water (implicit level)"
+      ],
+      "roles": [
+        {
+          "role": "trough_end",
+          "describe": "the outline of one end of the trough"
+        },
+        {
+          "role": "water_surface",
+          "describe": "the line showing the surface of the water"
+        },
+        {
+          "role": "water",
+          "describe": "the region filled with water (optional)"
+        }
+      ],
+      "checks": [
+        {
+          "id": "has_end",
+          "type": "exists",
+          "role": "trough_end"
+        },
+        {
+          "id": "has_water_surface",
+          "type": "exists",
+          "role": "water_surface"
+        },
+        {
+          "id": "points_down",
+          "type": "narrow_end",
+          "role": "trough_end",
+          "end": "bottom"
+        },
+        {
+          "id": "full",
+          "type": "level_ratio",
+          "container": "trough_end",
+          "level": "water_surface",
+          "from": "bottom",
+          "expected": 1.0,
+          "tol": 0.1
+        },
+        {
+          "id": "end_shape",
+          "type": "aspect_ratio",
+          "role": "trough_end",
+          "expected": 1.5,
+          "tol": 0.15,
+          "required": false
+        },
+        {
+          "id": "labels",
+          "type": "labels_present",
+          "values": [
+            "6",
+            "4"
+          ]
+        }
+      ],
+      "forbidden": [
+        "156800",
+        "156,800",
+        "156 800",
+        "1.568",
+        "∫",
+        "integral"
+      ]
     },
     {
       "id": "P5",
-      "topic": "algebraic modelling: inverse proportion or rate-distance (TODO)",
-      "source": "TODO: OpenStax College Algebra exercise number",
-      "unknown": "TODO",
-      "dense": "TODO",
-      "plain": "TODO",
-      "language_features": ["TODO"],
-      "roles": [{"role": "TODO", "describe": "TODO (neutral wording)"}],
-      "checks": [{"id": "TODO", "type": "exists", "role": "TODO"}],
-      "forbidden": ["TODO"]
+      "topic": "related rates (sliding ladder)",
+      "source": "OpenStax Calculus Vol. 1, Sec. 4.1, Exercise 5. TODO: paste the exact OpenStax wording into 'dense' (keep the numbers 10, 2, 5).",
+      "unknown": "the speed of the bottom of the ladder when it is 5 ft from the wall",
+      "dense": "A 10-ft ladder is leaning against a wall. If the top of the ladder slides down the wall at a rate of 2 ft/sec, how fast is the bottom moving along the ground when the bottom of the ladder is 5 ft from the wall?",
+      "plain": "A ladder is 10 ft long. Its bottom stands on flat ground and its top rests on a straight, upright wall. The top of the ladder moves down the wall at 2 ft each second, so the bottom moves away from the wall. How fast is the bottom moving when it is 5 ft from the wall?",
+      "language_features": [
+        "leaning against (implicit right angle)",
+        "slides down ... at a rate of (rate in a verb phrase)",
+        "moving along the ground (direction implied)"
+      ],
+      "roles": [
+        {
+          "role": "wall",
+          "describe": "the wall"
+        },
+        {
+          "role": "ground",
+          "describe": "the ground line"
+        },
+        {
+          "role": "ladder",
+          "describe": "the ladder"
+        }
+      ],
+      "checks": [
+        {
+          "id": "has_wall",
+          "type": "exists",
+          "role": "wall"
+        },
+        {
+          "id": "has_ground",
+          "type": "exists",
+          "role": "ground"
+        },
+        {
+          "id": "has_ladder",
+          "type": "exists",
+          "role": "ladder"
+        },
+        {
+          "id": "ladder_angle",
+          "type": "aspect_ratio",
+          "role": "ladder",
+          "expected": 0.5774,
+          "tol": 0.12
+        },
+        {
+          "id": "labels",
+          "type": "labels_present",
+          "values": [
+            "10",
+            "5"
+          ]
+        }
+      ],
+      "forbidden": [
+        "3.46",
+        "3.464",
+        "2√3",
+        "2 √3",
+        "8.66",
+        "5√3",
+        "√75"
+      ]
     }
   ]
 }

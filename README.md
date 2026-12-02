@@ -1,8 +1,12 @@
-# Pilot study kit: does problem wording change LLM-drawn SVG diagrams?
+# Pilot study: does problem wording change LLM-drawn SVG diagrams?
 
-This kit runs the December pilot end to end: problem pairs → prompts → two models →
-validation and rendering → blind hand scoring → automatic checks → results and poster numbers.
-Every script has been tested on made-up outputs; none of the numbers it will give you exist yet.
+Students struggle with densely worded maths problems. This pilot asks whether large language
+models do too: given the same problem in **dense** and **plain** wording, does the diagram the
+model draws (as SVG) come out geometrically correct less often for the dense one?
+
+The repo runs the whole pilot: problem pairs → prompts → two models (Gemini through the API,
+one open-weight model on a Colab GPU) → validation and rendering → blind hand scoring →
+automatic checks → results and poster numbers.
 
 ## 1. What the pilot is for
 
@@ -16,42 +20,91 @@ A pilot answers practical questions, not the research question:
 With 30 outputs per cell, **do not claim statistical significance**. Report percentages, 95%
 intervals and the paired counts. A null result is still a result: report it.
 
-## 2. Design (freeze this)
+## 2. Design (frozen in `decisions.md`)
 
 | Factor | Levels |
 |---|---|
-| Problems | 5 (P1-P5) |
+| Problems | 5 (P1-P5, OpenStax Calculus Vol. 1) |
 | Wording | dense, plain (same numbers, shapes and unknown) |
 | Prompt | zero-shot, planning chain-of-thought |
-| Model | 1 frontier (Gemini API), 1 open-weight (Kaggle) |
+| Model | 1 frontier (Gemini, API), 1 open-weight (7-9B instruct, Colab T4 GPU, 4-bit) |
 | Samples | 3 per condition, temperature 0.7, seed fixed from the job ID |
 
 5 × 2 × 2 × 3 = **60 outputs per model, 120 in total.**
 
-**Primary outcome:** `geometric_correct`, your blind hand score (definition in section 5).
-**Secondary:** valid SVG rate, answer leakage, error codes, agreement between the script and you.
+**Hypotheses.** H1: `geometric_correct` is lower for dense than for plain wording.
+H2: the gap is smaller under the planning prompt.
 
-## 3. Before you run anything: write `decisions.md` (Dec 6)
+**Primary outcome:** `geometric_correct`, your blind hand score (section 6).
+**Secondary:** valid SVG rate, cut-off rate, answer leakage, error codes, agreement between the script and you.
 
-Write half a page and commit it to your repo **before** the first model call. It protects you from
-fitting the story to the results afterwards.
+| Problem | Topic | Roles the model must tag |
+|---|---|---|
+| P1 | work to pump water out of a pyramid tank | tank, water_surface, water |
+| P2 | related rates, draining cone | tank, water_surface, water |
+| P3 | optimisation, wire between two poles | pole_tall, pole_short, ground, wire |
+| P4 | hydrostatic force on a trough end | trough_end, water_surface, water |
+| P5 | related rates, sliding ladder | wall, ground, ladder |
 
-- H1: geometric_correct is lower for dense than for plain wording.
-- H2: the gap is smaller under the planning prompt.
-- Primary outcome and its definition (section 5).
-- The exact model IDs, temperature, prompts (file hashes), and the rule that prompts do not change after today.
-- "I will report all four cells and the paired counts whatever they show."
+## 3. Models
 
-## 4. Day by day (matches the Sprint plan tab)
+| Tier | Model | Script | Output file |
+|---|---|---|---|
+| Frontier | a pinned, non-preview Gemini id from `--list-models` | `scripts/run_gemini.py` | `outputs/gemini__<id>.jsonl` |
+| Open-weight | a 7-9B instruct model from Hugging Face, 4-bit on a 16 GB T4 | `scripts/run_open_weight.py` | `outputs/open__<id>.jsonl` |
 
-**Dec 3: choose problems.** Keep P1 and P2 or replace them with OpenStax exercises of the same
-type. Fill P3-P5 in `problems/problems.json`: optimisation, hydrostatic force or volume, and one
-algebraic-modelling problem. Pick problems whose set-up has a clear picture with checkable
-proportions and orientation.
+- Never use `-latest` aliases or `preview` models: they change underneath you.
+- Both scripts build prompts and job IDs from `scripts/common.py`, so the two models see identical prompts.
+- Gemini's thinking level stays at its default; record it in `decisions.md`. Thinking tokens count
+  against the output limit, so `run_gemini.py` uses `MAX_TOKENS = 32768`.
+- Every reply records `truncated` (and, for Gemini, `finish_reason` and `thinking_tokens`).
+  **A cut-off reply is a failed output:** report how many there were; do not re-run them.
+- The open-weight model is loaded in 4-bit because a 7-9B model in float16 does not fit one T4.
+  Report this in the methods.
 
-**Dec 4: plain rewrites and ground truth.** Rules for a plain rewrite (in the spirit of Abedi & Lord, 2001):
+`P1-Gemini-flash3-preview/` holds the Dec 2 pipeline test with `gemini-3-flash-preview`. It is
+**not pilot data**: preview model, and half its replies were cut off at the old 8192-token limit.
 
-1. Keep every number, unit, shape and the unknown identical. The script checks the numbers.
+## 4. Running the experiment
+
+Everything that calls a model runs from `colab_pilot.ipynb` on a Colab server (from VS Code:
+**Select Kernel → Colab → New Colab Server**, GPU T4 for step E4). Each step checks the one before
+it, so a problem is caught when it is cheapest to fix.
+
+| # | Step | Command | Calls | Stop and fix if... |
+|---|---|---|---|---|
+| E0 | Pair check | `python scripts/check_pairs.py` | 0 | any pair shows `numbers match False` |
+| E1 | Gemini, one problem | `python scripts/run_gemini.py --model <id> --only P1` | 12 | no `<svg>`, or any reply `CUT OFF` |
+| E2 | Look at it | `python scripts/validate_render.py`, open a few PNGs | 0 | renders blank or off-canvas, data-role tags missing |
+| E3 | Gemini, full | `python scripts/run_gemini.py --model <id>` | 60 | more than 10% errors |
+| E4 | Open-weight, P1 then full | `python scripts/run_open_weight.py --model <hf-id> --4bit [--only P1]` | 12 + 48 | no GPU, more than 10% errors |
+| E5 | Render all | `python scripts/validate_render.py` | 0 | parse failures you did not expect |
+| E6 | Blind scoring | `python scripts/make_scoring_sheet.py`, then score by hand | 0 | unscored rows remain |
+| E7 | Auto-check and analyse | `python scripts/auto_check.py`, `python scripts/analyze.py` | 0 | |
+
+**Before E1:**
+1. Paste the exact OpenStax wording into the `dense` field of P3-P5 (each problem's `source`
+   names the exercise), keep the numbers identical, and run E0 again.
+2. Fill in and commit `decisions.md`. Do not change prompts or problems after that. If E2 shows
+   the prompt is broken, fix it, note the change in `decisions.md`, and start again from E1.
+
+**After every long step:** run the notebook's last cell (section 6). The Colab machine forgets
+everything when it disconnects; the cell commits `outputs/ renders/ scoring/ results/` and pushes
+them to GitHub. Then `git pull` on your laptop.
+
+**E5-E7 details.** `validate_render.py` writes PNGs named by random blind IDs to `renders/`.
+**Do not open `scoring/blind_key.csv`.** Score every row of `scoring/scoring_sheet.csv` with the
+rubric in section 6, looking only at `renders/<blind_id>.png` and the problem text. Run
+`auto_check.py` only after every row is scored, so its verdicts cannot influence yours. Then
+`analyze.py` un-blinds and writes `results/pilot_summary.md` and `results/poster_numbers.tex`
+(paste it into the poster's PILOT RESULTS section and switch `\pilotreadytrue`). For the poster's
+case study, choose a pair with the same problem, model, prompt and sample number, dense vs plain.
+
+## 5. Writing the problem pairs
+
+Rules for a plain rewrite (in the spirit of Abedi & Lord, 2001):
+
+1. Keep every number, unit, shape and the unknown identical. `check_pairs.py` checks the numbers.
 2. One fact per sentence; short sentences.
 3. Replace everyday words used in a technical sense ("inverted", "altitude", "falling") with plain
    descriptions. Keep real mathematical terms (radius, rate) that students must learn.
@@ -59,65 +112,15 @@ proportions and orientation.
 5. Active verbs instead of nominalisations ("the work integral" becomes "an integral for the work").
 6. Put the question last.
 
-Then fill each problem's ground truth:
+Each problem's ground truth in `problems/problems.json`:
 - `roles`: the objects the model must tag. **Descriptions must be neutral** ("the outline of the
   tank", never "the inverted tank"); they are shown with both wordings.
-- `checks`: what the script verifies (see the top of `scripts/auto_check.py` for check types).
+- `checks`: what `auto_check.py` verifies (check types are listed at the top of that script).
 - `forbidden`: the answer and anything that gives it away (for "set up the integral", the integral itself).
 
-**Dec 5: check the pairs.**
-```
-python scripts/check_pairs.py
-```
-Every pair must show `numbers match True`, and the plain wording should have the lower
-Flesch-Kincaid grade. Send the pairs to a colleague to confirm each one is mathematically identical.
-Create your GitHub repo with this kit in it.
+Have a colleague confirm each pair is mathematically identical.
 
-**Dec 6: freeze the prompts.** Paste one P1 prompt by hand into Google AI Studio for each regime.
-Fix only wording that is plainly broken, then freeze `prompts/`. Write `decisions.md`.
-
-**Dec 7: first frontier test.**
-```
-pip install -r requirements.txt
-python scripts/run_gemini.py --list-models
-python scripts/run_gemini.py --model <exact-id> --only P1
-```
-Check `outputs/frontier.jsonl`: 12 records for P1, each with an `svg`.
-
-**Dec 8: full frontier run, then Kaggle.**
-```
-python scripts/run_gemini.py --model <exact-id>
-```
-It resumes where it stopped. Then set up `kaggle/run_open_weight_kaggle.py` (instructions inside) and test it with `ONLY = "P1"`.
-
-**Dec 9: open-weight run.** Set `ONLY = None`, run, download `open_weight.jsonl` into `outputs/`.
-
-**Dec 10: validate and render.**
-```
-python scripts/validate_render.py
-```
-This writes PNGs named by random IDs to `renders/`. **Do not open `scoring/blind_key.csv`.**
-
-**Dec 11-12: blind hand scoring.**
-```
-python scripts/make_scoring_sheet.py
-```
-Score every row in `scoring/scoring_sheet.csv` with the rubric below, looking only at
-`renders/<blind_id>.png` and the problem (P1-P5). When **all** rows are scored, run
-```
-python scripts/auto_check.py
-```
-Run it after scoring, so its verdicts cannot influence yours.
-
-**Dec 13: un-blind and analyse.**
-```
-python scripts/analyze.py
-```
-Read `results/pilot_summary.md`, then paste `results/poster_numbers.tex` into the poster's
-PILOT RESULTS section and switch `\pilotreadytrue`. Choose the case-study pair: the same problem,
-model, prompt and sample number, dense vs plain.
-
-## 5. Scoring rubric (1 = yes, 0 = no)
+## 6. Scoring rubric (1 = yes, 0 = no)
 
 | Column | Score 1 when |
 |---|---|
@@ -129,9 +132,9 @@ model, prompt and sample number, dense vs plain.
 | `answer_leak` | The drawing shows the unknown's value, the formula or integral the student is asked for, or any value that must be calculated. |
 | **`geometric_correct`** | **entities_ok AND orientation_ok AND proportions_ok AND labels_ok.** Leakage is scored separately. |
 
-An output that did not render scores 0 everywhere and gets error code E7.
+An output that did not render, or was cut off, scores 0 everywhere and gets error code E7.
 
-## 6. Error codes (start of your taxonomy)
+## 7. Error codes (start of your taxonomy)
 
 | Code | Error |
 |---|---|
@@ -148,35 +151,42 @@ An output that did not render scores 0 everywhere and gets error code E7.
 
 Several codes can apply to one output (`E1;E4`). If you need a new code, add it here with a one-line definition before you use it.
 
-## 7. Keeping the pilot honest
+## 8. Keeping the pilot honest
 
 - Never open `blind_key.csv` before every row is scored.
-- Never change prompts or problems after Dec 6. If you must, rerun everything and note it in `decisions.md`.
+- Never change prompts or problems after `decisions.md` is committed. If you must, rerun everything and note it there.
 - Never delete outputs or failed runs; errors are data.
-- Do not re-prompt a model that produced a broken SVG. Re-prompting is the render-and-repair baseline for the full study, not part of the pilot.
+- Do not re-prompt a model that produced a broken or cut-off SVG. Re-prompting is the render-and-repair baseline for the full study, not part of the pilot.
 - **Known trade-off:** giving the model role names makes automatic checking possible, but it also hands the model part of the structure in both wordings, which may shrink the wording gap. Mention this in the limitations.
 
-## 8. When something goes wrong
+## 9. When something goes wrong
 
 | Problem | Fix |
 |---|---|
-| Gemini 429 / quota errors | Raise `--sleep`; spread the run over two mornings. It resumes automatically. |
-| Kaggle out of memory | Choose a smaller model, or load in 4-bit and report that you did. |
-| `cairosvg` will not install | Run `validate_render.py` in Kaggle or Colab; it still writes the `.svg` files locally. |
+| Gemini 429 / quota errors | Raise `--sleep`; spread the run over two days. It resumes automatically. |
+| Gemini replies `CUT OFF` | Do not re-run them. Note the count; if it is more than a few, raise `MAX_TOKENS` before the full run and record it in `decisions.md`. |
+| `No GPU found` | Connect to a new Colab server with a T4 GPU. Free GPUs are not always available; try later. |
+| GPU out of memory | Use `--4bit`, or choose a smaller model, and report it. |
+| `git push` asks for a username | Store a GitHub token with *Contents: read and write* in Colab Secrets as `GITHUB_TOKEN`; the notebook's last cell uses it. |
+| `cairosvg` will not install locally | Run `validate_render.py` on Colab; it still writes the `.svg` files. |
 | Model wraps the SVG in markdown fences | `extract_svg` already finds the `<svg>…</svg>` block inside any text. |
 | Auto-check disagrees with you | Look at the drawing again. Neither is automatically right; note the cases for the full study. |
 
 ## Folder layout
 
 ```
-problems/problems.json      problem pairs, roles, checks, forbidden strings
-prompts/                    zero_shot.txt, planning_cot.txt  (frozen after Dec 6)
-scripts/check_pairs.py      Dec 5   numbers match, readability, neutral roles
-scripts/run_gemini.py       Dec 7-8 frontier run (resumable)
-kaggle/run_open_weight_kaggle.py   Dec 8-9 open-weight run
-scripts/validate_render.py  Dec 10  parse, render, blind IDs
-scripts/make_scoring_sheet.py      Dec 11  blind scoring sheet
-scripts/auto_check.py       Dec 12  geometry and leakage checks (after hand scoring)
-scripts/analyze.py          Dec 13  tables, paired counts, poster numbers
+decisions.md                 pre-registration: hypotheses, models, settings (commit before E1)
+colab_pilot.ipynb            runs every step on a Colab server
+problems/problems.json       problem pairs, roles, checks, forbidden strings
+prompts/                     zero_shot.txt, planning_cot.txt (frozen)
+scripts/common.py            shared: problems, prompts, job list, SVG extraction
+scripts/check_pairs.py       E0  numbers match, readability, neutral roles
+scripts/run_gemini.py        E1, E3  Gemini run (resumable)
+scripts/run_open_weight.py   E4  open-weight run on a GPU (resumable)
+scripts/validate_render.py   E2, E5  parse, render, blind IDs
+scripts/make_scoring_sheet.py  E6  blind scoring sheet
+scripts/auto_check.py        E7  geometry and leakage checks (after hand scoring)
+scripts/analyze.py           E7  tables, paired counts, poster numbers
 outputs/ renders/ scoring/ results/   filled by the scripts
+P1-Gemini-flash3-preview/    Dec 2 pipeline test (not pilot data)
 ```

@@ -15,6 +15,9 @@ Check types (set per problem in problems.json):
                   container's height (e.g. 12 ft of water in an 18 ft tank = 0.667)
   aspect_ratio    width / height of a shape's bounding box (2D cross-sections only)
   labels_present  every given number appears as text in the SVG
+  height_ratio    height of role a / height of role b (e.g. a 20 ft pole vs a 10 ft pole = 2)
+  gap_ratio       horizontal distance between the centres of roles a and b, divided by the
+                  height of role ref (e.g. poles 30 ft apart, tall pole 20 ft = 1.5)
 Leakage: any 'forbidden' string appears as text in the SVG.
 
 A check is 'NA' when the role it needs is missing; required checks that are NA count as failed.
@@ -92,6 +95,28 @@ def run_check(chk, roles, text):
     if t == "labels_present":
         missing = [v for v in chk["values"] if not has_number(text, v)]
         return not missing, f"missing {missing}" if missing else ""
+    if t in ("height_ratio", "gap_ratio"):
+        boxes = {}
+        for key in ("a", "b", "ref"):
+            if key in chk:
+                p = points_of(roles.get(chk[key], []))
+                if len(p) < 2:
+                    return None, f"role {chk[key]} missing or empty"
+                boxes[key] = bbox(p)
+        if t == "height_ratio":
+            ha = boxes["a"][3] - boxes["a"][1]
+            hb = boxes["b"][3] - boxes["b"][1]
+            if hb <= 0:
+                return None, "degenerate shape"
+            obs = ha / hb
+        else:
+            ca = (boxes["a"][0] + boxes["a"][2]) / 2
+            cb = (boxes["b"][0] + boxes["b"][2]) / 2
+            href = boxes["ref"][3] - boxes["ref"][1]
+            if href <= 0:
+                return None, "degenerate shape"
+            obs = abs(ca - cb) / href
+        return abs(obs - chk["expected"]) / chk["expected"] <= chk["tol"], f"observed {obs:.3f}"
     pts = points_of(roles.get(chk.get("role") or chk.get("container"), []))
     if len(pts) < 3:
         return None, "role missing or empty"

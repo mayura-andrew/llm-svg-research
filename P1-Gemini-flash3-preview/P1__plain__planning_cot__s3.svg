@@ -1,0 +1,31 @@
+<svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+  <!-- Water Region -->
+  <polygon data-role="water" points="116.67,110 183.33,110 150,230" fill="#B0E0E6" />
+  
+  <!-- Tank Outline -->
+  <polygon data-role="tank" points="100,50 200,50 150,230" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface Line -->
+  <line data-role="water_surface" x1="116.67" y1="110" x2="183.33" y2="110" stroke="#0000FF" stroke-width="2" />
+
+  <!-- Dimension: Top Width (10 ft) -->
+  <line x1="100" y1="35" x2="200" y2="35" stroke="black" stroke-width="1" />
+  <line x1="100" y1="30" x2="100" y2="40" stroke="black" stroke-width="1" />
+  <line x1="200" y1="30" x2="200" y2="40" stroke="black" stroke-width="1" />
+  <text x="150" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">10 ft side</text>
+
+  <!-- Dimension: Total Height (18 ft) -->
+  <line x1="230" y1="50" x2="230" y2="230" stroke="black" stroke-width="1" />
+  <line x1="225" y1="50" x2="235" y2="50" stroke="black" stroke-width="1" />
+  <line x1="225" y1="230" x2="235" y2="230" stroke="black" stroke-width="1" />
+  <text x="250" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" transform="rotate(-90, 250, 140)">18 ft total</text>
+
+  <!-- Dimension: Water Depth (12 ft) -->
+  <line x1="70" y1="110" x2="70" y2="230" stroke="black" stroke-width="1" />
+  <line x1="65" y1="110" x2="75" y2="110" stroke="black" stroke-width="1" />
+  <line x1="65" y1="230" x2="75" y2="230" stroke="black" stroke-width="1" />
+  <text x="50" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" transform="rotate(-90, 50, 170)">12 ft depth</text>
+
+  <!-- Labels for clarity -->
+  <text x="150" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">Bottom Point</text>
+</svg>

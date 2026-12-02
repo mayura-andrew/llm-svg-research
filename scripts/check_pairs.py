@@ -10,7 +10,6 @@ Usage:  python scripts/check_pairs.py
 """
 import re
 import sys
-from collections import Counter
 
 from common import load_problems
 
@@ -19,7 +18,8 @@ GIVEAWAY = ["invert", "upside", "point down", "pointing down", "below", "above",
 
 
 def numbers(text):
-    return Counter(re.findall(r"\d+(?:\.\d+)?", text))
+    """The set of distinct numbers in a text (repeating a given number is fine)."""
+    return set(re.findall(r"\d+(?:\.\d+)?", text))
 
 
 def syllables(word):
@@ -61,7 +61,7 @@ for p in load_problems():
     print(f"{p['id']:4} {str(same):14} {fkd:9.1f} {fkp:9.1f} "
           f"{mean_sentence_len(p['dense']):10.1f} {mean_sentence_len(p['plain']):10.1f}")
     if not same:
-        print(f"     numbers differ: dense={dict(nd)} plain={dict(npl)}")
+        print(f"     numbers differ: only in dense {sorted(nd - npl)}, only in plain {sorted(npl - nd)}")
     for r in p["roles"]:
         hits = [g for g in GIVEAWAY if g in r["describe"].lower()]
         if hits:

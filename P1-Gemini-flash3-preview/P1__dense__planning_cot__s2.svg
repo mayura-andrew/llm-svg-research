@@ -1,0 +1,40 @@
+<svg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definitions for arrows -->
+  <defs>
+    <marker id="arrowhead" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#000" />
+    </marker>
+  </defs>
+
+  <!-- Water Region -->
+  <polygon data-role="water" points="125,220 91.67,100 158.33,100" fill="#add8e6" />
+
+  <!-- Tank Outline -->
+  <polygon data-role="tank" points="125,220 75,40 175,40" fill="none" stroke="#333" stroke-width="2" />
+
+  <!-- Water Surface Line -->
+  <line data-role="water_surface" x1="91.67" y1="100" x2="158.33" y2="100" stroke="#0077be" stroke-width="2" />
+
+  <!-- Dimension Lines and Labels -->
+  
+  <!-- Tank Height: 18 ft -->
+  <line x1="200" y1="40" x2="200" y2="220" stroke="#000" stroke-width="1" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)" />
+  <text x="205" y="135" font-family="Arial, sans-serif" font-size="12">18 ft</text>
+
+  <!-- Top Width: 10 ft -->
+  <line x1="75" y1="25" x2="175" y2="25" stroke="#000" stroke-width="1" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)" />
+  <text x="115" y="20" font-family="Arial, sans-serif" font-size="12">10 ft</text>
+
+  <!-- Water Depth: 12 ft -->
+  <line x1="50" y1="100" x2="50" y2="220" stroke="#000" stroke-width="1" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)" />
+  <text x="15" y="165" font-family="Arial, sans-serif" font-size="12">12 ft</text>
+
+  <!-- Helper dashed lines for dimensions -->
+  <line x1="75" y1="40" x2="75" y2="20" stroke="#999" stroke-dasharray="4" />
+  <line x1="175" y1="40" x2="175" y2="20" stroke="#999" stroke-dasharray="4" />
+  <line x1="175" y1="40" x2="205" y2="40" stroke="#999" stroke-dasharray="4" />
+  <line x1="125" y1="220" x2="205" y2="220" stroke="#999" stroke-dasharray="4" />
+  <line x1="91.67" y1="100" x2="45" y2="100" stroke="#999" stroke-dasharray="4" />
+  <line x1="125" y1="220" x2="45" y2="220" stroke="#999" stroke-dasharray="4" />
+
+</svg>
