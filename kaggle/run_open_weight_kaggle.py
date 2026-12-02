@@ -75,13 +75,15 @@ for p in problems:
                        "sample": s, "model": MODEL_ID, "temperature": TEMPERATURE, "seed": seed,
                        "prompt_sha": sha(prompt), "time": dt.datetime.utcnow().isoformat()}
                 try:
-                    ids = tok.apply_chat_template([{"role": "user", "content": prompt}],
-                                                  add_generation_prompt=True, return_tensors="pt").to(model.device)
+                    # return_dict=True gives the same shape on transformers 4.x and 5.x
+                    inputs = tok.apply_chat_template([{"role": "user", "content": prompt}],
+                                                     add_generation_prompt=True, return_tensors="pt",
+                                                     return_dict=True).to(model.device)
                     with torch.no_grad():
-                        out = model.generate(ids, max_new_tokens=MAX_NEW, do_sample=True,
+                        out = model.generate(**inputs, max_new_tokens=MAX_NEW, do_sample=True,
                                              temperature=TEMPERATURE, top_p=TOP_P,
                                              pad_token_id=tok.eos_token_id)
-                    text = tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True)
+                    text = tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
                     rec.update(raw=text, svg=extract_svg(text), error=None)
                 except Exception as e:
                     rec.update(raw=None, svg=None, error=f"{type(e).__name__}: {e}")
