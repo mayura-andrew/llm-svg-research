@@ -18,6 +18,9 @@ Prompts, job ids, temperature and sample count come from common.py, exactly as i
 Each model writes to its own file: outputs/open__<model>.jsonl. Every reply is appended straight
 away, so a dropped session loses at most the call in progress; re-running skips jobs that already succeeded.
 
+Qwen3 / Qwen3.5 think before answering by default: use --no-thinking so the thinking does not use up
+the token limit (Gemma 4 does not think by default).
+
 A 7-9B model in float16 does not fit one 16 GB T4: use --4bit there and report it in the methods.
 """
 import argparse
@@ -57,6 +60,8 @@ def main():
     ap.add_argument("--shard", help="K/N: run every N-th prompt starting at the K-th, e.g. 1/2")
     ap.add_argument("--per-prompt", action="store_true",
                     help="generate a prompt's remaining samples in one call (faster; seed per prompt)")
+    ap.add_argument("--no-thinking", action="store_true",
+                    help="pass enable_thinking=False to the chat template (Qwen3/3.5 think by default)")
     ap.add_argument("--4bit", dest="load_4bit", action="store_true", help="load in 4-bit (16 GB GPUs)")
     args = ap.parse_args()
 
@@ -99,12 +104,14 @@ def main():
     pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     stop_ids = {t for t in eos | {pad_id} if t is not None}
 
+    template_kwargs = {"enable_thinking": False} if args.no_thinking else {}
+
     def generate(prompt, n, seed):
         """n sampled replies to one prompt, in one call. Returns [(text, n_new_tokens, truncated)], input length."""
         torch.manual_seed(seed)
         # return_dict=True gives the same result on transformers 4.x and 5.x
         inputs = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True,
-                                         return_tensors="pt", return_dict=True).to(model.device)
+                                         return_tensors="pt", return_dict=True, **template_kwargs).to(model.device)
         n_in = int(inputs["input_ids"].shape[1])
         with torch.no_grad():
             out = model.generate(**inputs, max_new_tokens=MAX_NEW, do_sample=True, temperature=TEMPERATURE,
@@ -120,7 +127,8 @@ def main():
     def base_record(job, seed, scope, batch):
         return {**{k: job[k] for k in ("job_id", "problem_id", "variant", "regime", "sample")},
                 "model": args.model, "temperature": TEMPERATURE, "top_p": TOP_P, "seed": seed,
-                "seed_scope": scope, "batch_size": batch, "load_4bit": args.load_4bit, "gpu": gpu,
+                "seed_scope": scope, "batch_size": batch, "load_4bit": args.load_4bit,
+                "thinking": not args.no_thinking, "gpu": gpu,
                 "shard": args.shard, "prompt_sha": sha(job["prompt"]),
                 "time": dt.datetime.now(dt.timezone.utc).isoformat()}
 
