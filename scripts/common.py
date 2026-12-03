@@ -1,6 +1,7 @@
 """Shared helpers for the pilot: loading problems, building prompts, jobs, SVG extraction."""
 import hashlib
 import json
+import os
 import pathlib
 import re
 
@@ -64,5 +65,10 @@ def done_job_ids(jsonl_path):
 
 
 def append_jsonl(path, record):
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    """Append one record as one line, in a single write, so two processes can share a file."""
+    data = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, data)
+    finally:
+        os.close(fd)
