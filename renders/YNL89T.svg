@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Definitions for clarity -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,10 L0,10 Z" fill="black" />
+    </marker>
+  </defs>
+
+  <!-- Trough End (Inverted Isosceles Triangle) -->
+  <!-- Base is 6m wide at top, Height is 4m -->
+  <!-- Coordinates: Vertex at (200, 300), Top corners at (170, 100) and (230, 100) -->
+  <!-- Note: We scale the 6m/4m dimensions to fit the SVG space -->
+  <path d="M170,100 L230,100 L200,300 Z" 
+        fill="none" 
+        stroke="black" 
+        strokeWidth="2" 
+        data-role="trough_end" />
+
+  <!-- Water Surface -->
+  <!-- The problem states the trough is full, so the surface is level with the top side -->
+  <line x1="150" y1="100" x2="250" y2="100" 
+        stroke="blue" 
+        strokeWidth="2" 
+        data-role="water_surface" />
+
+  <!-- Dimensions and Labels -->
+  <!-- Top Width -->
+  <line x1="170" y1="120" x2="230" y2="120" stroke="black" strokeDasharray="4" />
+  <text x="200" y="115" textAnchor="middle" fontSize="14">6 m</text>
+
+  <!-- Height -->
+  <line x1="130" y1="100" x2="130" y2="300" stroke="black" strokeDasharray="4" />
+  <text x="125" y="200" textAnchor="end" fontSize="14">4 m</text>
+
+  <!-- Depth Label -->
+  <path d="M140,150 L140,200" stroke="red" strokeDasharray="2" />
+  <text x="145" y="175" fill="red" fontSize="12">Depth (d)</text>
+
+  <!-- Perspective/Length Indicator -->
+  <line x1="230" y1="100" x2="350" y2="100" stroke="black" strokeWidth="1" />
+  <line x1="230" y1="100" x2="350" y2="100" stroke="black" strokeWidth="1" />
+  <line x1="230" y1="300" x2="350" y2="300" stroke="black" strokeWidth="1" />
+  <line x1="230" y1="100" x2="230" y2="300" stroke="black" strokeWidth="1" />
+  <text x="300" y="80" textAnchor="middle" fontSize="14">12 m long</text>
+
+  <!-- Title -->
+  <text x="200" y="40" textAnchor="middle" fontSize="16" fontWeight="bold">Trough Cross-Section</text>
+</svg>

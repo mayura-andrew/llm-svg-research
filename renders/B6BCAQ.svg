@@ -1,0 +1,32 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Grid for context -->
+  <path d="M 0 400 L 400 0" stroke="#eee" stroke-width="1" />
+  
+  <!-- The Wall -->
+  <line x1="100" y1="50" x2="100" y2="350" stroke="black" stroke-width="3" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="3" data-role="ground" />
+  
+  <!-- The Ladder (Hypotenuse) -->
+  <!-- Based on 10ft ladder, 5ft from wall. 
+       Using Pythagorean theorem: y^2 + 5^2 = 10^2 => y^2 = 75 => y = 8.66
+       So the top is at 350 - 86.6 = 263.4
+       The bottom is at 100 + 50 = 150
+  -->
+  <line x1="150" y1="350" x2="100" y2="263.4" stroke="red" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels for the specific moment described -->
+  <!-- Distance from wall -->
+  <text x="125" y="370" font-family="Arial" font-size="14" fill="black">5 ft</text>
+  
+  <!-- Ladder length -->
+  <text x="120" y="250" font-family="Arial" font-size="14" fill="red" transform="rotate(-45, 120, 250)">10 ft</text>
+  
+  <!-- Variables for the motion -->
+  <text x="160" y="370" font-family="Arial" font-size="16" font-weight="bold">x</text>
+  <text x="100" y="250" font-family="Arial" font-size="16" font-weight="bold">y</text>
+  
+  <!-- Right angle indicator -->
+  <path d="M 100 350 L 130 350 L 100 330" fill="none" stroke="black" />
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" />
+  <text x="200" y="370" text-anchor="middle" font-family="Arial" font-size="14">Ground</text>
+  <rect x="50" y="350" width="10" height="10" fill="none" stroke="black" />
+
+  <!-- Wall -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="2" />
+  <text x="30" y="200" text-anchor="middle" font-family="Arial" font-size="14" transform="rotate(-90, 30, 200)">Wall</text>
+
+  <!-- Ladder -->
+  <line x1="50" y1="90" x2="200" y2="350" stroke="brown" stroke-width="6" />
+  <text x="110" y="140" font-family="Arial" font-size="14" transform="rotate(-45, 110, 140)">10 ft</text>
+
+  <!-- Dimensioning -->
+  <line x1="50" y1="350" x2="200" y2="350" stroke="blue" stroke-dasharray="4" />
+  <text x="125" y="370" text-anchor="middle" font-family="Arial" font-size="14" fill="blue">5 ft</text>
+  
+  <!-- Indicators -->
+  <path d="M 50 90 L 50 50" stroke="red" stroke-width="1" />
+  <path d="M 200 350 L 200 350" stroke="red" stroke-width="1" />
+  <text x="50" y="70" text-anchor="middle" font-family="Arial" font-size="12" fill="red">Top of ladder</text>
+  <text x="200" y="370" text-anchor="middle" font-family="Arial" font-size="12" fill="red">Base of ladder</text>
+</svg>

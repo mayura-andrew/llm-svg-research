@@ -1,0 +1,42 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect x="0" y="0" width="400" height="300" fill="white"/>
+
+  <!-- Trough Side View (Left side vertical lines) -->
+  <line x1="80" y1="60" x2="80" y2="180" stroke="black" stroke-width="2"/>
+  <line x1="220" y1="60" x2="220" y2="180" stroke="black" stroke-width="2"/>
+
+  <!-- Trough Ends (Inverted Isosceles Triangles) -->
+  <!-- Left End -->
+  <polygon points="80,60 150,180 220,60" fill="none" stroke="black" stroke-width="2" data-role="trough_end"/>
+  <!-- Right End (same shape, mirrored for perspective) -->
+  <polygon points="180,60 110,180 40,60" fill="none" stroke="black" stroke-width="2" data-role="trough_end"/>
+
+  <!-- Water Surface (Horizontal line at the top of the triangle base) -->
+  <line x1="80" y1="60" x2="220" y1="60" stroke="blue" stroke-width="3" stroke-linecap="round" data-role="water_surface"/>
+
+  <!-- Water Region (Filled area inside the trough up to the surface) -->
+  <path d="M 80 60 L 220 60 L 220 180 L 80 180 Z" fill="cyan" opacity="0.5" data-role="water"/>
+
+  <!-- Labels for Dimensions -->
+  <!-- Length Label -->
+  <text x="150" y="40" font-family="Arial" font-size="14" text-anchor="middle">Length = 12 m</text>
+  
+  <!-- Base Label -->
+  <line x1="80" y1="60" x2="220" y1="60" stroke="gray" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="150" y="75" font-family="Arial" font-size="12" text-anchor="middle">Base = 6 m</text>
+
+  <!-- Height Label -->
+  <line x1="150" y1="60" x2="150" y2="180" stroke="gray" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="150" y="220" font-family="Arial" font-size="12" text-anchor="middle">Height = 4 m</text>
+
+  <!-- Arrow Marker Definition -->
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="gray"/>
+    </marker>
+  </defs>
+
+  <!-- Title/Context -->
+  <text x="200" y="260" font-family="Arial" font-size="16" text-anchor="middle">Side View of Water Trough</text>
+</svg>

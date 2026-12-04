@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Tank (Inverted Cone Outline) -->
+  <polygon points="200,30 100,180 300,180" fill="none" stroke="black" stroke-width="2" data-role="tank"/>
+  
+  <!-- Water Surface (Line at depth of 6m) -->
+  <!-- Tank base is at y=30, altitude 10m means tip at y=130. 
+       Water depth 6m means surface is at y = 130 - 6 = 124. -->
+  <line x1="200" y1="124" x2="200" y2="124" stroke="blue" stroke-width="2" data-role="water_surface"/>
+  <!-- Draw the actual water surface line across the cone width at y=124 -->
+  <!-- Calculate width at y=124 using similar triangles or linear interpolation.
+       At y=30 (base), width = 200 (radius 100 diameter).
+       At y=130 (tip), width = 0.
+       y=124 is 4 units above tip (130-124=6? No, depth is 6, so distance from tip is 6).
+       Distance from tip (y=130) to surface (y=124) is 6.
+       Total height H=10.
+       Current height h=6.
+       Radius r = R * (h/H) = 4 * (6/10) = 2.4. Diameter = 4.8.
+       Center x=200. Left x = 197.2, Right x = 202.8. -->
+  <line x1="197.2" y1="124" x2="202.8" y2="124" stroke="blue" stroke-width="2" data-role="water_surface"/>
+
+  <!-- Water Region (Filled area) -->
+  <polygon points="200,130 197.2,124 202.8,124" fill="rgba(0, 100, 255, 0.3)" data-role="water"/>
+
+  <!-- Labels for Dimensions -->
+  <!-- Radius label -->
+  <text x="160" y="110" font-family="Arial" font-size="14" fill="black">r = 4 m</text>
+  <line x1="160" y1="110" x2="160" y2="130" stroke="black" stroke-width="1" marker-end="none"/>
+  <line x1="150" y1="110" x2="160" y2="110" stroke="black" stroke-width="1"/>
+  <line x1="160" y1="110" x2="160" y2="130" stroke="black" stroke-width="1"/>
+  <line x1="160" y1="130" x2="200" y2="130" stroke="black" stroke-width="1"/>
+  
+  <!-- Altitude label -->
+  <text x="240" y="110" font-family="Arial" font-size="14" fill="black">H = 10 m</text>
+  <line x1="240" y1="30" x2="240" y2="130" stroke="black" stroke-width="1"/>
+  <line x1="230" y1="30" x2="240" y2="30" stroke="black" stroke-width="1"/>
+  <line x1="240" y1="30" x2="240" y2="130" stroke="black" stroke-width="1"/>
+  <line x1="240" y1="130" x2="240" y2="130" stroke="black" stroke-width="1"/>
+
+  <!-- Flow Rate Label -->
+  <text x="280" y="50" font-family="Arial" font-size="14" fill="black">dV/dt = 2 m³/min</text>
+  
+  <!-- Water Level Label -->
+  <text x="280" y="120" font-family="Arial" font-size="14" fill="blue">h = 6 m</text>
+</svg>

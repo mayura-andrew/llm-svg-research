@@ -1,0 +1,32 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Tank Structure -->
+  <!-- The tank is represented as a triangle (side view of a pyramid) -->
+  <!-- Vertex at bottom center, base at top -->
+  <path d="M200,550 L50,50 L350,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Tank Dimensions Labels -->
+  <text x="200" y="580" text-anchor="middle" font-family="Arial" font-size="14">Vertex</text>
+  <text x="200" y="40" text-anchor="middle" font-family="Arial" font-size="14">Top (10 ft wide)</text>
+  
+  <!-- Height indicator -->
+  <line x1="370" y1="50" x2="370" y2="500" stroke="black" stroke-dasharray="4" />
+  <text x="380" y="300" transform="rotate(90, 380, 300)" font-family="Arial" font-size="14">18 ft Total Height</text>
+
+  <!-- Water Surface -->
+  <!-- Depth is 12 ft from bottom (550) up towards top (50) -->
+  <!-- 12/18 of the way up from 550: 550 - (12/18 * 500) = 550 - 333.3 = 216.7 -->
+  <line x1="50" y1="217" x2="350" y2="217" stroke="blue" stroke-width="3" data-role="water_surface" />
+  <text x="355" y="217" fill="blue" font-family="Arial" font-size="14">Water Surface</text>
+
+  <!-- Water Body -->
+  <!-- The water occupies the bottom part of the triangle -->
+  <path d="M50,217 L350,217 L200,550 Z" fill="rgba(0, 0, 255, 0.2)" data-role="water" />
+  
+  <!-- Depth Indicator -->
+  <line x1="100" y1="217" x2="100" y2="550" stroke="red" stroke-width="1" />
+  <text x="90" y="380" fill="red" font-family="Arial" font-size="14">12 ft Depth</text>
+  
+  <!-- Outlet indicator -->
+  <path d="M350,50 L360,50" stroke="red" stroke-width="2" />
+  <text x="370" y="40" fill="red" font-family="Arial" font-size="12">Outlet</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Ground -->
+  <line x1="20" y1="300" x2="380" y2="300" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Pole A -->
+  <line x1="50" y1="300" x2="50" y2="100" stroke="black" stroke-width="4" data-role="pole_tall" />
+  <text x="35" y="200" font-size="14">20 ft</text>
+  
+  <!-- Pole B -->
+  <line x1="350" y1="300" x2="350" y2="200" stroke="black" stroke-width="4" data-role="pole_short" />
+  <text x="355" y="250" font-size="14">10 ft</text>
+  
+  <!-- Distance label -->
+  <text x="180" y="320" font-size="14">30 ft</text>
+  
+  <!-- Stake -->
+  <circle cx="200" cy="300" r="4" fill="black" />
+  <text x="195" y="320" font-size="14">x</text>
+  
+  <!-- Wire -->
+  <path d="M 50 100 L 200 300 L 350 200" fill="none" stroke="red" stroke-width="2" data-role="wire" />
+</svg>

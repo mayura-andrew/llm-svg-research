@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Tank Geometry -->
+  <path d="M200,350 L120,170 L280,170 L200,350" fill="none" stroke="black" stroke-width="2" />
+  <path d="M120,170 L100,200 L280,170" fill="none" stroke="black" stroke-width="2" />
+  <path d="M280,170 L300,200 L100,200" fill="none" stroke="black" stroke-width="2" />
+  <path d="M100,200 L300,200" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <line x1="100" y1="230" x2="300" y2="230" stroke="blue" stroke-width="3" stroke-dasharray="5,5" />
+  
+  <!-- Water Volume -->
+  <path d="M200,350 L100,200 L300,200 L200,350" fill="rgba(0, 150, 255, 0.3)" />
+  <path d="M100,200 L300,200 L100,200" fill="none" /> <!-- Just a visual guide -->
+
+  <!-- Labels -->
+  <text x="205" y="160" font-size="14" font-family="Arial">Top Opening</text>
+  <text x="320" y="190" font-size="14" font-family="Arial">10 ft</text>
+  
+  <!-- Height indicators -->
+  <line x1="100" y1="200" x2="100" y2="350" stroke="red" stroke-width="1" />
+  <line x1="100" y1="200" x2="100" y2="230" stroke="red" stroke-width="1" />
+  <line x1="100" y1="230" x2="100" y2="350" stroke="red" stroke-width="1" />
+  
+  <text x="30" y="250" font-size="12" font-family="Arial" rotation="90">Water Depth</text>
+  <text x="30" y="300" font-size="12" font-family="Arial" rotation="90">12 ft</text>
+  
+  <text x="30" y="200" font-size="12" font-family="Arial" rotation="90">Total Height</text>
+  <text x="30" y="200" font-size="12" font-family="Arial" rotation="90">18 ft</text>
+
+  <!-- Data roles -->
+  <title>Tank and Water Setup</title>
+</svg>

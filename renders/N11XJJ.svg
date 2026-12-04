@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background and Reference Lines -->
+  <line x1="200" y1="50" x2="200" y1="450" stroke="#ccc" stroke-dasharray="4" />
+  
+  <!-- Conical Tank -->
+  <path d="M200,450 L40,100 L370,100 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M200,450 L40,100 L370,100" fill="none" stroke="black" stroke-width="1" />
+  
+  <!-- Water Level -->
+  <path d="M40,100 L370,100 L200,450" fill="none" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Volume (Optional/Visual) -->
+  <path d="M40,100 L370,100 L200,450 L40,100" fill="rgba(0, 150, 255, 0.2)" data-role="water" />
+
+  <!-- Labels for Dimensions -->
+  <!-- Altitude (Height) -->
+  <line x1="200" y1="100" x2="200" y2="450" stroke="black" stroke-width="1" />
+  <text x="210" y="275" font-size="14" font-family="Arial">Height (H) = 10 m</text>
+  
+  <!-- Radius -->
+  <line x1="40" y1="100" x2="370" y2="100" stroke="black" stroke-width="1" />
+  <text x="180" y="90" font-size="14" font-family="Arial">Radius (R) = 4 m</text>
+  
+  <!-- Current Water Depth -->
+  <line x1="200" y1="200" x2="200" y2="450" stroke="red" stroke-width="2" />
+  <text x="210" y="325" font-size="14" font-family="Arial" fill="red">Depth (h) = 6 m</text>
+
+  <!-- Flow Rate indicator -->
+  <path d="M200,450 L200,500" stroke="black" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="210" y="480" font-size="14" font-family="Arial">dV/dt = -2 m³/min</text>
+  
+  <!-- Contextual labels -->
+  <text x="50" y="50" font-size="16" font-family="Arial" font-weight="bold">Inverted Conical Tank</text>
+</svg>

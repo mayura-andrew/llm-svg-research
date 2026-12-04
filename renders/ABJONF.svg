@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Definitions for styling -->
+  <defs>
+    <style>
+      .label { font-family: Arial, sans-serif; font-size: 14px; fill: black; }
+      .dimension { font-family: Arial, sans-serif; font-size: 12px; fill: blue; }
+      .tank-outline { fill: none; stroke: black; stroke-width: 2; }
+      .water-fill { fill: rgba(0, 150, 255, 0.3); }
+      .water-surface { stroke: blue; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- Drawing the cone (Tank) -->
+  <!-- The cone is inverted, vertex at bottom center -->
+  <path d="M 200,450 L 80,50 L 320,50 Z" class="tank-outline" data-role="tank" />
+  <ellipse cx="200" cy="50" rx="120" ry="20" class="tank-outline" />
+
+  <!-- Water Level -->
+  <!-- The problem states the depth is 6m. 
+       The total height of the tank is 10m.
+       The vertex is at y=450, the top is at y=50. 
+       The water surface is at a height of 6m from the bottom.
+       Since the total height is 400 units (from 450 to 50), 
+       the water surface is at 450 - (6/10 * 400) = 210.
+  -->
+  <path d="M 80,210 L 320,210 L 200,450 L 80,210" class="water-fill" data-role="water" />
+  <line x1="80" y1="210" x2="320" y2="210" class="water-surface" data-role="water_surface" />
+
+  <!-- Labels for Dimensions -->
+  <!-- Total Height -->
+  <line x1="340" y1="50" x2="340" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="350" y="250" class="dimension">10 m (Total Height)</text>
+
+  <!-- Radius at top -->
+  <line x1="200" y1="50" x2="320" y2="50" stroke="black" />
+  <text x="240" y="40" class="label">Radius = 4 m</text>
+
+  <!-- Water Depth -->
+  <line x1="340" y1="210" x2="340" y2="450" stroke="red" stroke-dasharray="4" />
+  <text x="350" y="330" class="dimension" fill="red">6 m (Depth)</text>
+
+  <!-- Outflow indicator -->
+  <path d="M 200,450 L 180,480 L 220,480 Z" fill="none" stroke="black" />
+  <text x="170" y="495" class="label">Outflow: 2 m³/min</text>
+</svg>

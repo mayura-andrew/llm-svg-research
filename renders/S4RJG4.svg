@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Tank Outline -->
+  <polygon points="10,10 90,10 50,90" fill="none" stroke="black" stroke-width="1" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="24" y1="42" x2="76" y2="42" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Region -->
+  <polygon points="24,42 76,42 50,90" fill="lightblue" opacity="0.5" data-role="water" />
+
+  <!-- Labels -->
+  <text x="50" y="15" text-anchor="middle" font-size="4" font-family="Arial">Radius = 4m</text>
+  <text x="50" y="95" text-anchor="middle" font-size="4" font-family="Arial">Vertex</text>
+  
+  <!-- Height indicators -->
+  <line x1="95" y1="10" x2="95" y2="90" stroke="black" stroke-dasharray="2" />
+  <text x="97" y="50" text-anchor="start" font-size="3" font-family="Arial">10m</text>
+  
+  <!-- Depth indicators -->
+  <line x1="5" y1="90" x2="5" y2="42" stroke="black" stroke-dasharray="2" />
+  <text x="3" y="66" text-anchor="end" font-size="3" font-family="Arial">6m</text>
+  
+  <!-- Surface Radius label -->
+  <text x="30" y="40" text-anchor="middle" font-size="3" font-family="Arial">r</text>
+</svg>

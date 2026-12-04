@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <!-- Background/Coordinate System -->
+  <line x1="50" y1="550" x2="350" y2="550" stroke="black" stroke-width="1" />
+  <line x1="50" y1="550" x2="50" y2="50" stroke="black" stroke-width="1" />
+  <text x="30" y="560" font-family="Arial" font-size="14">Origin (0,0)</text>
+
+  <!-- Tank Geometry -->
+  <!-- The tank is 18ft tall. The base is at y=0 (bottom) and top is at y=18. -->
+  <!-- However, in standard math diagrams, we often place the vertex at the origin or bottom. 
+       Let's place the vertex at (200, 550) and the top at y=550-18 = 532. -->
+  
+  <!-- Drawing the pyramid outline -->
+  <path d="M 200,550 L 100,370 L 300,370 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M 100,370 L 100,100 L 300,100 L 300,370" fill="none" stroke="black" stroke-width="2" />
+  <!-- Actually, let's use a standard perspective: Vertex at bottom, Square top at top. -->
+  
+  <!-- Revised Tank Drawing: Vertex at (200, 550), Top at y=370 -->
+  <path d="M 200,550 L 100,370 L 300,370 L 200,550" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M 100,370 L 100,100 L 300,100 L 300,370" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Let's try a simpler 2D cross-section view for clarity -->
+  <defs>
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:blue;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:blue;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tank Body (Triangle cross-section) -->
+  <path d="M 200,550 L 100,370 L 300,370 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <!-- Top opening -->
+  <line x1="100" y1="370" x2="300" y2="370" stroke="black" stroke-width="2" />
+  
+  <!-- Water Level -->
+  <!-- Height = 18ft total. Depth = 12ft. 
+       The water surface is at 18 - 12 = 6 units from the top.
+       In our coordinate system, the top is at y=370. 12 units down is y=490.
+  -->
+  <path d="M 100,490 L 300,490 L 200,550 L 100,490" fill="blue" opacity="0.3" data-role="water" />
+  <line x1="100" y1="490" x2="300" y2="490" stroke="blue" stroke-width="2" stroke-dasharray="4" data-role="water_surface" />
+
+  <!-- Labels -->
+  <text x="210" y="360" font-family="Arial" font-size="14">Top (10x10 ft)</text>
+  <text x="20" y="430" font-family="Arial" font-size="14">Height = 18 ft</text>
+  <text x="310" y="490" font-family="Arial" font-size="14">Depth = 12 ft</text>
+  
+  <!-- Dimensions -->
+  <line x1="100" y1="430" x2="100" y2="490" stroke="black" stroke-dasharray="2" />
+  <line x1="100" y1="370" x2="100" y2="430" stroke="black" stroke-dasharray="2" />
+  
+  <text x="200" y="200" font-family="Arial" font-size="16" font-weight="bold">Inverted Pyramid Tank</text>
+</svg>

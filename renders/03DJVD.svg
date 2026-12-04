@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Tank Outline -->
+  <path d="M200,450 L0,50 L400,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="80" y1="210" x2="320" y2="210" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water region (optional/shading) -->
+  <path d="M200,450 L80,210 L320,210 Z" fill="rgba(0, 0, 255, 0.1)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Total Height -->
+  <line x1=200 y1=50 x2=200 y2=450 stroke="gray" stroke-dasharray="4" />
+  <text x="210" y="250" font-size="14" font-family="Arial">H = 10 m</text>
+  
+  <!-- Radius -->
+  <line x1=0 y1=50 x2=400 y2=50 stroke="black" stroke-width="1" />
+  <text x="180" y="40" font-size="14" font-family="Arial">Base Radius (R) = 4 m</text>
+  
+  <!-- Water Depth -->
+  <line x1=200 y1=450 x2=200 y2=210 stroke="blue" stroke-width="1" />
+  <text x="210" y="330" font-size="14" font-family="Arial" fill="blue">h = 6 m</text>
+  
+  <!-- Flow rate indicator -->
+  <path d="M100,100 L100,150" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="110" y="130" font-size="14" font-family="Arial" fill="red">Rate = 2 m³/min</text>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="2" orient="auto">
+      <path d="M0,0 L0,4 L4,2 Z" fill="red" />
+    </marker>
+  </defs>
+</svg>

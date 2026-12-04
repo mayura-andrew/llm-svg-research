@@ -1,0 +1,61 @@
+<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .object-line { stroke: black; stroke-width: 3; fill: none; }
+    .label { font-family: sans-serif; font-size: 14px; fill: black; text-anchor: middle; }
+    .rate-label { font-family: sans-serif; font-size: 14px; fill: black; }
+  </style>
+
+  <!-- Wall: Vertical line from (0,0) to (0, 86.6) -->
+  <!-- Note: SVG y-axis points down, so the wall goes UP visually from y=0 to y=86.6? 
+       Actually, standard math diagrams usually put the ground at the bottom (higher y) and wall going up (lower y). 
+       Let's align with standard visual intuition: Ground at bottom, Wall rising up.
+       So Ground is at y=100, Wall starts at (0,100) and goes UP to (0, 13.4).
+       Wait, the plan said "corner is (0,0)". If corner is (0,0), and y points down, then ground is y=0 and wall goes down?
+       That looks inverted. Let's flip the coordinate system for the visual:
+       Let the corner (Wall-Ground intersection) be at (0, 100).
+       Ground extends to the right along y=100.
+       Wall extends upwards along x=0.
+       This matches standard Cartesian visualization (y up).
+       
+       Recalculating coordinates for this orientation:
+       Corner: (0, 100).
+       Bottom of ladder (on ground): x = 50, y = 100.
+       Top of ladder (on wall): x = 0.
+       Ladder length = 100 pixels.
+       $x^2 + (y_{corner} - y_{top})^2 = 100^2$
+       $50^2 + \Delta y^2 = 100^2$
+       $2500 + \Delta y^2 = 10000$
+       $\Delta y = \sqrt{7500} \approx 86.6$.
+       So $y_{top} = 100 - 86.6 = 13.4$.
+       
+       Objects:
+       - Wall: Line from (0, 13.4) to (0, 100).
+       - Ground: Line from (0, 100) to (50, 100).
+       - Ladder: Line from (0, 13.4) to (50, 100).
+       
+       Labels:
+       - "5 ft" near (25, 100).
+       - "2 ft/s" near the top (0, 50) roughly.
+  -->
+
+  <!-- Wall -->
+  <line x1="0" y1="13.4" x2="0" y2="100" class="object-line" data-role="wall" />
+  <text x="-20" y="57" class="label" data-role="wall">Wall</text>
+
+  <!-- Ground -->
+  <line x1="0" y1="100" x2="50" y2="100" class="object-line" data-role="ground" />
+  <text x="25" y="115" class="label" data-role="ground">Ground</text>
+
+  <!-- Ladder -->
+  <line x1="0" y1="13.4" x2="50" y2="100" class="object-line" data-role="ladder" />
+  <text x="25" y="57" class="label" data-role="ladder">Ladder</text>
+
+  <!-- Labels for quantities -->
+  <!-- 5 ft horizontal distance -->
+  <text x="25" y="95" class="label">5 ft</text>
+  
+  <!-- 2 ft/s vertical speed (indicated near the moving top) -->
+  <text x="10" y="40" class="rate-label">2 ft/s</text>
+
+</svg>

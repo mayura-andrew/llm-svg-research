@@ -1,0 +1,86 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .tank-outline { fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .water { fill: #4da6ff; opacity: 0.5; }
+    .water-surface { fill: none; stroke: #0055cc; stroke-width: 2; stroke-dasharray: 5,5; }
+    .label-text { font-family: Arial, sans-serif; font-size: 14px; fill: #000; text-anchor: middle; }
+    .dimension-line { stroke: #000; stroke-width: 1; stroke-dasharray: 4,4; }
+    .dimension-arrow { fill: none; stroke: #000; stroke-width: 1; marker-end: url(#arrow); }
+  </style>
+  
+  <!-- Definitions for arrows -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L0,10 L10,5 L0,0" fill="black" />
+    </marker>
+  </defs>
+
+  <!-- 
+    Calculation for SVG Coordinates:
+    Height (H) = 18 ft.
+    Top Width (W_top) = 10 ft.
+    ViewBox Height = 300 units.
+    We map 18 ft to 200 pixels (leaving margins). Scale k = 200/18 ≈ 11.111.
+    Vertex y = 250. Top y = 50.
+    
+    Width at any height h from bottom: w = (h/18) * 10.
+    In pixels: w_px = (h/18) * 10 * (200/18).
+    
+    Water Depth h_w = 12 ft.
+    Water Surface Y = 250 - (12 * 200/18) = 250 - 133.33 = 116.67.
+    Water Surface Width = (12/18)*10 = 6.67 ft -> 74 pixels.
+    Top Width = 10 ft -> 111.11 pixels.
+  -->
+
+  <!-- Tank Outline (Pyramid Cross Section) -->
+  <!-- Points: Top-Left, Top-Right, Vertex -->
+  <!-- Top-Left: x = 150 - (5 * 200/18), y = 50 -->
+  <!-- Top-Right: x = 150 + (5 * 200/18), y = 50 -->
+  <!-- Vertex: x = 150, y = 250 -->
+  <polygon class="tank-outline" points="105.56,50 194.44,50 150,250" data-role="tank" />
+
+  <!-- Water Region -->
+  <!-- Polygon: Top-Left of water, Top-Right of water, Vertex -->
+  <!-- Water Surface Y: 116.67 -->
+  <!-- Water Surface Width: 74 pixels -->
+  <!-- Water TL: 150 - 37, 116.67 -->
+  <!-- Water TR: 150 + 37, 116.67 -->
+  <polygon class="water" points="113,116.67 187,116.67 150,250" data-role="water" />
+
+  <!-- Water Surface Line -->
+  <!-- Line between Water TL and Water TR -->
+  <line class="water-surface" x1="113" y1="116.67" x2="187" y2="116.67" data-role="water_surface" />
+
+  <!-- Dimension Lines and Labels -->
+  
+  <!-- Total Height Label -->
+  <!-- Line from Top (50) to Vertex (250) -->
+  <line class="dimension-line" x1="140" y1="50" x2="140" y2="250" />
+  <line class="dimension-arrow" x1="140" y1="50" x2="140" y2="55" />
+  <line class="dimension-arrow" x1="140" y1="250" x2="140" y2="245" />
+  <text class="label-text" x="140" y="150">18 ft</text>
+
+  <!-- Top Width Label -->
+  <!-- Line indicating the width of the top square (at y=50) -->
+  <!-- Width is 111.11 pixels. Center is 150. -->
+  <!-- Start: 150 - 55.56 = 94.44, End: 150 + 55.56 = 205.56 -->
+  <line class="dimension-line" x1="94.44" y1="50" x2="205.56" y2="50" />
+  <line class="dimension-arrow" x1="94.44" y1="50" x2="94.44" y2="55" />
+  <line class="dimension-arrow" x1="205.56" y1="50" x2="205.56" y2="55" />
+  <text class="label-text" x="150" y="65">10 ft</text>
+
+  <!-- Water Depth Label -->
+  <!-- Line from Water Surface (116.67) to Vertex (250) -->
+  <!-- Length: 133.33 pixels -->
+  <line class="dimension-line" x1="130" y1="116.67" x2="130" y2="250" />
+  <line class="dimension-arrow" x1="130" y1="116.67" x2="130" y2="111.67" />
+  <line class="dimension-arrow" x1="130" y1="250" x2="130" y2="255" />
+  <text class="label-text" x="130" y="183">12 ft</text>
+
+  <!-- Labels for parts -->
+  <text class="label-text" x="150" y="40">Top Opening</text>
+  <text class="label-text" x="150" y="280">Bottom Point</text>
+  <text class="label-text" x="150" y="110">Water Surface</text>
+
+</svg>

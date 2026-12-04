@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <!-- Background and Tank -->
+  <path d="M200,550 L40,50 L360,50 L200,550 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <line x1="40" y1="50" x2="360" y2="50" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <line x1="104" y1="310" x2="296" y2="310" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Region (Optional/Visual) -->
+  <path d="M200,550 L104,310 L296,310 L200,550 Z" fill="rgba(0, 150, 255, 0.2)" data-role="water" />
+
+  <!-- Dimensions / Labels -->
+  <!-- Total Height -->
+  <line x1="370" y1="50" x2="370" y2="550" stroke="gray" stroke-dasharray="4" />
+  <text x="375" y="300" font-family="Arial" font-size="14">H = 10 m</text>
+  
+  <!-- Base Radius -->
+  <line x1="200" y1="50" x2="360" y2="50" stroke="gray" stroke-dasharray="4" />
+  <text x="270" y="40" font-family="Arial" font-size="14">R = 4 m</text>
+  
+  <!-- Water Depth -->
+  <line x1="30" y1="550" x2="30" y2="310" stroke="gray" stroke-dasharray="4" />
+  <text x="10" y="430" font-family="Arial" font-size="14">h = 6 m</text>
+  
+  <!-- Vertex Indicator -->
+  <circle cx="200" cy="550" r="3" fill="black" />
+</svg>

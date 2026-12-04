@@ -1,0 +1,43 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .line { stroke: black; stroke-width: 3; fill: none; }
+    .text { font-family: sans-serif; font-size: 14px; fill: black; text-anchor: middle; }
+    .arrow { stroke: black; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+    .label-text { font-family: sans-serif; font-size: 14px; fill: black; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="black" />
+    </marker>
+  </defs>
+
+  <!-- Ground Line -->
+  <line x1="20" y1="150" x2="180" y2="150" class="line" data-role="ground" />
+  <text x="100" y="170" class="text">Ground</text>
+
+  <!-- Wall Line -->
+  <line x1="150" y1="20" x2="150" y2="150" class="line" data-role="wall" />
+  <text x="170" y="85" class="text">Wall</text>
+
+  <!-- Ladder Line -->
+  <!-- Calculated coordinates: Bottom (100, 150), Top (150, 63.4) -->
+  <line x1="100" y1="150" x2="150" y2="63.4" class="line" data-role="ladder" />
+
+  <!-- Labels for lengths -->
+  <!-- Label for base (5 ft) -->
+  <text x="125" y="140" class="label-text">5 ft</text>
+  
+  <!-- Label for hypotenuse (10 ft) -->
+  <text x="120" y="100" class="label-text">10 ft</text>
+
+  <!-- Label for rate of movement (2 ft/s) -->
+  <!-- Drawn as an arrow along the wall pointing down -->
+  <line x1="148" y1="80" x2="148" y2="95" class="arrow" />
+  <text x="160" y="90" class="text">2 ft/s</text>
+
+  <!-- Labels for points -->
+  <text x="100" y="140" class="label-text" text-anchor="middle">Bottom</text>
+  <text x="160" y="63.4" class="label-text" text-anchor="start">Top</text>
+
+</svg>

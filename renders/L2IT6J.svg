@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Coordinate system: (0,0) is top left -->
+  
+  <!-- Trough End (Inverted Isosceles Triangle) -->
+  <!-- Base is 6m wide at the top, Height is 4m -->
+  <!-- We use a scale where 1m = 50 units -->
+  <!-- Vertex is at the bottom center -->
+  <path d="M 100 100 L 300 100 L 200 300 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+
+  <!-- Labels for dimensions -->
+  <!-- Width -->
+  <line x1="100" y1="120" x2="300" y2="120" stroke="gray" stroke-dasharray="4" />
+  <text x="200" y="135" text-anchor="middle" font-size="14">6 m</text>
+  
+  <!-- Height -->
+  <line x1="200" y1="100" x2="200" y2="300" stroke="gray" stroke-dasharray="4" />
+  <text x="210" y="200" font-size="14" rotation="90">4 m</text>
+
+  <!-- Water Surface -->
+  <line x1="100" y1="100" x2="300" y2="100" stroke="blue" stroke-width="3" />
+  <text x="100" y="85" font-size="12" fill="blue">Water Surface</text>
+
+  <!-- Perspective/Length Indicator -->
+  <line x1="300" y1="100" x2="380" y2="100" stroke="black" stroke-width="2" />
+  <text x="340" y="90" font-size="12">12 m long</text>
+  
+  <!-- Labels for the triangle shape -->
+  <text x="150" y="200" font-size="12">Inverted Isosceles Triangle</text>
+</svg>

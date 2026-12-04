@@ -1,0 +1,65 @@
+<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Styles -->
+  <style>
+    .tank-outline { fill: none; stroke: #333; stroke-width: 2; stroke-linecap: round; }
+    .water-surface { stroke: #0066cc; stroke-width: 2; stroke-dasharray: 5,5; fill: none; }
+    .water-fill { fill: rgba(0, 102, 204, 0.5); stroke: none; }
+    .dimension-line { stroke: #333; stroke-width: 1; fill: none; }
+    .text-label { font-family: Arial, sans-serif; font-size: 14px; fill: #000; text-anchor: middle; }
+    .text-small { font-family: Arial, sans-serif; font-size: 12px; fill: #000; text-anchor: middle; }
+    .arrow { stroke: #333; stroke-width: 1; fill: none; marker-end: url(#arrowhead); }
+  </style>
+
+  <!-- Definitions for markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
+      <polygon points="0 0, 6 2, 0 4" style="fill: #333;" />
+    </marker>
+  </defs>
+
+  <!-- 
+    Tank Geometry (Inverted Cone):
+    Vertex (bottom): (100, 150)
+    Top Base: y = 70
+    Top Radius: 32px (scaled from 4m)
+    Top-Left: (68, 70), Top-Right: (132, 70)
+  -->
+  <polygon class="tank-outline" points="68,70 132,70 100,150" data-role="tank" />
+
+  <!-- 
+    Water Surface Geometry:
+    Depth: 6m (scaled to 48px).
+    Surface y: 150 - 48 = 102.
+    Radius at surface: 2.4m (scaled to 19.2px).
+    Surface Left: (80.8, 102), Surface Right: (119.2, 102)
+  -->
+  <line class="water-surface" x1="80.8" y1="102" x2="119.2" y2="102" data-role="water_surface" />
+
+  <!-- Water Fill Region -->
+  <path class="water-fill" d="M 80.8,102 L 132,70 L 100,150 Z" data-role="water" />
+
+  <!-- Dimension Lines and Labels -->
+  
+  <!-- Tank Height Label (10 m) -->
+  <line class="dimension-line" x1="100" y1="70" x2="100" y2="150" />
+  <line class="dimension-line" x1="90" y1="70" x2="110" y2="70" />
+  <line class="dimension-line" x1="90" y1="150" x2="110" y2="150" />
+  <text class="text-small" x="100" y="115">10 m</text>
+
+  <!-- Tank Radius Label (4 m) -->
+  <line class="dimension-line" x1="68" y1="70" x2="68" y2="50" />
+  <line class="dimension-line" x1="132" y1="70" x2="132" y2="50" />
+  <line class="dimension-line" x1="50" y1="68" x2="132" y2="68" />
+  <text class="text-small" x="90" y="55">4 m</text>
+
+  <!-- Water Depth Label (6 m) -->
+  <line class="dimension-line" x1="85" y1="102" x2="85" y2="150" />
+  <line class="dimension-line" x1="95" y1="102" x2="95" y2="150" />
+  <text class="text-small" x="90" y="130">6 m</text>
+
+  <!-- Object Labels -->
+  <text class="text-label" x="100" y="30">Tank Setup</text>
+  <text class="text-label" x="100" y="65">Water Surface</text>
+  <text class="text-label" x="60" y="180">Water</text>
+
+</svg>

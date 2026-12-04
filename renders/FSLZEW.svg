@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background / Trough Structure -->
+  <path d="M20,20 L80,20 L50,60 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="20" y1="20" x2="80" y2="20" 
+        stroke="blue" 
+        stroke-width="1" 
+        stroke-dasharray="4" 
+        data-role="water_surface" />
+  
+  <!-- Water filling -->
+  <path d="M20,20 L80,20 L50,60 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Dimensions Labels -->
+  <text x="50" y="15" font-size="8" text-anchor="middle">6 m</text>
+  <text x="90" y="40" font-size="8" rotation="90" data-role="label">4 m</text>
+  
+  <!-- Pressure/Force indicator -->
+  <path d="M50,40 L50,60" stroke="red" stroke-width="1" stroke-dasharray="2" />
+  <text x="55" y="50" font-size="8" fill="red">F</text>
+</svg>

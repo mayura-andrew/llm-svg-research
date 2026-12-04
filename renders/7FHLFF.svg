@@ -1,0 +1,64 @@
+<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .label { font-family: sans-serif; font-size: 12px; fill: black; }
+    .dimension-line { stroke: black; stroke-width: 1; fill: none; }
+    .dimension-text { font-family: sans-serif; font-size: 10px; fill: black; }
+    .water-fill { fill: lightblue; opacity: 0.6; }
+  </style>
+
+  <!-- 
+    Geometry Calculation:
+    Scale: 1.5 px per meter.
+    Total Height = 10m -> 15px.
+    Total Radius = 4m -> 6px.
+    Current Depth = 6m -> 9px from bottom.
+    Current Radius = 2.4m -> 3.6px.
+    Center X = 10.
+  -->
+
+  <!-- Tank Outline (Cone) -->
+  <!-- Path: Bottom vertex (10, 15) to Top Right (16, 0) to Top Left (4, 0) and back to Bottom -->
+  <path d="M 10 15 L 16 0 L 4 0 Z" data-role="tank" stroke="black" stroke-width="2" fill="none" />
+
+  <!-- Water Surface Line -->
+  <!-- Radius 3.6px. Center (10, 6). -->
+  <!-- Line from (6.4, 6) to (13.6, 6) -->
+  <line x1="6.4" y1="6" x2="13.6" y2="6" data-role="water_surface" stroke="black" stroke-width="2" />
+
+  <!-- Water Region (Filled part of the cone up to the surface) -->
+  <!-- Defined by Bottom Vertex (10, 15), Surface Right (13.6, 6), Surface Left (6.4, 6) -->
+  <path d="M 10 15 L 13.6 6 L 6.4 6 Z" data-role="water" fill="lightblue" opacity="0.6" />
+
+  <!-- Flow Rate Indicator (Arrow) -->
+  <!-- Positioned below the tank, starting around y=16 -->
+  <g data-role="tank">
+    <line x1="12" y1="16" x2="12" y2="18" stroke="black" stroke-width="2" />
+    <line x1="11" y1="18" x2="13" y2="18" stroke="black" stroke-width="2" />
+    <line x1="12" y1="19" x2="12" y2="21" stroke="black" stroke-width="2" />
+    <text x="14" y="20" class="label">2 m³/min</text>
+  </g>
+
+  <!-- Labels for Dimensions -->
+  
+  <!-- Height Label (Total Height = 10m) -->
+  <line x1="2" y1="7.5" x2="4" y2="7.5" class="dimension-line" />
+  <line x1="2" y1="15" x2="4" y2="15" class="dimension-line" />
+  <text x="5" y="11" class="dimension-text">10 m</text>
+
+  <!-- Radius Label (Top Radius = 4m) -->
+  <line x1="4" y1="0" x2="2" y2="4" class="dimension-line" stroke-dasharray="2,2" />
+  <line x1="16" y1="0" x2="18" y2="4" class="dimension-line" stroke-dasharray="2,2" />
+  <text x="19" y="6" class="dimension-text">4 m</text>
+
+  <!-- Depth Label (Water Depth = 6m) -->
+  <line x1="2" y1="6" x2="4" y2="6" class="dimension-line" />
+  <line x1="2" y1="15" x2="4" y2="15" class="dimension-line" />
+  <text x="5" y="10.5" class="dimension-text">6 m</text>
+
+  <!-- Radius Label (Water Radius at current level) -->
+  <!-- Calculated as 2.4m, but we label the segment length -->
+  <line x1="6.4" y1="6" x2="4" y2="6" class="dimension-line" stroke-dasharray="2,2" />
+  <text x="4" y="6.5" class="dimension-text">2.4 m</text>
+
+</svg>

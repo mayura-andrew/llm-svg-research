@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" style="background-color: white;">
+  <!-- Tank outline -->
+  <path d="M 40,20 L 160,20 L 100,280 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <line x1="40" y1="20" x2="160" y2="20" stroke="black" stroke-width="2" />
+  
+  <!-- Water level line -->
+  <line x1="55" y1="150" x2="145" y2="150" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water region -->
+  <path d="M 55,150 L 145,150 L 100,280 Z" fill="lightblue" opacity="0.5" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Tank Height -->
+  <line x1="170" y1="20" x2="170" y2="280" stroke="black" stroke-dasharray="4" />
+  <text x="175" y="150" font-family="Arial" font-size="12">H = 10 m</text>
+
+  <!-- Top Radius -->
+  <line x1="40" y1="20" x2="160" y2="20" stroke="black" stroke-width="2" />
+  <line x1="100" y1="20" x2="160" y2="20" stroke="black" />
+  <text x="105" y="15" font-family="Arial" font-size="12">r = 4 m</text>
+
+  <!-- Current Water Depth -->
+  <line x1="170" y1="150" x2="170" y2="280" stroke="black" stroke-dasharray="4" />
+  <text x="175" y="215" font-family="Arial" font-size="12">h = 6 m</text>
+
+  <!-- Flow indicator -->
+  <path d="M 100,280 L 100,300" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="105" y="295" font-family="Arial" font-size="12" fill="red">Out: 2 m³/min</text>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L4,3 Z" fill="red" />
+    </marker>
+  </defs>
+</svg>

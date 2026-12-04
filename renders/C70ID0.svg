@@ -1,0 +1,33 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Coordinate System -->
+  <!-- Note: Y-axis points down in SVG. -->
+  
+  <!-- The Wall -->
+  <line x1="100" y1="50" x2="100" y2="350" stroke="black" stroke-width="3" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="3" data-role="ground" />
+  
+  <!-- The Ladder (Hypotenuse) -->
+  <!-- Based on Pythagorean theorem: 10^2 = x^2 + y^2. 
+       At x=5, y = sqrt(100 - 25) = sqrt(75) approx 8.66.
+       Visualizing a clear triangle. -->
+  <line x1="100" y1="150" x2="200" y2="350" stroke="red" stroke-width="5" data-role="ladder" />
+  
+  <!-- Right Angle Indicator -->
+  <polyline points="100,350 100,320 130,320" fill="none" stroke="gray" />
+
+  <!-- Labels -->
+  <text x="110" y="250" font-family="Arial" font-size="14">y</text>
+  <text x="140" y="370" font-family="Arial" font-size="14">x = 5 ft</text>
+  
+  <!-- Ladder length label -->
+  <text x="140" y="240" font-family="Arial" font-size="14" rotation="30">10 ft</text>
+  
+  <!-- Annotations for movement -->
+  <path d="M 130 160 L 110 180" stroke="blue" stroke-dasharray="4" />
+  <text x="120" y="150" font-family="Arial" font-size="12" fill="blue">down</text>
+  
+  <path d="M 210 360 L 230 360" stroke="blue" stroke-dasharray="4" />
+  <text x="235" y="360" font-family="Arial" font-size="12" fill="blue">away</text>
+</svg>

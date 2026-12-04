@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background and Labels -->
+  <text x="200" y="40" text-anchor="middle" font-family="Arial" font-size="16">Inverted Pyramid Tank</text>
+  
+  <!-- Tank Outline -->
+  <path d="M200,350 L100,50 L300,50 L200,350" fill="none" stroke="black" stroke-width="3" data-role="tank" />
+  <line x1="100" y1="50" x2="300" y2="50" stroke="black" stroke-width="3" />
+  
+  <!-- Water Surface -->
+  <line x1="100" y1="150" x2="300" y2="150" stroke="blue" stroke-width="2" stroke-dasharray="5,5" data-role="water_surface" />
+  
+  <!-- Water Area -->
+  <path d="M200,350 L100,150 L300,150 L200,350" fill="rgba(0, 150, 255, 0.2)" data-role="water" />
+
+  <!-- Dimensions -->
+  <!-- Total Height -->
+  <line x1="320" y1="50" x2="320" y2="350" stroke="black" stroke-dasharray="3,3" />
+  <text x="330" y="200" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Top Width -->
+  <line x1="100" y1="60" x2="300" y2="60" stroke="black" stroke-dasharray="3,3" />
+  <text x="200" y1="75" text-anchor="middle" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="50" y1="350" x2="50" y2="150" stroke="black" stroke-dasharray="3,3" />
+  <text x="40" y="250" font-family="Arial" font-size="14" text-anchor="end">12 ft depth</text>
+  
+  <!-- Labels for context -->
+  <text x="200" y="380" text-anchor="middle" font-family="Arial" font-size="12">Apex (Bottom)</text>
+</svg>

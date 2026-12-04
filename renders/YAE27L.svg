@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background -->
+  <rect width="400" height="500" fill="white" />
+  
+  <!-- Pyramid Tank -->
+  <path d="M200,450 L100,100 L300,100 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M100,100 L300,100 L100,100" stroke="black" stroke-width="1" />
+  <!-- Side view of the square base (implied) -->
+  <line x1="100" y1="100" x2="300" y2="100" stroke="black" stroke-width="2" />
+  
+  <!-- Water Level -->
+  <!-- The tank is 18ft tall. Water is 12ft deep from the bottom point.
+       Total height 100 to 450 is 350 units.
+       12/18 of 350 is approx 233 units up from bottom.
+       450 - 233 = 217.
+  -->
+  <path d="M100,217 L300,217" stroke="blue" stroke-width="2" stroke-dasharray="4" data-role="water_surface" />
+  <path d="M200,450 L100,217 L300,217 L200,450" fill="lightblue" opacity="0.3" data-role="water" />
+
+  <!-- Labels -->
+  <text x="210" y="480" font-family="Arial" font-size="14">Point (Bottom)</text>
+  <text x="210" y="90" font-family="Arial" font-size="14">Top (Square Opening)</text>
+  
+  <!-- Dimensions -->
+  <line x1="100" y1="100" x2="300" y2="100" />
+  <text x="185" y="95" font-family="Arial" font-size="12">10 ft</text>
+  
+  <line x1="100" y1="100" x2="100" y2="450" stroke="gray" stroke-dasharray="2" />
+  <text x="40" y="275" font-family="Arial" font-size="12" transform="rotate(-90, 40, 275)">18 ft (Total Height)</text>
+  
+  <line x1="100" y1="450" x2="100" y2="217" stroke="red" stroke-dasharray="2" />
+  <text x="40" y="333" font-family="Arial" font-size="12" transform="rotate(-90, 40, 333)">12 ft (Water Depth)</text>
+</svg>

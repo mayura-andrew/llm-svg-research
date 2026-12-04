@@ -1,0 +1,56 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definitions for gradients and styles -->
+  <defs>
+    <marker>
+      <cx>0</cx>
+      <cy>0</cy>
+      <markerWidth>4</markerWidth>
+      <markerHeight>4</markerHeight>
+      <markerUnits>div</markerUnits>
+      <markerRef>closed</markerRef>
+      <target>none</target>
+    </marker>
+  </defs>
+
+  <!-- Tank Geometry -->
+  <!-- The tank is a pyramid with a square top. 
+       Base is 10ft wide, Height is 18ft.
+       The vertex is at the bottom. -->
+  <path d="M 100,500 L 300,500 L 200,50 L 100,500 Z" 
+        fill="none" stroke="black" stroke-width="2" 
+        data-role="tank" />
+  <path d="M 100,500 L 300,500 L 200,50 L 100,500 Z" 
+        fill="rgba(0, 150, 255, 0.1)" />
+
+  <!-- Water Surface -->
+  <!-- Depth is 12ft from the point. 
+       Total height is 18ft. 
+       We use a linear ratio to find the y-coordinate. 
+       Point is at 500. Top is at 50. Height is 450 units.
+       12ft/18ft = 2/3 of the way up from the bottom.
+       500 - (2/3 * 450) = 200. -->
+  <line x1="133" y1="200" x2="267" y2="200" stroke="blue" stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M 133,200 L 267,200 L 200,500 L 133,200 Z" 
+        fill="rgba(0, 100, 200, 0.3)" />
+
+  <!-- Labels -->
+  <!-- Tank Height -->
+  <line x1="320,50" y1="50" x2="320,500" x2="500" /> <!-- Not ideal for SVG line -->
+  <line x1="320,50" y1="50" x2="320,500" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="275" font-family="Arial" font-size="14">18 ft</text>
+  <text x="320" y="40" font-family="Arial" font-size="12">Top</text>
+
+  <!-- Water Depth -->
+  <line x1="20,500" y1="500" x2="20,200" stroke="black" stroke-dasharray="4" />
+  <text x="10" y="350" font-family="Arial" font-size="14">12 ft</text>
+  <text x="10" y="515" font-family="Arial" font-size="12">Vertex</text>
+
+  <!-- Square Top Label -->
+  <text x="180" y="30" font-family="Arial" font-size="14">10 ft x 10 ft</text>
+  
+  <!-- Reference line for depth measurement -->
+  <line x1="20" y1="500" x2="100" y2="500" stroke="black" />
+</svg>

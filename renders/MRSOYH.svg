@@ -1,0 +1,50 @@
+<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .tank { fill: none; stroke: #333; stroke-width: 2; stroke-linecap: round; }
+    .water_surface { fill: none; stroke: #333; stroke-width: 2; stroke-dasharray: 5,5; }
+    .water_fill { fill: #4facfe; opacity: 0.7; }
+    .label { font-family: Arial, sans-serif; font-size: 14px; fill: #000; text-anchor: middle; }
+    .dim_line { stroke: #333; stroke-width: 1; fill: none; stroke-dasharray: 4,4; }
+    .dim_text { font-family: Arial, sans-serif; font-size: 12px; fill: #000; }
+  </style>
+
+  <!-- Tank Outline (Cone) -->
+  <!-- Vertex at (150, 150). Top radius 60px (4m). Height 150px (10m). -->
+  <!-- Points: Vertex (150,150), Top-Left (90,0), Top-Right (210,0) -->
+  <path class="tank" d="M 150 150 L 90 0 L 210 0 L 150 150 Z" />
+
+  <!-- Water Surface -->
+  <!-- Depth 6m. y = 150 - (6/10)*150 = 60. Radius 2.4m -> 36px. -->
+  <!-- Ellipse centered at (150, 60) -->
+  <ellipse class="water_surface" cx="150" cy="60" rx="36" ry="60" />
+
+  <!-- Water Region (Filled part of cone) -->
+  <!-- Polygon: Vertex to Water Surface Left to Water Surface Right to Vertex -->
+  <!-- Vertices: (150,150), (54, 60), (246, 60) -->
+  <polygon class="water_fill" points="150,150 54,60 246,60 150,150" />
+
+  <!-- Dimensions and Labels -->
+
+  <!-- Tank Height Label -->
+  <line class="dim_line" x1="145" y1="150" x2="145" y2="0" />
+  <line class="dim_line" x1="155" y1="150" x2="155" y2="0" />
+  <line class="dim_line" x1="150" y1="0" x2="150" y2="150" />
+  <text class="dim_text" x="150" y="75">10 m</text>
+  <text class="dim_text" x="150" y="160">Vertex</text>
+
+  <!-- Top Radius Label -->
+  <line class="dim_line" x1="90" y1="10" x2="150" y2="10" />
+  <text class="dim_text" x="120" y="5">4 m</text>
+
+  <!-- Water Depth Label -->
+  <!-- From Vertex (150,150) to Water Surface (150,60) -->
+  <line class="dim_line" x1="145" y1="150" x2="145" y2="60" />
+  <line class="dim_line" x1="155" y1="150" x2="155" y2="60" />
+  <line class="dim_line" x1="150" y1="60" x2="150" y2="150" />
+  <text class="dim_text" x="150" y="105">6 m</text>
+
+  <!-- Flow Rate Label (Text only, placed near the side) -->
+  <text class="label" x="220" y="100">Water flows out at 2 m³/min</text>
+
+</svg>

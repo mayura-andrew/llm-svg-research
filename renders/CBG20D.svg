@@ -1,0 +1,47 @@
+<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .text-label { font-family: sans-serif; font-size: 14px; fill: black; }
+    .dimension-line { stroke: black; stroke-width: 1; fill: none; }
+    .arrow-head { fill: black; }
+  </style>
+
+  <!-- 
+    Geometry:
+    Corner at (0, 100).
+    Scale: 1 ft = 10 units.
+    Top of ladder (y_top): 100 - (10 * sqrt(75)) = 100 - 86.6 = 13.4
+    Bottom of ladder (x_bot): 0 + (10 * 5) = 50
+  -->
+
+  <!-- Wall -->
+  <line x1="0" y1="13.4" x2="0" y2="100" stroke="black" stroke-width="2" data-role="wall" />
+
+  <!-- Ground -->
+  <line x1="0" y1="100" x2="100" y2="100" stroke="black" stroke-width="2" data-role="ground" />
+
+  <!-- Ladder -->
+  <line x1="0" y1="13.4" x2="50" y2="100" stroke="black" stroke-width="3" data-role="ladder" />
+
+  <!-- Labels for given quantities -->
+  <!-- Ladder length label -->
+  <text x="25" y="55" class="text-label" style="text-anchor: middle;">10 ft</text>
+  
+  <!-- Bottom distance label -->
+  <text x="65" y="105" class="text-label" style="text-anchor: middle;">5 ft</text>
+  <line x1="50" y1="100" x2="50" y2="110" stroke="black" stroke-width="1" />
+
+  <!-- Rate of top sliding label -->
+  <line x1="0" y1="13.4" x2="0" y2="25" stroke="black" stroke-width="1" marker-end="url(#arrow)" />
+  <text x="0" y="30" class="text-label" style="text-anchor: middle;">2 ft/sec</text>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" class="arrow-head" />
+    </marker>
+  </defs>
+
+  <!-- Corner label (optional context) -->
+  <text x="10" y="115" class="text-label" style="font-size: 10px;">Ground</text>
+  <text x="10" y="125" class="text-label" style="font-size: 10px;">Wall</text>
+
+</svg>

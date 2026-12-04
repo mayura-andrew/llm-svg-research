@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+  <!-- Ground Line -->
+  <line x1="20" y1="230" x2="380" y2="230" stroke="black" stroke-width="2" fill="none" data-role="ground"/>
+  
+  <!-- Label for ground level -->
+  <text x="200" y="250" font-family="Arial" font-size="14" text-anchor="middle">Ground</text>
+
+  <!-- Tall Pole (20 ft) -->
+  <!-- Position: x=60, height=20 units (scaled down for diagram: 20ft -> 80px, 10ft -> 40px) -->
+  <line x1="60" y1="230" x2="60" y2="150" stroke="black" stroke-width="3" fill="none" data-role="pole_tall"/>
+  <text x="70" y="145" font-family="Arial" font-size="14" font-weight="bold">20 ft</text>
+
+  <!-- Short Pole (10 ft) -->
+  <!-- Position: x=340, height=10 units (scaled down: 10ft -> 40px) -->
+  <line x1="340" y1="230" x2="340" y2="190" stroke="black" stroke-width="3" fill="none" data-role="pole_short"/>
+  <text x="350" y="185" font-family="Arial" font-size="14" font-weight="bold">10 ft</text>
+
+  <!-- Distance Label (30 ft) -->
+  <line x1="60" y1="230" x2="340" y2="230" stroke="black" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="200" y="260" font-family="Arial" font-size="14" text-anchor="middle">30 ft distance</text>
+
+  <!-- Wire -->
+  <!-- Goes from top of tall pole (60, 150) to a point on ground between poles, then up to top of short pole (340, 190) -->
+  <!-- The point on the ground is represented by a dot at x=200 (midpoint visually, but technically variable) -->
+  <line x1="60" y1="150" x2="200" y2="230" stroke="red" stroke-width="2" fill="none" data-role="wire"/>
+  <line x1="200" y1="230" x2="340" y2="190" stroke="red" stroke-width="2" fill="none" data-role="wire"/>
+  
+  <!-- Point on ground marker -->
+  <circle cx="200" cy="230" r="4" fill="red" data-role="wire"/>
+</svg>

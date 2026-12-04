@@ -1,0 +1,48 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .label { font-family: Arial, sans-serif; font-size: 14px; fill: black; }
+    .dimension { font-family: Arial, sans-serif; font-size: 14px; fill: black; text-anchor: middle; }
+    .water-fill { fill: lightblue; opacity: 0.6; }
+  </style>
+
+  <!-- 1. Water Surface (Horizontal line at the top) -->
+  <!-- Coordinates: x from 20 to 380, y = 15 -->
+  <line x1="20" y1="15" x2="380" y2="15" stroke="black" stroke-width="2" stroke-dasharray="5,5" />
+  <text x="200" y="5" class="label">Water Surface</text>
+
+  <!-- 2. Trough End (Inverted Isosceles Triangle) -->
+  <!-- Base: (20, 15) to (380, 15) -->
+  <!-- Vertex: (200, 81.7) [Calculated: 15 + (4/6)*100] -->
+  <polygon points="20,15 380,15 200,81.7" fill="none" stroke="black" stroke-width="2" data-role="trough_end" />
+
+  <!-- 3. Water Region (Filled triangle) -->
+  <!-- Fills the triangle up to the water surface -->
+  <polygon points="20,15 380,15 200,81.7" fill="lightblue" opacity="0.6" data-role="water" />
+
+  <!-- Dimensions and Labels -->
+  
+  <!-- Base Length Label -->
+  <line x1="20" y1="25" x2="380" y2="25" stroke="black" stroke-width="1" />
+  <text x="200" y="35" class="dimension">Base = 6 m</text>
+
+  <!-- Triangle Height Label -->
+  <!-- Line from base midpoint to vertex -->
+  <line x1="200" y1="15" x2="200" y2="81.7" stroke="black" stroke-width="1" stroke-dasharray="4,2" />
+  <text x="200" y="50" class="dimension">Height = 4 m</text>
+
+  <!-- Trough Length Label -->
+  <!-- Line from vertex downwards -->
+  <line x1="200" y1="81.7" x2="200" y2="281.7" stroke="black" stroke-width="1" stroke-dasharray="4,2" />
+  <text x="200" y="110" class="dimension">Length = 12 m</text>
+
+  <!-- Trough Outline (Side lines extending down) -->
+  <!-- Left side: (20, 15) to (20, 281.7) -->
+  <!-- Right side: (380, 15) to (380, 281.7) -->
+  <line x1="20" y1="15" x2="20" y2="281.7" stroke="black" stroke-width="2" />
+  <line x1="380" y1="15" x2="380" y2="281.7" stroke="black" stroke-width="2" />
+  
+  <!-- Bottom of trough (Line at bottom) -->
+  <line x1="20" y1="281.7" x2="380" y2="281.7" stroke="black" stroke-width="2" />
+
+</svg>

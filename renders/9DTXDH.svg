@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" style="background-color: white;">
+  <!-- Labels -->
+  <text x="200" y="20" text-anchor="middle" font-family="Arial" font-size="16">Inverted Pyramid Tank</text>
+  
+  <!-- Tank Outline -->
+  <!-- The tank is 18ft tall. 18 * 30 = 540 units. -->
+  <!-- Apex at (200, 550). Top width is 10ft * 30 = 300 units. -->
+  <polygon data-role="tank" points="50,10 350,10 200,550" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <!-- Water is 12ft deep from the bottom. 12 * 30 = 360 units. -->
+  <!-- 550 - 360 = 190 -->
+  <line x1="50" y1="190" x2="350" y2="190" stroke="blue" stroke-width="3" stroke-dasharray="5,5" />
+  <text x="200" y="180" text-anchor="middle" fill="blue" font-family="Arial" font-size="14">Water Surface</text>
+
+  <!-- Dimensions -->
+  <!-- Height arrow -->
+  <line x1="370" y1="10" x2="370" y2="550" stroke="black" stroke-width="1" />
+  <path d="M 370 10 L 380 10 L 380 550 L 370 550 Z" fill="none" />
+  <text x="385" y="280" transform="rotate(90, 385, 280)" font-family="Arial" font-size="14">18 ft</text>
+
+  <!-- Top Width -->
+  <line x1="50" y1="20" x2="350" y2="20" stroke="black" stroke-width="1" />
+  <text x="200" y="40" text-anchor="middle" font-family="Arial" font-size="14">10 ft wide top</text>
+
+  <!-- Water Depth -->
+  <line x1="50" y1="190" x2="50" y2="550" stroke="black" stroke-width="1" />
+  <text x="40" y="370" transform="rotate(-90, 40, 370)" font-family="Arial" font-size="14">12 ft depth</text>
+
+  <!-- Water Region -->
+  <polygon data-role="water" points="50,190 350,190 200,550" fill="rgba(0, 150, 255, 0.2)" />
+</svg>

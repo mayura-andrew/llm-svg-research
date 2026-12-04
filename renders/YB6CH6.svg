@@ -1,0 +1,40 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background/Aesthetics -->
+  <rect width="400" height="600" fill="#ffffff" />
+  
+  <!-- Tank Outline (Pyramid) -->
+  <!-- Base is at the top, vertex is at the bottom -->
+  <path d="M 100,50 L 300,50 L 200,550 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M 100,50 L 300,50 L 200,550 L 100,50" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <!-- Adding side walls for a 3D perspective effect -->
+  <path d="M 100,50 L 300,50 L 200,550 L 100,50" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <!-- Depth is 12ft from bottom (point). Total height is 18ft.
+       The height of the tank is 500 units (from y=50 to y=550).
+       The water surface is 12/18 of the way up from the vertex.
+       The vertex is at y=550. 12/18 of 500 units is 333.3 units.
+       550 - 333.3 = 216.7. Let's place it at y=217.
+  -->
+  <line x1="100" y1="217" x2="300" y2="217" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Body -->
+  <path d="M 100,217 L 300,217 L 200,550 L 100,217" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+  
+  <!-- Labels -->
+  <!-- Tank Dimensions -->
+  <text x="200" y="30" text-anchor="middle" font-family="Arial" font-size="14">Square Top (10 ft side)</text>
+  
+  <!-- Height Labels -->
+  <!-- Total Height -->
+  <line x1="320" y1="50" x2="320" y2="550" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="300" font-family="Arial" font-size="14" transform="rotate(90, 330, 300)">18 ft (Total Height)</text>
+  
+  <!-- Water Depth -->
+  <line x1="50" y1="550" x2="50" y2="217" stroke="blue" stroke-dasharray="4" />
+  <text x="40" y="380" font-family="Arial" font-size="14" fill="blue" transform="rotate(-90, 40, 380)">12 ft (Water Depth)</text>
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="550" r="3" fill="black" />
+  <text x="200" y="570" text-anchor="middle" font-family="Arial" font-size="12">Vertex (Point)</text>
+</svg>

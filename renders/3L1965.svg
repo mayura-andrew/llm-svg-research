@@ -1,0 +1,40 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Tank Setup -->
+  <!-- The tank is represented as an inverted triangle (cone side view) -->
+  <!-- Vertex at bottom center (200, 550), Base at top (0, 50) to (400, 50) -->
+  <path d="M200,550 L40,50 L400,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- The top circle/base of the cone -->
+  <line x1="40" y1="50" x2="400" y2="50" stroke="black" stroke-width="2" />
+  
+  <!-- Dimensions of the tank -->
+  <!-- Height 10m -->
+  <line x1="40" y1="50" x2="40" y2="150" stroke="black" stroke-dasharray="4" />
+  <text x="30" y="100" font-size="14" transform="rotate(-90, 40, 100)">10 m</text>
+  
+  <!-- Radius 4m -->
+  <line x1="40" y1="50" x2="100" y2="50" stroke="black" stroke-dasharray="4" />
+  <text x="70" y="40" font-size="14">4 m</text>
+
+  <!-- Water Surface -->
+  <!-- Depth is 6m from the bottom vertex (550) -->
+  <!-- Since total height is 10m (from y=50 to y=550, total 500 units) -->
+  <!-- 6m depth means the surface is at y = 550 - (6/10 * 500) = 550 - 300 = 250 -->
+  <line x1="100" y1="250" x2="300" y2="250" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M200,550 L100,250 L300,250 Z" fill="rgba(0, 0, 255, 0.2)" data-role="water" />
+
+  <!-- Labels for variables -->
+  <!-- Radius at surface -->
+  <line x1="100" y1="250" x2="150" y2="250" stroke="black" stroke-dasharray="2" />
+  <text x="160" y="255" font-size="14" fill="red">r</text>
+  
+  <!-- Depth label -->
+  <line x1="200" y1="550" x2="200" y2="250" stroke="black" stroke-dasharray="2" />
+  <text x="205" y="400" font-size="14">6 m</text>
+
+  <!-- Flow indicator -->
+  <path d="M200,550 L200,500 L180,500" stroke="red" stroke-width="2" fill="none" />
+  <text x="210" y="530" font-size="12" fill="red">Outflow</text>
+</svg>

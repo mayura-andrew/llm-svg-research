@@ -1,0 +1,23 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Ground -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall -->
+  <line x1="50" y1="50" x2="50" y2="250" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ladder -->
+  <!-- Using Pythagorean theorem to place the ladder: 
+       Base is at (150, 250), Wall contact is at (50, 100). 
+       Length = sqrt((150-50)^2 + (250-100)^2) = sqrt(100^2 + 150^2) approx 180.
+       Wait, the problem says it is 10ft long and 5ft from wall.
+       If base is at 5, height is sqrt(100-25) = sqrt(75) approx 8.66.
+       Let's scale the drawing to fit.
+  -->
+  <line x1="100" y1="250" x2="50" y2="134" stroke="blue" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="105" y="240" font-family="Arial" font-size="14">5 ft</text>
+  <text x="30" y="130" font-family="Arial" font-size="14">y</text>
+  <text x="120" y="180" font-family="Arial" font-size="14">x</text>
+  <text x="65" y="100" font-family="Arial" font-size="14">10 ft</text>
+</svg>

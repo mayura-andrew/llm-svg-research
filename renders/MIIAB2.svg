@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Ground -->
+  <line x1="0" y1="350" x2="400" y2="350" stroke="black" stroke-width="2" />
+  <text x="300" y="370" font-family="Arial" font-size="14">Ground</text>
+
+  <!-- Wall -->
+  <line x1="50" y1="0" x2="50" y2="350" stroke="black" stroke-width="2" />
+  <text x="20" y="175" font-family="Arial" font-size="14" transform="rotate(-90, 20, 175)">Wall</text>
+
+  <!-- Ladder -->
+  <line x1="50" y1="4" x2="250" y2="350" stroke="blue" stroke-width="4" stroke-linecap="round" />
+  <text x="130" y="150" font-family="Arial" font-size="14" transform="rotate(-30, 130, 150)">10 ft</text>
+
+  <!-- Dimension markers -->
+  <!-- Distance from wall to bottom -->
+  <line x1="50" y1="350" x2="250" y2="350" stroke="red" stroke-dasharray="4" />
+  <text x="140" y="365" font-family="Arial" font-size="14" fill="red">5 ft</text>
+
+  <!-- Movement indicator -->
+  <path d="M 50,10 L 50,40" stroke="green" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="60" y="30" font-family="Arial" font-size="14" fill="green">2 ft/sec</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="2" orient="auto">
+      <path d="M0,0 L0,4 L2,2 Z" fill="green" />
+    </marker>
+  </defs>
+
+  <!-- Labels for clarity -->
+  <text x="50" y="370" font-family="Arial" font-size="14">Base</text>
+  <text x="50" y="10" font-family="Arial" font-size="14">Top of ladder</text>
+</svg>

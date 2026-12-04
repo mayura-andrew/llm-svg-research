@@ -1,0 +1,22 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground line -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall line -->
+  <line x1="100" y1="50" x2="100" y2="350" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ladder (Hypotenuse) -->
+  <!-- Based on a right triangle where the base is 5 units and hypotenuse is 10 units -->
+  <!-- Using Pythagorean theorem: h^2 = a^2 + b^2 -> 10^2 = 5^2 + b^2 -> 100 = 25 + 75 -> b = sqrt(75) approx 8.66 -->
+  <!-- Position of bottom: (100+5, 350) = (105, 350) -->
+  <!-- Position of top: (100, 350-86.6) = (100, 263.4) -->
+  <!-- Scale factor: 10 units = 86.6 pixels -->
+  <line x1="105" y1="350" x2="100" y2="263" stroke="red" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="120" y="340" font-family="Arial" font-size="14">x = 5 ft</text>
+  <text x="105" y="250" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Right angle indicator -->
+  <path d="M 100 350 L 100 330 L 120 330" fill="none" stroke="black" />
+</svg>

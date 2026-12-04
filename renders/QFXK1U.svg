@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" style="background-color: white;">
+  <!-- Ground -->
+  <line x1="0" y1="350" x2="400" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall -->
+  <line x1="0" y1="350" x2="0" y2="50" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ladder -->
+  <line x1="0" y1="4" x2="200" y2="350" stroke="red" stroke-width="6" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="220" y="370" font-family="Arial" font-size="14">Ground</text>
+  <text x="-30" y="200" font-family="Arial" font-size="14" transform="rotate(-90, -30, 200)">Wall</text>
+  
+  <!-- Ladder length label -->
+  <text x="100" y="150" font-family="Arial" font-size="14" rotation="30" textAnchor="middle">10 ft</text>
+  
+  <!-- Distance from wall label -->
+  <text x="100" y="370" font-family="Arial" font-size="14" textAnchor="middle">5 ft</text>
+</svg>

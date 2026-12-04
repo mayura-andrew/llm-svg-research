@@ -1,0 +1,34 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Wall -->
+  <line x1="100" y1="50" x2="100" y2="350" stroke="black" stroke-width="3" data-role="wall" />
+  
+  <!-- Ground -->
+  <line x1="100" y1="350" x2="350" y2="350" stroke="black" stroke-width="3" data-role="ground" />
+  
+  <!-- Right angle indicator -->
+  <polyline points="100,350 100,320 140,320" fill="none" stroke="black" stroke-width="1" />
+
+  <!-- Ladder -->
+  <!-- Based on Pythagorean theorem: 10^2 = x^2 + y^2. 
+       If x=5, y = sqrt(100-25) = sqrt(75) approx 8.66. 
+       Distance from bottom (100,350) to wall (100, 350-8.66) is 5.
+  -->
+  <line x1="100" y1="263.4" x2="150" y2="350" stroke="red" stroke-width="4" data-role="ladder" />
+
+  <!-- Labels -->
+  <text x="105" y="200" font-family="Arial" font-size="14">Wall</text>
+  <text x="180" y="380" font-family="Arial" font-size="14">Ground</text>
+  
+  <!-- Ladder Length Label -->
+  <text x="120" y="280" font-family="Arial" font-size="14" rotation="30" textAnchor="middle">10 ft</text>
+  
+  <!-- Distance Label (5 ft) -->
+  <text x="125" y="370" font-family="Arial" font-size="14">5 ft</text>
+  
+  <!-- Variable Labels -->
+  <text x="105" y="250" font-family="Arial" font-size="14" textAnchor="end">y</text>
+  <text x="130" y="370" font-family="Arial" font-size="14">x</text>
+</svg>

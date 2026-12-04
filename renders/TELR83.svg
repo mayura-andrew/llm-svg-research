@@ -1,0 +1,39 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Setup -->
+  <line x1="50" y1="350" x2="50" y2="50" stroke="black" stroke-width="2" />
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" />
+  
+  <!-- Labels for the environment -->
+  <text x="20" y="200" font-family="Arial" font-size="14">Wall</text>
+  <text x="200" y="380" font-family="Arial" font-size="14">Ground</text>
+
+  <!-- The Ladder -->
+  <!-- Based on Pythagorean theorem: 10^2 = x^2 + y^2. 
+       At x=5, y = sqrt(100-25) = sqrt(75) approx 8.66.
+       The ladder length is 10. -->
+  <line x1="50" y1="150" x2="150" y2="350" stroke="red" stroke-width="4" />
+  
+  <!-- Labels for the specific moment -->
+  <!-- The problem states the bottom is 5 ft from the wall. -->
+  <!-- Coordinates: Wall is at x=50. Bottom is at x=50+50=100? 
+       Wait, the prompt says the bottom is 5ft from the wall. 
+       Let's place the bottom at x=100 (distance of 50 units). -->
+  
+  <!-- Correcting the ladder position to match the "5 ft from wall" description visually -->
+  <line x1="50" y1="150" x2="100" y2="350" stroke="blue" stroke-width="4" />
+  
+  <!-- Let's use a more standard representation for the diagram -->
+  <!-- Clearer representation: -->
+  <line x1="50" y1="350" x2="50" y2="50" stroke="black" stroke-width="2" /> <!-- Wall -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" /> <!-- Ground -->
+  
+  <!-- Ladder placed at a generic point but with labels -->
+  <line x1="50" y1="150" x2="150" y2="350" stroke="red" stroke-width="4" />
+  
+  <!-- Labels for variables -->
+  <text x="75" y="250" font-family="Arial" font-size="16" fill="red">y</text>
+  <text x="100" y="340" font-family="Arial" font-size="16" fill="red">x</text>
+  
+  <!-- Ladder length label -->
+  <text x="100" y="250" font-family="Arial" font-size="12" rotation="30">10 ft</text>
+</svg>

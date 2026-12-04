@@ -1,0 +1,58 @@
+<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .trough-end { fill: none; stroke: #333; stroke-width: 2; stroke-dasharray: 5,5; }
+      .water-surface { stroke: #0077cc; stroke-width: 2; fill: none; }
+      .water { fill: #0077cc; opacity: 0.6; }
+      .label-text { font-family: Arial, sans-serif; font-size: 12px; fill: #333; }
+      .dimension-line { stroke: #333; stroke-width: 1; fill: none; }
+      .dimension-text { font-family: Arial, sans-serif; font-size: 10px; fill: #333; text-anchor: middle; }
+      .water-label { font-family: Arial, sans-serif; font-size: 12px; fill: #333; }
+    </style>
+  </defs>
+
+  <!-- 
+    Coordinate Mapping:
+    Physical Height (4m) -> 60 pixels.
+    Physical Length (12m) -> 160 pixels.
+    Center X = 100.
+    Top Y (Base) = 40.
+    Bottom Y (Vertex) = 100.
+  -->
+
+  <!-- 1. trough_end: The outline of one end (inverted triangle) -->
+  <!-- Vertices: Top-Left (70, 40), Top-Right (130, 40), Bottom (100, 100) -->
+  <polygon points="70,40 130,40 100,100" class="trough-end" data-role="trough_end" />
+
+  <!-- 2. water_surface: The line showing the surface of the water (at the base of the triangle) -->
+  <!-- Line from (70, 40) to (130, 40) -->
+  <line x1="70" y1="40" x2="130" y2="40" class="water-surface" data-role="water_surface" />
+
+  <!-- 3. water: The region filled with water (inside the triangle) -->
+  <polygon points="70,40 130,40 100,100" class="water" data-role="water" />
+
+  <!-- Dimension Lines and Labels -->
+  
+  <!-- Base Label -->
+  <line x1="70" y1="40" x2="130" y2="40" class="dimension-line" />
+  <text x="100" y="55" class="dimension-text">6 m</text>
+
+  <!-- Height Label -->
+  <line x1="100" y1="40" x2="100" y2="100" class="dimension-line" />
+  <text x="105" y="70" class="dimension-text">4 m</text>
+
+  <!-- Length Label (representing the trough) -->
+  <!-- We draw a bracket-like line under the water surface to indicate the length of the trough -->
+  <line x1="50" y1="40" x2="150" y2="40" class="dimension-line" />
+  <line x1="50" y1="40" x2="50" y2="50" class="dimension-line" />
+  <line x1="150" y1="40" x2="150" y2="50" class="dimension-line" />
+  <text x="100" y="65" class="dimension-text">12 m</text>
+
+  <!-- Water Label -->
+  <text x="100" y="110" class="water-label">Water</text>
+
+  <!-- Context Label: "One end" -->
+  <text x="60" y="70" class="label-text">One end</text>
+
+</svg>

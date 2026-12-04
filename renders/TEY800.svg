@@ -1,0 +1,70 @@
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .tank { fill: none; stroke: #333; stroke-width: 2; stroke-dasharray: 5,5; }
+    .water_surface { stroke: #333; stroke-width: 2; fill: none; stroke-dasharray: 4,2; }
+    .water { fill: #4fc3f7; opacity: 0.7; }
+    .label { font-family: sans-serif; font-size: 12px; fill: #000; text-anchor: middle; }
+    .dim-line { stroke: #666; stroke-width: 1; }
+    .dim-text { font-family: sans-serif; font-size: 10px; fill: #000; }
+  </style>
+
+  <!-- Tank Outline (Inverted Pyramid) -->
+  <!-- Vertices: Top-Left(75,0), Top-Right(125,0), Bottom(100,90) -->
+  <polygon points="75,0 125,0 100,90" class="tank" data-role="tank"/>
+
+  <!-- Water Surface Line -->
+  <!-- Depth 12 ft. Top is 18 ft. Water is 12 ft deep. -->
+  <!-- Pixel conversion: 1 ft = 5 px. -->
+  <!-- Water surface y = 90 (bottom) - (12 * 5) = 30 -->
+  <!-- Width at water surface: Scale factor 5. Top width 10 -> 50px. -->
+  <!-- Triangle similarity: width decreases linearly. -->
+  <!-- y=0 width=50. y=90 width=0. y=30 width = 50 * (1 - 30/90) = 50 * 2/3 = 33.33 -->
+  <line x1="83.33" y1="30" x2="116.67" y2="30" class="water_surface" data-role="water_surface"/>
+
+  <!-- Water Region (Optional fill) -->
+  <polygon points="83.33,30 116.67,30 100,90" class="water" data-role="water"/>
+
+  <!-- Labels and Dimensions -->
+  
+  <!-- Height of Tank Label -->
+  <text x="100" y="110" class="label">Tank Height: 18 ft</text>
+  
+  <!-- Water Depth Label -->
+  <text x="100" y="60" class="label">Water Depth: 12 ft</text>
+
+  <!-- Top Width Label -->
+  <text x="100" y="-15" class="label">Top Width: 10 ft</text>
+  
+  <!-- Dimension Lines -->
+  <!-- Vertical line for Tank Height -->
+  <line x1="90" y1="0" x2="90" y2="90" class="dim-line"/>
+  <text x="85" y="45" class="dim-text" transform="rotate(-90 85 45)">18 ft</text>
+
+  <!-- Vertical line for Water Depth -->
+  <line x1="90" y1="30" x2="90" y2="90" class="dim-line"/>
+  <text x="85" y="60" class="dim-text" transform="rotate(-90 85 60)">12 ft</text>
+
+  <!-- Horizontal line for Top Width -->
+  <line x1="75" y1="5" x2="125" y2="5" class="dim-line"/>
+  <text x="100" y="5" class="dim-text">10 ft</text>
+
+  <!-- Horizontal line for Water Surface Width -->
+  <line x1="83.33" y1="25" x2="116.67" y2="25" class="dim-line"/>
+  <text x="100" y="25" class="dim-text">~33.3 ft</text>
+  
+  <!-- Arrows for dimension lines -->
+  <!-- Top arrow -->
+  <path d="M 75 5 L 72 5 L 72 2 L 75 2 Z" fill="#666"/>
+  <path d="M 125 5 L 128 5 L 128 2 L 125 2 Z" fill="#666"/>
+  
+  <!-- Water surface arrow -->
+  <path d="M 83.33 25 L 80.33 25 L 80.33 22 L 83.33 22 Z" fill="#666"/>
+  <path d="M 116.67 25 L 119.67 25 L 119.67 22 L 116.67 22 Z" fill="#666"/>
+
+  <!-- Water level indicator text -->
+  <text x="60" y="35" class="label">Water Surface</text>
+  <line x1="75" y1="35" x2="83.33" y2="35" class="dim-line" stroke-width="1"/>
+  <line x1="125" y1="35" x2="116.67" y2="35" class="dim-line" stroke-width="1"/>
+
+</svg>

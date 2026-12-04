@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Coordinate System -->
+  <!-- The tank is 4m high and 6m wide at the top. -->
+  <!-- We use a scale where 1 unit = 50 pixels. -->
+  <!-- Height: 4m * 50 = 200px. Width: 6m * 50 = 300px. -->
+
+  <!-- Trough End (Isosceles Triangle) -->
+  <!-- Vertex at bottom center, Base at top. -->
+  <path d="M 50,50 L 350,50 L 200,250 Z" 
+        fill="none" 
+        stroke="black" 
+        strokeWidth="2" 
+        data-role="trough_end" />
+
+  <!-- Water Surface -->
+  <!-- The problem states the tank is full to the top. -->
+  <line x1="50" y1="50" x2="350" y2="50" 
+        stroke="blue" 
+        strokeWidth="2" 
+        data-role="water_surface" />
+
+  <!-- Labels for Dimensions -->
+  <!-- Top Width -->
+  <text x="150" y="40" font-family="Arial" font-size="14" textAnchor="middle">6 m wide</text>
+  
+  <!-- Height -->
+  <line x1="360" y1="50" x2="360" y2="250" stroke="gray" strokeDasharray="4" />
+  <text x="370" y="150" font-family="Arial" font-size="14" transform="rotate(90, 370, 150)">4 m height</text>
+
+  <!-- Depth indicator (showing how depth is measured) -->
+  <line x1="100" y1="100" x2="100" y2="150" stroke="red" strokeWidth="1" />
+  <text x="105" y="125" font-family="Arial" font-size="12" fill="red">Depth (d)</text>
+
+  <!-- Perspective indicator for the 12m length -->
+  <line x1="350" y1="50" x2="400" y2="20" stroke="black" strokeWidth="1" />
+  <line x1="350" y1="250" x2="400" y2="230" stroke="black" strokeWidth="1" />
+  <text x="380" y="30" font-family="Arial" font-size="12" transform="rotate(-30, 380, 30)">12 m long</text>
+
+</svg>

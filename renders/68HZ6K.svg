@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank Outline -->
+  <path d="M 200,450 L 200,50" stroke="black" stroke-width="2" />
+  <path d="M 200,50 A 160,160 0 0,1 360,50" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 200,50 A 160,160 0 0,1 40,50" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 40,50 L 200,450 L 40,50" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 360,50 L 200,450 L 360,50" fill="none" stroke="black" stroke-width="2" />
+  <ellipse cx="200" cy="50" rx="160" ry="30" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water -->
+  <path d="M 40,50 L 200,450 L 40,50" fill="none" stroke="blue" stroke-width="2" />
+  <!-- Actually, let's draw the cone sides properly -->
+  <path d="M 40,50 L 200,450 L 360,50" fill="none" stroke="black" stroke-width="2" />
+  <ellipse cx="200" cy="50" rx="160" ry="30" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <line x1="40" y1="210" x2="360" y2="210" stroke="blue" stroke-width="3" />
+  <path d="M 40,50 L 200,450 L 360,50" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Let's redo the cone shape for clarity -->
+  <defs>
+    <ellipse id="top_base" cx="200" cy="50" rx="160" ry="30" />
+  </defs>
+  
+  <g>
+    <!-- Tank Walls -->
+    <path d="M 40,50 L 200,450 L 360,50" fill="none" stroke="black" stroke-width="2" />
+    <ellipse cx="200" cy="50" rx="160" ry="30" fill="none" stroke="black" stroke-width="2" />
+    
+    <!-- Water Surface -->
+    <line x1="40" y1="210" x2="360" y2="210" stroke="blue" stroke-width="3" />
+    <!-- Water Volume (represented by the filled area below the surface) -->
+    <path d="M 40,50 L 200,450 L 360,50" fill="none" stroke="black" stroke-width="2" />
+    <!-- Actually, a cone is formed by the lines to the vertex -->
+    <!-- Let's draw the water level clearly -->
+    <path d="M 40,50 L 200,450 L 360,50" fill="none" stroke="black" stroke-width="2" />
+    
+    <!-- Re-drawing correctly -->
+    <path d="M 40,50 L 200,450 L 360,50" fill="none" stroke="black" stroke-width="2" />
+    <ellipse cx="200" cy="50" rx="160" ry="30" fill="none" stroke="black" stroke-width="2" />
+    <line x1="40" y1="210" x2="360" y2="210" stroke="blue" stroke-width="3" />
+    
+    <!-- This is a bit messy, let me clean it up in the final output -->
+  </g>
+</svg>

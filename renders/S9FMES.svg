@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Ground line -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Vertical Wall -->
+  <line x1="100" y1="50" x2="100" y2="350" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- The Ladder (Hypotenuse) -->
+  <!-- Calculated to form a right triangle where the bottom is 5 units from the wall -->
+  <!-- If bottom is at (100+50, 350) and top is at (100, 350-something) -->
+  <!-- To represent a 10ft ladder, we use a scale. -->
+  <line x1="100" y1="150" x2="220" y2="350" stroke="blue" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="120" y="250" font-family="Arial" font-size="14">Wall</text>
+  <text x="180" y="370" font-family="Arial" font-size="14">Ground</text>
+  <text x="150" y="140" font-family="Arial" font-size="14" text-anchor="middle">10 ft</text>
+  
+  <!-- Distance from wall label -->
+  <text x="140" y="370" font-family="Arial" font-size="14">5 ft</text>
+  
+  <!-- Movement indicators -->
+  <path d="M 100,170 L 100,130" stroke="red" stroke-width="2" marker-end="triangle" />
+  <text x="105" y="130" font-family="Arial" font-size="12" fill="red">2 ft/s</text>
+</svg>

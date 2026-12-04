@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" style="background-color: white;">
+  <!-- Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ladder -->
+  <line x1="50" y1="90" x2="200" y2="350" stroke="brown" stroke-width="6" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="150" y="370" font-family="Arial" font-size="14" text-anchor="middle">Ground</text>
+  <text x="30" y="200" font-family="Arial" font-size="14" transform="rotate(-90, 30, 200)">Wall</text>
+  
+  <!-- Ladder Length Label -->
+  <text x="110" y="150" font-family="Arial" font-size="14" transform="rotate(-35, 110, 150)">10 ft</text>
+  
+  <!-- Distance from Wall Label -->
+  <text x="125" y="340" font-family="Arial" font-size="14" text-anchor="middle">5 ft</text>
+  
+  <!-- Velocity Label -->
+  <path d="M 50,100 L 50,130" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="60" y="120" font-family="Arial" font-size="14" fill="red">2 ft/s</text>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="2" orient="auto">
+      <path d="M0,0 L0,4 L4,2 L0,0" fill="none" stroke="red" stroke-width="2" />
+    </marker>
+  </defs>
+</svg>

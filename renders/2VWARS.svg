@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Ground -->
+  <line x1="0" y1="350" x2="400" y2="350" stroke="black" stroke-width="2" />
+  <text x="350" y="370" font-family="Arial" font-size="14">Ground</text>
+  <rect x="100" y="0" width="10" height="350" fill="none" stroke="black" stroke-width="2" data-role="wall" />
+  <text x="70" y="175" font-family="Arial" font-size="14" transform="rotate(-90, 70, 175)">Wall</text>
+
+  <!-- Ladder -->
+  <line x1="100" y1="264" x2="200" y2="350" stroke="brown" stroke-width="8" data-role="ladder" />
+  
+  <!-- Dimension Indicators -->
+  <!-- Distance from wall to base -->
+  <line x1="100" y1="365" x2="200" y2="365" stroke="blue" stroke-dasharray="4" />
+  <text x="135" y="380" font-family="Arial" font-size="14" fill="blue">5 ft</text>
+  
+  <!-- Ladder Length -->
+  <line x1="100" y1="200" x2="100" y2="264" stroke="red" stroke-dasharray="4" />
+  <line x1="100" y1="200" x2="130" y2="200" stroke="red" stroke-dasharray="4" />
+  <text x="115" y="210" font-family="Arial" font-size="14" fill="red">10 ft</text>
+  
+  <!-- Better way to show ladder length -->
+  <text x="140" y="240" font-family="Arial" font-size="14" fill="red">Ladder (10 ft)</text>
+</svg>

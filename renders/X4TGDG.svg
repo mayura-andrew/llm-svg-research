@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Tank Outline -->
+  <path d="M200,350 L100,50 L300,50 L200,350 Z" 
+        fill="none" stroke="black" stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Perspective lines for the square top -->
+  <path d="M100,50 L150,80 L250,80 L300,50" 
+        fill="none" stroke="black" stroke-dasharray="4" />
+  <path d="M150,80 L200,350 L100,50" 
+        fill="none" stroke="black" stroke-dasharray="4" />
+  <path d="M250,80 L300,50 L200,350" 
+        fill="none" stroke="black" stroke-dasharray="4" />
+
+  <!-- Water Surface -->
+  <line x1="100" y1="150" x2="300" y2="150" 
+        stroke="blue" stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water body (shaded) -->
+  <path d="M100,150 L300,150 L200,350 L100,150" 
+        fill="rgba(0, 0, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Total Height -->
+  <line x1="320" y1="350" x2="320" y2="50" stroke="black" stroke-width="1" />
+  <text x="330" y="200" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="50" y1="350" x2="50" y2="150" stroke="black" stroke-width="1" />
+  <text x="30" y="250" font-family="Arial" font-size="14">12 ft</text>
+  
+  <!-- Top Width -->
+  <text x="170" y="40" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="350" r="3" fill="black" />
+</svg>

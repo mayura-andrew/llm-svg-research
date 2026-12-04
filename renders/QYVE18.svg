@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600">
+  <!-- Definitions for shading and styles -->
+  <defs>
+    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:blue;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:blue;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tank (Cone) -->
+  <!-- The cone is represented as a triangle/cone shape. 
+       Since it's a 2D diagram, we show the profile. -->
+  <path d="M 90,100 L 410,100 L 250,500 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Top of the tank (Circle representation) -->
+  <ellipse cx="250" cy="100" rx="160" ry="40" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="1" />
+
+  <!-- Water Surface -->
+  <line x1="154" y1="260" x2="346" y2="260" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+
+  <!-- Water volume -->
+  <path d="M 154,260 L 346,260 L 250,500 L 154,260 Z" 
+        fill="url(#waterGradient)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Total Height -->
+  <line x1="440" y1="100" x2="440" y2="500" stroke="black" stroke-dasharray="4" />
+  <text x="450" y="300" font-family="Arial" font-size="14">10 m</text>
+
+  <!-- Top Radius -->
+  <line x1="250" y1="100" x2="410" y2="100" stroke="black" />
+  <text x="330" y="90" font-family="Arial" font-size="14">4 m</text>
+
+  <!-- Water Depth -->
+  <line x1="100" y1="500" x2="100" y2="260" stroke="blue" stroke-dasharray="4" />
+  <text x="60" y="380" font-family="Arial" font-size="14" fill="blue">6 m</text>
+
+  <!-- Annotations -->
+  <text x="250" y="550" font-family="Arial" font-size="14" text-anchor="middle">Cone Tank</text>
+  <text x="250" y="80" font-family="Arial" font-size="14" text-anchor="middle">Top Radius = 4 m</text>
+</svg>

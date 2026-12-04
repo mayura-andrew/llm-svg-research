@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <!-- Background / Guidelines -->
+  <line x1="120" y1="50" x2="180" y2="50" stroke="#ccc" stroke-dasharray="4" />
+  
+  <!-- Trough End -->
+  <path d="M 120 50 L 180 50 L 150 90 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="100" y1="50" x2="200" y2="50" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Labels -->
+  <text x="150" y="40" font-family="Arial" font-size="14" text-anchor="middle">Water Surface</text>
+  
+  <!-- Dimensions -->
+  <text x="150" y="30" font-family="Arial" font-size="12" text-anchor="middle">6 m</text>
+  
+  <!-- Vertex Label -->
+  <text x="150" y="105" font-family="Arial" font-size="12" text-anchor="middle">Vertex</text>
+  
+  <!-- Height Indicator -->
+  <line x1="185" y1="50" x2="185" y2="90" stroke="red" stroke-dasharray="2" />
+  <text x="190" y="70" font-family="Arial" font-size="12" fill="red">4 m</text>
+</svg>

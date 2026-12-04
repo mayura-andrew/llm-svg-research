@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background and Labels -->
+  <text x="200" y="380" font-family="Arial" font-size="14" text-anchor="middle">Cross-section of the tank end</text>
+  
+  <!-- The Triangle (Trough End) -->
+  <!-- Based on the problem: 
+       - It is an isosceles triangle (two equal sides).
+       - The "point" (vertex) is at the bottom.
+       - The "6m long side" is at the top (this is the base).
+       - The height is 4m.
+  -->
+  <path d="M 100,100 L 300,100 L 200,300 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+
+  <!-- Water Surface -->
+  <!-- The tank is filled "right up to the top" -->
+  <line x1="100" y1="100" x2="300" y2="100" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+
+  <!-- Dimensions and Labels -->
+  <!-- Top width (Base) -->
+  <line x1="100" y1="120" x2="300" y2="120" stroke="gray" stroke-dasharray="4" />
+  <text x="200" y="115" font-family="Arial" font-size="12" text-anchor="middle">6 m</text>
+
+  <!-- Height -->
+  <line x1="50" y1="100" x2="50" y2="300" stroke="gray" stroke-dasharray="4" />
+  <line x1="50" y1="100" x2="100" y2="100" stroke="black" />
+  <line x1="50" y1="300" x2="100" y2="300" stroke="black" />
+  <text x="40" y="200" font-family="Arial" font-size="12" transform="rotate(-90, 40, 200)">4 m</text>
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="300" r="3" fill="black" />
+  <text x="200" y="320" font-family="Arial" font-size="12" text-anchor="middle">Vertex (Apex)</text>
+</svg>

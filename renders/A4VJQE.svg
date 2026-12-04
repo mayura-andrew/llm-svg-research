@@ -1,0 +1,24 @@
+<svg viewBox="0 0 400 300" data-role="diagram">
+  <!-- Ground Line -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" fill="none" data-role="ground"/>
+  
+  <!-- Wall Line -->
+  <line x1="150" y1="250" x2="150" y2="50" stroke="black" stroke-width="2" fill="none" data-role="wall"/>
+  
+  <!-- Ladder (Hypotenuse) -->
+  <line x1="150" y1="50" x2="250" y2="250" stroke="red" stroke-width="3" fill="none" data-role="ladder"/>
+  
+  <!-- Labels -->
+  <!-- Wall Height Label (Top of ladder) -->
+  <text x="140" y="150" font-family="Arial" font-size="14" fill="blue">wall height</text>
+  
+  <!-- Ground Distance Label (Bottom of ladder) -->
+  <text x="280" y="270" font-family="Arial" font-size="14" fill="blue">5 ft from wall</text>
+  
+  <!-- Ladder Length Label -->
+  <text x="200" y="150" font-family="Arial" font-size="14" fill="red" text-anchor="middle">10-ft ladder</text>
+  
+  <!-- Rate Labels (Optional context, not calculated values) -->
+  <text x="130" y="80" font-family="Arial" font-size="12" fill="green">2 ft/sec down</text>
+  <text x="290" y="240" font-family="Arial" font-size="12" fill="green">moving along ground</text>
+</svg>

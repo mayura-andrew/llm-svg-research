@@ -1,0 +1,26 @@
+<svg width="400" height="600" viewBox="0 0 400 600" xmlns="http://www.microsoft.com/thermos/svg">
+  <!-- Tank Outline -->
+  <polygon points="200,500 90,100 310,100" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="126" y1="233" x2="274" y2="233" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Area -->
+  <polygon points="200,500 126,233 274,233" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <text x="200" y="520" text-anchor="middle" font-size="14">Vertex</text>
+  
+  <!-- Height Label -->
+  <line x1="330" y1="100" x2="330" y2="500" stroke="black" stroke-dasharray="4" />
+  <text x="340" y="300" font-size="14">18 ft</text>
+  
+  <!-- Top Width Label -->
+  <text x="200" y="90" text-anchor="middle" font-size="14">10 ft</text>
+  
+  <!-- Water Depth Label -->
+  <line x1="50" y1="233" x2="50" y2="500" stroke="black" stroke-dasharray="4" />
+  <text x="40" y="366" font-size="14">12 ft</text>
+  <path d="M 50,233 L 80,233" stroke="black" />
+  <path d="M 50,500 L 80,500" stroke="black" />
+</svg>

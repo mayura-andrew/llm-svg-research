@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" data-role="diagram">
+  <!-- Tank Outline (Pyramid with point down, square top) -->
+  <polygon points="200,10 180,20 160,20 140,20 120,20 100,20 80,20 60,20 40,20 20,20 20,10" 
+           fill="none" stroke="black" stroke-width="2" data-role="tank"/>
+  
+  <!-- Water Surface (Line across the water level) -->
+  <!-- Water depth is 12ft from the bottom (point at y=10). Total height is 18ft. -->
+  <!-- So water surface is at y = 10 + 12 = 22. -->
+  <!-- The width of the pyramid at y=22 needs to be calculated visually or approximated for schematic. -->
+  <!-- Using similar triangles: At y=10 (tip), width=0. At y=20 (top), width=80 (from x=80 to x=200). -->
+  <!-- Height of full tank = 10. Half height = 5. Width at half height = 40. -->
+  <!-- Water depth = 12. Total height = 18. Ratio = 12/18 = 2/3. -->
+  <!-- Width at water surface = (2/3) * Total Width = (2/3) * 80 = 53.33. -->
+  <!-- Center x = 200. Left x = 200 - 26.66 = 173.34. Right x = 200 + 26.66 = 226.66. -->
+  <line x1="173.34" y1="22" x2="226.66" y2="22" stroke="blue" stroke-width="3" stroke-dasharray="5,5" data-role="water_surface"/>
+
+  <!-- Water Region (Filled area below the water surface and inside the tank) -->
+  <polygon points="200,10 173.34,22 226.66,22" 
+           fill="cyan" opacity="0.5" data-role="water"/>
+  
+  <!-- Labels for dimensions -->
+  <!-- Label for Tank Height -->
+  <text x="210" y="65" font-family="Arial" font-size="14" fill="black">Height: 18 ft</text>
+  
+  <!-- Label for Top Width (Side length) -->
+  <line x1="120" y1="20" x2="280" y2="20" stroke="black" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="200" y="25" font-family="Arial" font-size="14" fill="black">Side: 10 ft</text>
+  
+  <!-- Label for Water Depth -->
+  <line x1="200" y1="10" x2="200" y2="22" stroke="red" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="180" y="17" font-family="Arial" font-size="12" fill="red">Depth: 12 ft</text>
+
+  <!-- Arrow markers definition -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="black"/>
+    </marker>
+  </defs>
+
+  <!-- Axis/Reference lines for clarity (optional subtle grid) -->
+  <line x1="200" y1="10" x2="200" y2="100" stroke="gray" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <line x1="200" y1="100" x2="280" y2="100" stroke="gray" stroke-width="0.5"/>
+  <line x1="200" y1="100" x2="120" y2="100" stroke="gray" stroke-width="0.5"/>
+  <text x="200" y="115" font-family="Arial" font-size="10" fill="gray">Bottom</text>
+  <text x="280" y="105" font-family="Arial" font-size="10" fill="gray">Top</text>
+
+</svg>

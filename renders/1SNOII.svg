@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <!-- Background / Guidelines -->
+  <line x1="200" y1="500" x2="200" y2="100" stroke="#ccc" stroke-dasharray="4" />
+  
+  <!-- Tank Outline -->
+  <path d="M200,500 L100,320 L300,320 L200,500 Z" 
+        fill="none" stroke="black" stroke-width="2" 
+        data-role="tank" />
+  <!-- Adding the top square perspective -->
+  <line x1="100" y1="320" x2="300" y2="320" stroke="black" stroke-width="2" />
+  <line x1="100" y1="320" x2="100" y2="280" stroke="black" stroke-width="1" />
+  <line x1="300" y1="320" x2="300" y2="280" stroke="black" stroke-width="1" />
+  <line x1="100" y1="280" x2="300" y2="280" stroke="black" stroke-width="1" />
+
+  <!-- Water -->
+  <path d="M200,500 L100,320 L300,320 L200,500" 
+        fill="rgba(0, 150, 255, 0.3)" stroke="blue" stroke-width="1" />
+  
+  <!-- Water Surface Line -->
+  <line x1="133.3" y1="380" x2="266.7" y2="380" stroke="blue" stroke-width="2" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  <!-- Total Height -->
+  <line x1="200" y1="500" x2="200" y2="320" stroke="black" stroke-width="1" />
+  <text x="205" y="410" font-family="Arial" font-size="14">18 ft</text>
+
+  <!-- Water Depth -->
+  <line x1="200" y1="500" x2="200" y2="380" stroke="black" stroke-width="1" />
+  <text x="205" y="440" font-family="Arial" font-size="14" fill="blue">12 ft</text>
+
+  <!-- Top Width -->
+  <text x="185" y="310" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Labels for Tank -->
+  <text x="10" y="300" font-family="Arial" font-size="16" font-weight="bold">Pyramid Tank</text>
+</svg>

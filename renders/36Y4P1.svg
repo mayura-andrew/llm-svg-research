@@ -1,0 +1,45 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.wikimedia.org/2002/03/02/SVG.svg">
+  <!-- Background / Coordinate System -->
+  <!-- The vertex is at the bottom center -->
+  
+  <!-- The Tank (represented as a triangle in side view) -->
+  <!-- Base width is 10, Height is 18. 
+       Scaling: Height 18 units -> 450 pixels. Width 10 units -> 250 pixels. -->
+  <path d="M 200,550 L 50,100 L 350,100 Z" 
+        fill="none" 
+        stroke="black" 
+        strokeWidth="2" 
+        data-role="tank" />
+  
+  <!-- Water Surface -->
+  <!-- Depth is 12 ft from the bottom. 
+       The height of the tank is 18. 
+       The water surface is at (12/18) of the way up from the vertex.
+       Calculation: 550 - (12/18 * 450) = 550 - 300 = 250. -->
+  <line x1="75" y1="250" x2="325" y2="250" 
+        stroke="blue" 
+        strokeWidth="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Region -->
+  <path d="M 200,550 L 116.6,250 L 283.3,250 Z" 
+        fill="rgba(0, 150, 255, 0.3)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Tank Height -->
+  <line x1="370" y1="100" x2="370" y2="550" stroke="black" strokeDasharray="4" />
+  <text x="380" y="325" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="20" y1="550" x2="20" y2="250" stroke="black" strokeDasharray="4" />
+  <text x="10" y="400" font-family="Arial" font-size="14">12 ft</text>
+  
+  <!-- Tank Top Width -->
+  <line x1="50" y1="100" x2="350" y2="100" stroke="black" strokeDasharray="4" />
+  <text x="180" y="85" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Labels for the Vertex and Top -->
+  <text x="190" y="570" font-family="Arial" font-size="12">Vertex</text>
+  <text x="180" y="90" font-family="Arial" font-size="12">Top</text>
+</svg>

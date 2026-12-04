@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank -->
+  <path d="M 50,50 L 350,50 L 200,450 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Top Circle -->
+  <ellipse cx="200" cy="50" rx="150" ry="20" 
+           fill="none" 
+           stroke="gray" 
+           stroke-dasharray="4" />
+
+  <!-- Water Surface -->
+  <line x1="80" y1="210" x2="320" y2="210" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+
+  <!-- Water Volume (Optional visualization) -->
+  <path d="M 80,210 L 320,210 L 200,450 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Radius -->
+  <line x1="100" y1="50" x2="300" y2="50" stroke="black" stroke-width="1" />
+  <text x="200" y="35" text-anchor="middle" font-family="Arial" font-size="14">Radius = 4 m</text>
+
+  <!-- Total Height -->
+  <line x1="360" y1="50" x2="360" y2="450" stroke="black" stroke-width="1" />
+  <text x="370" y="250" text-anchor="start" font-family="Arial" font-size="14">Height = 10 m</text>
+
+  <!-- Water Depth -->
+  <line x1="40" y1="210" x2="40" y2="450" stroke="blue" stroke-width="1" />
+  <text x="30" y="330" text-anchor="end" font-family="Arial" font-size="14" fill="blue">6 m deep</text>
+
+  <!-- Outflow -->
+  <path d="M 150,210 Q 50,150 20,120" fill="none" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="30" y="100" text-anchor="middle" font-family="Arial" font-size="14" fill="red">Outflow: 2 m³/min</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="2" orient="auto">
+      <path d="M0,0 L0,4 L-4,2 Z" fill="red" />
+    </marker>
+  </defs>
+</svg>

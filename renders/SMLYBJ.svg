@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background/Reference -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- The Triangle End (Front View) -->
+  <!-- The problem states: 6m wide at top, 4m tall, isosceles triangle -->
+  <!-- Coordinates: Top left (100, 100), Top right (300, 100), Bottom point (200, 200) -->
+  <!-- However, to make it look like a tank, we represent it as a 3D-ish perspective or a clear cross-section. -->
+  <!-- Let's draw the cross-section clearly. -->
+  <path d="M 100 100 L 300 100 L 200 200 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <!-- "The tank is filled with water right up to the top." -->
+  <line x1="100" y1="100" x2="300" y2="100" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Fill -->
+  <path d="M 100 100 L 300 100 L 200 200 Z" 
+        fill="lightblue" 
+        fill-opacity="0.5" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Top width -->
+  <line x1="100" y1="115" x2="300" y2="115" stroke="black" stroke-dasharray="4" />
+  <text x="200" y="130" text-anchor="middle" font-family="Arial" font-size="14">6 m</text>
+  
+  <!-- Height -->
+  <line x1="50" y1="100" x2="50" y2="200" stroke="black" stroke-dasharray="4" />
+  <line x1="50" y1="100" x2="100" y2="100" stroke="black" />
+  <line x1="50" y1="200" x2="100" y2="200" stroke="black" />
+  <text x="40" y="150" text-anchor="end" font-family="Arial" font-size="14">4 m</text>
+  
+  <!-- Side length indicator -->
+  <text x="130" y="140" font-family="Arial" font-size="12">Side</text>
+  <text x="130" y="160" font-family="Arial" font-size="12">Length</text>
+
+  <!-- Tank depth indicator (Conceptual) -->
+  <text x="350" y="150" text-anchor="middle" font-family="Arial" font-size="14" transform="rotate(90, 350, 150)">12 m (Length)</text>
+</svg>

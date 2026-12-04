@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" description="A schematic diagram of a water tank's cross-section.">
+  <!-- Background/Container for context -->
+  <rect x="0" y="0" width="400" height="400" fill="white" />
+  
+  <!-- The cross-section of the trough end -->
+  <polygon points="50,100 350,100 200,300" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="2" 
+           data-role="trough_end" />
+  
+  <!-- The water surface -->
+  <line x1="50" y1="100" x2="350" y2="100" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  <!-- Top Width -->
+  <text x="170" y="85" font-family="Arial" font-size="14" text-anchor="middle">6 m</text>
+  
+  <!-- Height -->
+  <line x1="380" y1="100" x2="380" y2="300" stroke="black" stroke-dasharray="4" />
+  <text x="390" y="200" font-family="Arial" font-size="14" alignment-baseline="middle">4 m</text>
+  
+  <!-- Vertex Label -->
+  <text x="200" y="320" font-family="Arial" font-size="14" text-anchor="middle">Vertex</text>
+  
+  <!-- Indicator lines for height -->
+  <line x1="200" y1="100" x2="200" y2="300" stroke="gray" stroke-dasharray="2" />
+</svg>

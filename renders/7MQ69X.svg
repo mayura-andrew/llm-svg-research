@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Grid (Optional, but helpful for orientation) -->
+  <rect width="400" height="400" fill="#fdfdfd" />
+  
+  <!-- The Wall -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="4" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="4" data-role="ground" />
+  
+  <!-- The Ladder -->
+  <!-- Coordinates calculated to maintain the ratio: Base = 100 units, Height = 173.2 units -->
+  <line x1="50" y1="176.8" x2="150" y2="350" stroke="red" stroke-width="8" stroke-linecap="round" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="100" y="250" font-family="Arial" font-size="14" text-anchor="middle" fill="blue">10 ft</text>
+  <text x="100" y="370" font-family="Arial" font-size="14" text-anchor="middle" fill="black">5 ft</text>
+  
+  <!-- Velocity indicators -->
+  <!-- Downward motion -->
+  <path d="M 50 185 L 50 210" stroke="green" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="55" y="200" font-family="Arial" font-size="12" fill="green">2 ft/sec</text>
+  
+  <!-- Outward motion -->
+  <path d="M 150 350 L 180 350" stroke="green" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="165" y="340" font-family="Arial" font-size="12" fill="green">?</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="9.15" orient="auto">
+      <path d="M0,0 L0,10 L10,5 L0,0" {fill="green"} />
+      <marker_style>
+        <path d="M0,0 L0,10 L10,5 L0,0" fill="green" />
+      </marker_style>
+    </marker>
+  </defs>
+  <!-- Re-defining arrow for clarity -->
+  <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+    <path d="M0,0 L10,5 L0,10 Z" fill="green" />
+  </marker>
+  
+  <!-- Re-drawing arrows with correct marker -->
+  <line x1="50" y1="185" x2="50" y2="210" stroke="green" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="150" y1="350" x2="180" y2="350" stroke="green" stroke-width="2" marker-end="url(#arrowhead)" />
+</svg>

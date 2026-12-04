@@ -1,0 +1,46 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Guidelines -->
+  <line x1="50" y1="0" x2="50" y2="600" stroke="#ccc" stroke-dasharray="5,5" />
+  <line x1="350" y1="0" x2="350" y2="600" stroke="#ccc" stroke-dasharray="5,5" />
+  
+  <!-- Trough End (Isosceles Triangle) -->
+  <!-- The triangle is 6m wide at the top (y=50) and 4m high (vertex at y=250) -->
+  <!-- We scale the drawing: 1m = 50 units. 
+       Top width = 6m * 50 = 300 units. 
+       Height = 4m * 50 = 200 units. -->
+  <path d="M 50,50 L 350,50 L 200,250 Z" 
+        fill="none" 
+        stroke="black" 
+        strokeWidth="3" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="50" y1="50" x2="350" y2="50" 
+        stroke="blue" 
+        strokeWidth="2" 
+        data-role="water_surface" />
+  
+  <!-- Labels for Dimensions -->
+  <text x="180" y="30" font-family="Arial" font-size="14" textAnchor="middle">Water Surface (Full)</text>
+  
+  <!-- Top Width Label -->
+  <text x="200" y="45" font-family="Arial" font-size="14" textAnchor="middle">6 m wide</text>
+  
+  <!-- Height Label (Down the center) -->
+  <line x1="200" y1="50" x2="200" y2="250" stroke="red" strokeDasharray="4" />
+  <text x="210" y="150" font-family="Arial" font-size="14" fill="red">4 m height</text>
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="250" r="3" fill="black" />
+  <text x="200" y="270" font-family="Arial" font-size="14" textAnchor="middle">Vertex</text>
+  
+  <!-- Perspective Indicator for Length -->
+  <path d="M 350,50 L 450,20" stroke="black" strokeWidth="2" />
+  <path d="M 350,250 L 450,200" stroke="black" strokeWidth="2" />
+  <text x="400" y="120" font-family="Arial" font-size="14" transform="rotate(-30, 400, 120)">12 m long</text>
+  
+  <!-- Note on Depth -->
+  <text x="50" y="580" font-family="Arial" font-size="12" textAnchor="start">
+    <tspan x="50" y="595">Note: Depth is measured downward from the water surface.</tspan>
+  </text>
+</svg>

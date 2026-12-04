@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Diagram of a ladder leaning against a wall">
+  <!-- Definitions for arrowheads -->
+  <defs>
+    <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <polygon points="0 0, 6 3, 0 6" fill="#555" />
+    </marker>
+  </defs>
+
+  <!-- Ground line -->
+  <line x1="40" y1="260" x2="360" y2="260" stroke="#333" stroke-width="2" fill="none" data-role="ground" />
+
+  <!-- Wall (vertical line) -->
+  <line x1="200" y1="100" x2="200" y2="260" stroke="#333" stroke-width="2" fill="none" data-role="wall" />
+
+  <!-- Ladder (hypotenuse) -->
+  <!-- Top point on wall: (200, 160) -> height from ground (260) is 100 units in SVG? 
+       Wait, let's map coordinates logically.
+       Problem: Ladder 10 ft. Bottom 5 ft from wall.
+       If bottom is 5 ft from wall, and ladder is 10 ft, then height is sqrt(100-25) = sqrt(75) approx 8.66 ft.
+       Let's scale: 1 ft = 20 pixels.
+       Wall x = 200.
+       Bottom x = 210 (5 ft from wall).
+       Top y = 260 - (8.66 * 20) = 260 - 173.2 = 86.8.
+       Bottom y = 260.
+       Ladder length in pixels: sqrt((210-200)^2 + (260-86.8)^2) = sqrt(100 + 2998) = sqrt(3098) approx 55.66.
+       Let's adjust scale to make it look nice.
+       Let 1 ft = 10 pixels.
+       Wall x = 200.
+       Bottom x = 205 (5 ft).
+       Height = sqrt(100 - 25) = 8.66 ft.
+       Top y = 260 - 86.6 = 173.4.
+       Bottom y = 260.
+       Ladder connects (205, 260) to (200, 173.4).
+  -->
+  <line x1="200" y1="173.4" x2="205" y2="260" stroke="#d32f2f" stroke-width="3" fill="none" data-role="ladder" marker-end="url(#arrowhead)" />
+
+  <!-- Labels -->
+  <!-- Label for Wall Height (variable) -->
+  <text x="195" y="150" font-family="Arial" font-size="14" fill="#333">h(t)</text>
+  
+  <!-- Label for Bottom Distance (variable) -->
+  <text x="215" y="250" font-family="Arial" font-size="14" fill="#333">x(t)</text>
+
+  <!-- Label for Ladder Length (constant) -->
+  <text x="150" y="210" font-family="Arial" font-size="14" fill="#333">10 ft</text>
+
+  <!-- Point markers (optional for clarity, but keeping it schematic as requested) -->
+  <!-- Top point -->
+  <circle cx="200" cy="173.4" r="3" fill="#d32f2f" />
+  <!-- Bottom point -->
+  <circle cx="205" cy="260" r="3" fill="#d32f2f" />
+
+</svg>

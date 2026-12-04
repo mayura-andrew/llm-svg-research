@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Coordinate System -->
+  <line x1="50" y1="450" x2="350" y2="450" stroke="black" stroke-width="1" />
+  <text x="355" y="455" font-family="Arial" font-size="14">Origin (Bottom center)</text>
+
+  <!-- Tank Geometry -->
+  <!-- The tank is an inverted pyramid. 
+       Base of the pyramid is the top of the tank (at y=0, relative to top).
+       The height is 18 units.
+  -->
+  <path d="M 100,50 L 300,50 L 180,450 L 100,450 Z" 
+        fill="none" stroke="black" stroke-width="2" 
+        data-role="tank" />
+  <path d="M 100,50 L 300,50 L 180,450 L 100,450 Z" 
+        fill="rgba(200, 200, 200, 0.2)" />
+
+  <!-- Water Level -->
+  <!-- Tank is 18ft tall. Water is 12ft deep. 
+       Since it's an inverted pyramid, the "bottom" of the tank is the vertex.
+       Let's place the vertex at (180, 450).
+       The top of the tank is at y=50.
+       Water depth 12 means the water surface is 12 units above the vertex.
+       So water surface is at y = 450 - 12 = 438.
+  -->
+  <path d="M 120,438 L 240,438 L 180,450 L 100,450 L 100,50 L 300,50" 
+        fill="rgba(0, 150, 255, 0.3)" 
+        data-role="water" />
+  
+  <line x1="120" y1="438" x2="240" y2="438" 
+        stroke="blue" stroke-width="3" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  <!-- Top Square side = 10 ft -->
+  <line x1="100" y1="50" x2="300" y2="50" stroke="black" stroke-dasharray="4" />
+  <text x="200" y="40" text-anchor="middle" font-family="Arial" font-size="14">10 ft wide</text>
+
+  <!-- Total Height = 18 ft -->
+  <line x1="320" y1="50" x2="320" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="250" font-family="Arial" font-size="14" transform="rotate(90, 330, 250)">18 ft height</text>
+
+  <!-- Water Depth = 12 ft -->
+  <line x1="320" y1="438" x2="320" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="445" font-family="Arial" font-size="14" text-anchor="end">12 ft deep</text>
+
+  <!-- Labels for the shape -->
+  <text x="180" y="470" text-anchor="middle" font-family="Arial" font-size="14">Vertex</text>
+  <text x="180" y="30" text-anchor="middle" font-family="Arial" font-size="14">Top Edge</text>
+</svg>

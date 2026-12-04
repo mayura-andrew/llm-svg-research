@@ -1,0 +1,29 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground line -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall line -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Right angle indicator -->
+  <polyline points="50,350 80,350 80,320" fill="none" stroke="black" stroke-width="1" />
+  
+  <!-- Ladder -->
+  <!-- The ladder is 10ft long. Based on the problem:
+       When the bottom is 5ft from the wall (x=5), 
+       the height y = sqrt(10^2 - 5^2) = sqrt(75) ≈ 8.66.
+       To make the diagram clear, I will place the base at (100, 350) and the top at (100, 350 - 8.66 * scale).
+       Actually, a standard scale where 1 unit = 30 pixels works well.
+  -->
+  <line x1="100" y1="350" x2="200" y2="120" stroke="red" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <!-- Label for the distance from wall (x) -->
+  <text x="150" y="370" font-family="Arial" font-size="14">x = 5 ft</text>
+  
+  <!-- Label for the height (y) -->
+  <text x="30" y="230" font-family="Arial" font-size="14">y</text>
+  
+  <!-- Label for the ladder length -->
+  <text x="150" y="230" font-family="Arial" font-size="14" transform="rotate(-35, 150, 230)">10 ft</text>
+</svg>

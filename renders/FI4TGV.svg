@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank Structure -->
+  <defs>
+    <path id="cone-side" d="M 200,450 L 50,50 L 350,50 Z" />
+  </defs>
+  
+  <!-- The Cone Tank -->
+  <path d="M 200,450 L 50,50 L 350,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <ellipse cx="200" cy="50" rx="150" ry="30" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <ellipse cx="200" cy="210" rx="90" ry="27" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+  <ellipse cx="200" cy="210" rx="90" ry="27" fill="none" stroke="blue" stroke-width="2" data-role="water_surface" />
+
+  <!-- Labels -->
+  <text x="200" y="20" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Tank Geometry</text>
+  
+  <!-- Height Label -->
+  <line x1="370" y1="50" x2="370" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="380" y="250" font-family="Arial" font-size="14">H = 10 m</text>
+  
+  <!-- Radius Label -->
+  <line x1="200" y1="50" x2="350" y2="50" stroke="black" />
+  <text x="275" y="40" font-family="Arial" font-size="14">R = 4 m</text>
+  
+  <!-- Water Depth Label -->
+  <line x1="200" y1="450" x2="200" y2="210" stroke="blue" stroke-width="2" />
+  <text x="210" y="330" font-family="Arial" font-size="14" fill="blue">h = 6 m</text>
+  
+  <!-- Flow indicator -->
+  <path d="M 100,100 L 100,150" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="80" y="130" font-family="Arial" font-size="12" fill="red">Outflow: 2 m³/min</text>
+  <marker>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="2" orient="auto">
+        <path d="M0,0 L0,4 L2,2 Z" fill="red" />
+      </marker>
+    </defs>
+  </marker>
+</svg>

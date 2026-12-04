@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <!-- Background and axes -->
+  <line x1="50" y1="550" x2="350" y2="550" stroke="black" stroke-width="2" />
+  <line x1="200" y1="50" x2="200" y2="550" stroke="black" stroke-width="2" />
+  <text x="180" y="570" font-family="Arial" font-size="14">Origin (0,0)</text>
+
+  <!-- Tank Geometry -->
+  <!-- The tank is 18ft tall. Let y=0 be the bottom point of the pyramid. -->
+  <!-- The top is at y = 18 (which is 550 - 18 = 532 on the SVG) -->
+  <!-- The top is a 10ft square. -->
+  
+  <!-- Drawing the profile of the inverted pyramid -->
+  <!-- The base of the pyramid is a point at (200, 550) -->
+  <!-- The top is a line from (150, 532) to (250, 532) -->
+  
+  <path d="M200,550 L150,532 L250,532 L200,550" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <line x1="150" y1="532" x2="250" y2="532" stroke="black" stroke-width="2" />
+  
+  <!-- Side walls of the tank (perspective) -->
+  <line x1="150" y1="532" x2="100" y2="200" stroke="black" stroke-width="1" stroke-dasharray="4" />
+  <line x1="250" y1="532" x2="300" y2="200" stroke="black" stroke-width="1" stroke-dasharray="4" />
+
+  <!-- Water Surface -->
+  <!-- Depth is 12ft from the bottom. 
+       y_level = 550 - 12 = 538.
+       Wait, if the tank is 18ft tall, the top is at y=0 (top) and bottom is at y=18.
+       Let's re-orient: y=0 is the bottom tip.
+       Height 18ft means the top is at y=18.
+       Depth 12ft means the water surface is at y=12.
+  -->
+  
+  <!-- Adjusted coordinates for easier visualization:
+       Bottom tip: (200, 550)
+       Top of tank: y = 550 - 18 = 532
+       Water surface: y = 550 - 12 = 538
+  -->
+
+  <!-- Water Surface Line -->
+  <line x1="133" y1="538" x2="267" y2="538" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Volume (Shaded) -->
+  <path d="M200,550 L133,538 L267,538 Z" fill="rgba(0, 0, 255, 0.2)" data-role="water" />
+
+  <!-- Labels -->
+  <text x="260" y="545" font-family="Arial" font-size="14">12 ft depth</text>
+  <text x="260" y="530" font-family="Arial" font-size="14">18 ft total height</text>
+  <text x="180" y="520" font-family="Arial" font-size="14">10 ft wide top</text>
+  
+  <!-- Dimension lines -->
+  <line x1="150" y1="532" x2="250" y2="532" stroke="red" stroke-width="1" />
+  <text x="190" y="525" font-family="Arial" font-size="12" fill="red">10 ft</text>
+
+  <!-- Indicator for pumping -->
+  <path d="M200,532 L200,480" stroke="black" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="210" y="490" font-family="Arial" font-size="12">Pump out</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="2" orient="auto">
+      <path d="M0,0 L0,4 L4,2 L0,0" fill="black" />
+    </marker>
+  </defs>
+</svg>

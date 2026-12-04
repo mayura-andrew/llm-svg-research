@@ -1,0 +1,32 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definitions for arrow markers if needed, though simple lines suffice for a schematic -->
+  
+  <!-- Ground Line -->
+  <!-- Horizontal line at y=0. Extends from x=0 to x=80 to show the setup clearly. -->
+  <line x1="0" y1="0" x2="80" y2="0" 
+        stroke="black" stroke-width="2" fill="none"
+        data-role="ground"/>
+
+  <!-- Wall Line -->
+  <!-- Vertical line at x=0. Extends from y=0 to y=70. -->
+  <line x1="0" y1="0" x2="0" y2="70" 
+        stroke="black" stroke-width="2" fill="none"
+        data-role="wall"/>
+
+  <!-- Ladder Line -->
+  <!-- Connects bottom (5 ft from wall) and top (resting on wall). -->
+  <!-- Coordinates: Bottom at (30, 0) [5 ft * 6 px/ft]. Top at (0, 52) [8.66 ft * 6 px/ft]. -->
+  <line x1="30" y1="0" x2="0" y2="52" 
+        stroke="black" stroke-width="3" fill="none"
+        data-role="ladder"/>
+
+  <!-- Labels -->
+  <!-- Label for distance from wall (5 ft) -->
+  <text x="35" y="15" font-family="Arial" font-size="14" fill="black">5 ft</text>
+  
+  <!-- Label for height up the wall (~8.66 ft) -->
+  <text x="0" y="60" font-family="Arial" font-size="14" fill="black">8.66 ft</text>
+  
+  <!-- Label for ladder length (10 ft) -->
+  <text x="15" y="30" font-family="Arial" font-size="14" fill="black" transform="rotate(-45 15 30)">10 ft</text>
+</svg>

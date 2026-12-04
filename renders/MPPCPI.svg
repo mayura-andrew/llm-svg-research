@@ -1,0 +1,59 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definitions for arrow markers -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 Z" fill="#000" />
+    </marker>
+  </defs>
+
+  <!-- 
+    Geometry Mapping:
+    Real Height H = 10m -> Drawing Height = 100 units.
+    Real Radius R = 4m -> Drawing Radius = 40 units.
+    Scale Factor = 10 units/meter.
+    
+    Vertex (Bottom) at y = 180.
+    Top Rim at y = 80.
+    Current Water Level (h=6m) at y = 120.
+  -->
+
+  <!-- Tank Outline (Inverted Cone) -->
+  <!-- Left Side: From Top (100, 80) to Bottom (100, 180) -->
+  <!-- Right Side: From Top (140, 80) to Bottom (100, 180) -->
+  <!-- Note: Top radius is 40 units. 100-40=60, 100+40=140. -->
+  <line x1="60" y1="80" x2="100" y2="180" stroke="black" stroke-width="2" fill="none" data-role="tank" />
+  <line x1="140" y1="80" x2="100" y2="180" stroke="black" stroke-width="2" fill="none" data-role="tank" />
+  <!-- Base of the tank (Top Rim) -->
+  <line x1="60" y1="80" x2="140" y2="80" stroke="black" stroke-width="2" fill="none" data-role="tank" />
+
+  <!-- Water Surface -->
+  <!-- Current depth h = 6m. 
+       Total height is 100 units. 
+       6m is 60% of 100 units.
+       Distance from bottom (180) up 60 units = 120.
+       Radius at this level: r = (4/10)*6 = 2.4m -> 24 units.
+       Left: 100-24 = 76. Right: 100+24 = 124. -->
+  <line x1="76" y1="120" x2="124" y2="120" stroke="blue" stroke-width="3" fill="none" data-role="water_surface" />
+
+  <!-- Water Region (Optional fill) -->
+  <!-- Filling the triangle below the water surface line and above the vertex -->
+  <polygon points="76,120 124,120 100,180" fill="lightblue" opacity="0.5" data-role="water" />
+
+  <!-- Labels -->
+  
+  <!-- Label for Tank Dimensions -->
+  <!-- Radius R=4m at the top -->
+  <text x="100" y="70" text-anchor="middle" font-family="Arial" font-size="14">R = 4 m</text>
+  <!-- Height H=10m indicated by a line and arrow -->
+  <line x1="55" y1="80" x2="55" y2="180" stroke="black" stroke-width="2" marker-end="url(#arrow)" data-role="tank" />
+  <text x="45" y="130" font-family="Arial" font-size="12">H = 10 m</text>
+
+  <!-- Label for Water Level -->
+  <!-- Depth h=6m indicated from bottom up to water surface -->
+  <line x1="145" y1="180" x2="145" y2="120" stroke="red" stroke-width="2" marker-end="url(#arrow)" data-role="water_surface" />
+  <text x="155" y="150" font-family="Arial" font-size="12" fill="red">h = 6 m</text>
+
+  <!-- Axis Line (Vertical Center) -->
+  <line x1="100" y1="80" x2="100" y2="180" stroke="gray" stroke-width="1" stroke-dasharray="4,2" data-role="tank" />
+
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Background -->
+  <rect x="0" y="0" width="800" height="600" fill="#f0f8ff"/>
+  
+  <!-- Label for length -->
+  <text x="400" y="60" font-family="Arial" font-size="20" text-anchor="middle" fill="#333">Length: 12 m</text>
+  
+  <!-- Main Tank Structure (Trough) -->
+  <!-- Trapezoid shape representing the tank -->
+  <polygon points="200,300 600,300 550,450 250,450" fill="none" stroke="#444" stroke-width="3" data-role="trough_end"/>
+  
+  <!-- Water Surface Line -->
+  <!-- Top of the trapezoid -->
+  <line x1="200" y1="300" x2="600" y2="300" stroke="#0077cc" stroke-width="4" fill="none" data-role="water_surface"/>
+  
+  <!-- Water Region -->
+  <!-- Filled area inside the tank up to the water surface -->
+  <polygon points="200,300 600,300 550,450 250,450" fill="rgba(0, 119, 204, 0.3)" stroke="none" data-role="water"/>
+  
+  <!-- Dimensions and Labels -->
+  <!-- Height of triangle (4 m) -->
+  <line x1="280" y1="300" x2="280" y2="450" stroke="#666" stroke-width="2" marker-end="url(#arrow)" data-role="trough_end"/>
+  <text x="270" y="375" font-family="Arial" font-size="16" text-anchor="end" fill="#666">4 m</text>
+  
+  <!-- Top side length (6 m) -->
+  <line x1="200" y1="295" x2="600" y2="295" stroke="#666" stroke-width="2" data-role="trough_end"/>
+  <text x="400" y="280" font-family="Arial" font-size="16" text-anchor="middle" fill="#666">6 m</text>
+  
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#666"/>
+    </marker>
+  </defs>
+</svg>

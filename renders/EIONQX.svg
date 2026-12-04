@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Ground Line -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" fill="none" data-role="ground"/>
+  
+  <!-- Wall Line -->
+  <line x1="150" y1="250" x2="150" y2="20" stroke="black" stroke-width="2" fill="none" data-role="wall"/>
+  
+  <!-- Ladder (Hypotenuse) -->
+  <line x1="150" y1="20" x2="250" y2="250" stroke="red" stroke-width="3" fill="none" data-role="ladder"/>
+  
+  <!-- Labels -->
+  <!-- Ladder Length -->
+  <text x="200" y="135" font-family="Arial" font-size="14" fill="red" text-anchor="middle">10 ft</text>
+  
+  <!-- Vertical Distance (Top to Ground) -->
+  <line x1="145" y1="80" x2="155" y2="80" stroke="gray" stroke-width="1" data-role="wall"/>
+  <text x="150" y="95" font-family="Arial" font-size="12" fill="gray">x</text>
+  
+  <!-- Horizontal Distance (Bottom to Wall) -->
+  <line x1="150" y1="245" x2="250" y2="245" stroke="gray" stroke-width="1" data-role="ground"/>
+  <text x="200" y="255" font-family="Arial" font-size="12" fill="gray">5 ft</text>
+  
+  <!-- Angle Mark (Right Angle at Ground Corner) -->
+  <line x1="140" y1="250" x2="150" y2="245" stroke="gray" stroke-width="1" data-role="ground"/>
+  <line x1="150" y1="245" x2="155" y2="245" stroke="gray" stroke-width="1" data-role="ground"/>
+</svg>

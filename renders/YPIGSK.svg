@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Tank Outline -->
+  <polygon points="100,0 300,0 200,300" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="120" y1="60" x2="280" y2="60" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <polygon points="120,60 280,60 200,300" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <text x="310" y="150" font-size="14" font-family="Arial">18 ft</text>
+  <line x1="100" y1="150" x2="310" y2="150" stroke="gray" stroke-dasharray="4" />
+  <line x1="100" y1="150" x2="100" y2="300" stroke="gray" stroke-dasharray="4" />
+
+  <text x="180" y="-10" font-size="14" font-family="Arial">10 ft wide</text>
+  <line x1="100" y1="0" x2="300" y2="0" stroke="black" stroke-width="1" />
+
+  <text x="150" y="200" font-size="14" font-family="Arial">Depth = 12 ft</text>
+  <line x1="150" y1="200" x2="150" y2="300" stroke="gray" stroke-dasharray="4" />
+  <line x1="150" y1="200" x2="100" y2="200" stroke="gray" stroke-dasharray="4" />
+</svg>

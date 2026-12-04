@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Tank Outline -->
+  <path d="M 100,170 L 300,170 L 200,350 Z" 
+        fill="none" stroke="black" stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="100" y1="230" x2="300" y2="230" 
+        stroke="blue" stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Area -->
+  <path d="M 100,170 L 300,170 L 200,350 Z" 
+        fill="rgba(0, 0, 255, 0.2)" />
+  <!-- Correction: The water is at the bottom of the tank -->
+  <!-- The tank is an inverted pyramid. The "bottom" is the vertex. -->
+  <!-- So the water fills the area from the vertex UP to the surface. -->
+  <path d="M 140,230 L 260,230 L 200,350 Z" 
+        fill="rgba(0, 0, 255, 0.3)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Height Label -->
+  <line x1="320,170" y1="350" x2="320,170" y2="350" stroke="none" />
+  <line x1="320,170" x2="320,350" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="260" font-family="Arial" font-size="14">18 ft</text>
+
+  <!-- Top Width Label -->
+  <text x="180" y="160" font-family="Arial" font-size="14">10 ft</text>
+  <line x1="100" y1="170" x2="300" y2="170" stroke="black" stroke-width="1" />
+
+  <!-- Water Depth Label -->
+  <line x1="50" y1="350" x2="50" y2="230" stroke="black" stroke-dasharray="4" />
+  <text x="30" y="290" font-family="Arial" font-size="14">12 ft</text>
+  <text x="30" y="230" font-family="Arial" font-size="14">Depth</text>
+</svg>

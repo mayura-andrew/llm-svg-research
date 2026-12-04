@@ -1,0 +1,33 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tank: Outline of the cone -->
+  <path d="M 100 200 L 300 200 L 200 50" fill="none" stroke="black" stroke-width="2" data-role="tank"/>
+
+  <!-- Water Surface: Line showing the surface of the water at depth 6m -->
+  <!-- Total height is 10m. Water is 6m deep. So distance from tip (50) is 6m. 
+       Tip is at y=50. Water surface is at y = 50 + 6 = 56. -->
+  <line x1="100" y1="56" x2="300" y2="56" stroke="blue" stroke-width="2" stroke-dasharray="5,5" data-role="water_surface"/>
+
+  <!-- Water: Region filled with water (optional) -->
+  <!-- Triangle from tip (200,50) to water surface (100,56) and (300,56) -->
+  <path d="M 100 56 L 300 56 L 200 50 Z" fill="lightblue" opacity="0.5" data-role="water"/>
+
+  <!-- Labels -->
+  <!-- Radius label at the top of the tank (full radius) -->
+  <text x="200" y="40" text-anchor="middle" font-size="14">r = 4 m</text>
+  
+  <!-- Height label -->
+  <line x1="195" y1="50" x2="195" y2="200" stroke="black" stroke-width="1"/>
+  <line x1="190" y1="200" x2="200" y2="200" stroke="black" stroke-width="1"/>
+  <line x1="190" y1="50" x2="200" y2="50" stroke="black" stroke-width="1"/>
+  <text x="180" y="125" font-size="14">h = 10 m</text>
+
+  <!-- Water depth label -->
+  <line x1="295" y1="56" x2="295" y2="200" stroke="blue" stroke-width="1"/>
+  <text x="310" y="128" font-size="14" fill="blue">water level</text>
+
+  <!-- Volume rate label -->
+  <text x="350" y="125" font-size="14">V' = 2 m³/min</text>
+  
+  <!-- Tip marker -->
+  <circle cx="200" cy="50" r="3" fill="black"/>
+</svg>

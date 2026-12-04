@@ -1,0 +1,59 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="600" fill="white" />
+  
+  <!-- Labels and Annotations -->
+  <text x="200" y="40" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Inverted Conical Tank</text>
+  
+  <!-- The Tank Outline -->
+  <!-- A cone is represented by its side profile (an isosceles triangle) -->
+  <!-- Based on height 10m and radius 4m -->
+  <path d="M200,500 L120,100 L280,100 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- The Water Surface -->
+  <!-- Water is 6m deep from the bottom (vertex) -->
+  <!-- Since the total height is 10m, and the radius is 4m at the top, 
+       the radius at depth 6 is (6/10)*4 = 2.4m -->
+  <line x1="152" y1="340" x2="248" y2="340" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Fill Area -->
+  <path d="M200,500 L120,100 L280,100 L152,340 L248,340 Z" 
+        fill="lightblue" 
+        fill-opacity="0.3" 
+        data-role="water" />
+  <!-- Note: The visual representation of the water is the cone from the vertex up to the surface -->
+  <path d="M200,500 L152,340 L248,340 Z" 
+        fill="lightblue" 
+        fill-opacity="0.5" 
+        data-role="water" />
+
+  <!-- Dimensions Labels -->
+  <!-- Altitude (Height) -->
+  <line x1="200" y1="500" x2="200" y2="100" stroke="gray" stroke-dasharray="4" />
+  <text x="210" y="300" font-family="Arial" font-size="14">Altitude (H) = 10 m</text>
+  
+  <!-- Radius at top -->
+  <line x1="280" y1="100" x2="280" y2="140" stroke="black" />
+  <text x="290" y="120" font-family="Arial" font-size="14">Radius (R) = 4 m</text>
+  
+  <!-- Water Depth -->
+  <line x1="200" y1="500" x2="200" y2="340" stroke="red" stroke-width="2" />
+  <text x="210" y="420" font-family="Arial" font-size="14" fill="red">Depth (h) = 6 m</text>
+  
+  <!-- Flow Indicator -->
+  <path d="M200,500 L200,530" stroke="blue" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="210" y="550" font-family="Arial" font-size="14" fill="blue">Drain Rate = 2 m³/min</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" markerUnits="none">
+      <path d="M0,0 L0,6 l6,-3 Z" fill="blue" />
+    </marker>
+  </defs>
+</svg>

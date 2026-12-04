@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-role="diagram">
+  <!-- Define styles -->
+  <style>
+    .tank { fill: none; stroke: #333; stroke-width: 2; stroke-linejoin: round; }
+    .water { fill: #4fa3ff; opacity: 0.6; stroke: #333; stroke-width: 2; }
+    .label { font-family: Arial, sans-serif; font-size: 14px; fill: #000; text-anchor: middle; }
+    .dim-label { font-family: Arial, sans-serif; font-size: 12px; fill: #000; }
+    .arrow { stroke: #000; stroke-width: 1; fill: none; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
+      <polygon points="0 0, 6 2, 0 4" fill="#000" />
+    </marker>
+  </defs>
+
+  <!-- Tank Outline (Inverted Pyramid) -->
+  <!-- Coordinates: Top (0, 100) and (300, 100), Bottom (150, 350) -->
+  <!-- Height = 250 units in SVG (representing 18 ft), Top Width = 300 units (representing 10 ft) -->
+  <polygon class="tank" points="0,100 300,100 150,350" />
+
+  <!-- Water Surface -->
+  <!-- Depth 12 ft out of 18 ft total height. -->
+  <!-- Ratio: 12/18 = 2/3. -->
+  <!-- Total SVG height for tank is 250. Water depth is (2/3)*250 = 166.67. -->
+  <!-- Surface Y = Top Y + 166.67 = 100 + 166.67 = 266.67 -->
+  <!-- Top width 300. Similarity: width at depth d from top = TopWidth * (d / TotalHeight) -->
+  <!-- Width at surface = 300 * (12/18) = 200 -->
+  <!-- Center X = 150. Left = 150 - 100 = 50. Right = 150 + 100 = 250 -->
+  <line class="water_surface" x1="50" y1="266.67" x2="250" y2="266.67" stroke="#000" stroke-width="2" />
+
+  <!-- Water Region -->
+  <!-- Polygon: Top edge of water, and the two sides of the tank down to the bottom. -->
+  <!-- Since it's filled to depth 12, the bottom of the water is at the surface line. -->
+  <!-- The tank continues below, but water stops at the surface. -->
+  <!-- Water is the trapezoid from Y=266.67 down to the bottom of the tank? No, filled to depth 12 means water is at the TOP of the tank? -->
+  <!-- Re-reading problem: "Inverted pyramid tank... filled to a depth of 12 ft." -->
+  <!-- Inverted pyramid: Point down, Square up. -->
+  <!-- "Filled to a depth of 12 ft" usually means 12 ft from the bottom (the tip). -->
+  <!-- Total height 18. Water depth 12. So water occupies the bottom 12 ft. -->
+  <!-- Remaining empty space at top is 18-12 = 6 ft. -->
+  <!-- My previous calculation assumed water was at the top. Let's correct. -->
+  <!-- Water is at the BOTTOM. -->
+  <!-- Scale: 18 ft -> 250 units. 1 ft -> 13.88 units. -->
+  <!-- Water depth 12 ft -> 12 * (250/18) = 166.67 units. -->
+  <!-- Water starts at bottom (Y=350) and goes up 166.67 units. -->
+  <!-- Surface Y = 350 - 166.67 = 183.33. -->
+  <!-- Width at surface (depth 12 from tip): -->
+  <!-- Similarity: width / top_width = depth_water / total_height -->
+  <!-- w / 300 = 12 / 18 => w = 200. -->
+  <!-- Center X = 150. Left = 50, Right = 250. -->
+  <!-- Water Region: Triangle from tip (150, 350) to surface line (50, 183.33)-(250, 183.33). -->
+  <polygon class="water" points="150,350 50,183.33 250,183.33" />
+
+  <!-- Labels -->
+  <!-- Total Height Label -->
+  <line class="arrow" x1="140" y1="350" x2="140" y2="100" />
+  <text class="label" x="140" y="225">18 ft</text>
+
+  <!-- Top Width Label -->
+  <line class="arrow" x1="20" y1="100" x2="20" y2="150" />
+  <line class="arrow" x1="280" y1="100" x2="280" y2="150" />
+  <line x1="20" y1="150" x2="280" y2="150" stroke="#000" stroke-width="1" />
+  <text class="label" x="150" y="135">10 ft</text>
+
+  <!-- Water Depth Label -->
+  <line class="arrow" x1="140" y1="183.33" x2="140" y2="350" />
+  <text class="label" x="140" y="267">12 ft</text>
+
+  <!-- Water Surface Label -->
+  <text class="label" x="150" y="175">Water Surface</text>
+
+  <!-- Tank Label -->
+  <text class="label" x="150" y="45">Inverted Pyramid Tank</text>
+</svg>

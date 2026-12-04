@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Tank Outline -->
+  <path d="M200,350 L100,50 L300,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="100" y1="150" x2="300" y2="150" stroke="blue" stroke-width="2" stroke-dasharray="5,5" data-role="water_surface" />
+  
+  <!-- Water Region (Optional but helpful for visualization) -->
+  <path d="M200,350 L100,150 L300,150 Z" fill="rgba(0, 0, 255, 0.2)" data-role="water" />
+
+  <!-- Dimension Lines & Labels -->
+  <!-- Total Height -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="1" />
+  <line x1="40" y1="50" x2="60" y2="50" stroke="black" stroke-width="1" />
+  <line x1="40" y1="350" x2="60" y2="350" stroke="black" stroke-width="1" />
+  <text x="30" y="200" font-size="14">18 ft</text>
+
+  <!-- Top Width -->
+  <line x1="100" y1="60" x2="300" y2="60" stroke="black" stroke-width="1" />
+  <line x1="100" y1="50" x2="100" y2="70" stroke="black" stroke-width="1" />
+  <line x1="300" y1="50" x2="300" y2="70" stroke="black" stroke-width="1" />
+  <text x="170" y="80" font-size="14">10 ft</text>
+
+  <!-- Water Depth -->
+  <line x1="50" y1="150" x2="50" y2="350" stroke="blue" stroke-width="1" />
+  <line x1="40" y1="150" x2="60" y1="150" stroke="blue" stroke-width="1" />
+  <line x1="40" y1="350" x2="60" y2="350" stroke="blue" stroke-width="1" />
+  <text x="30" y="250" font-size="14" fill="blue">12 ft</text>
+
+  <!-- Labels for the tank -->
+  <text x="310" y="100" font-size="14">Square Top</text>
+  <text x="210" y="370" font-size="14">Vertex (Bottom)</text>
+</svg>

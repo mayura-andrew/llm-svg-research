@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <!-- Background / Ground -->
+  <line x1="50" y1="400" x2="450" y2="400" stroke="black" stroke-width="2" />
+  <text x="200" y="430" font-family="Arial" font-size="14">Ground</text>
+  <line data-role="ground" x1="50" y1="400" x2="450" y2="400" stroke="black" stroke-width="2" />
+
+  <!-- Wall -->
+  <line x1="100" y1="50" x2="100" y2="400" stroke="black" stroke-width="2" />
+  <text x="70" y="225" font-family="Arial" font-size="14" transform="rotate(-90, 70, 225)">Wall</text>
+  <line data-role="wall" x1="100" y1="50" x2="100" y2="400" stroke="black" stroke-width="2" />
+
+  <!-- Ladder -->
+  <line data-role="ladder" x1="100" y1="140.2" x2="250" y2="400" stroke="red" stroke-width="4" />
+  
+  <!-- Labels -->
+  <!-- Ladder length -->
+  <line x1="150" y1="120" x2="200" y2="150" stroke="gray" stroke-dasharray="4" />
+  <text x="170" y="110" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Distance from wall -->
+  <text x="125" y="420" font-family="Arial" font-size="14">5 ft</text>
+  <line x1="100" y1="400" x2="250" y2="400" stroke="gray" stroke-dasharray="4" />
+
+  <!-- Right angle indicator -->
+  <polyline points="100,370 100,400 130,400" fill="none" stroke="black" />
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <!-- Tank Outline -->
+  <path d="M 50,0 L 350,0 L 200,540 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="150" y1="180" x2="250" y2="180" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Area -->
+  <path d="M 150,180 L 250,180 L 200,540 Z" 
+        fill="rgba(0, 150, 255, 0.3)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Top Width -->
+  <line x1="50" y1="10" x2="350" y2="10" stroke="black" stroke-width="1" />
+  <text x="200" y="20" text-anchor="middle" font-family="Arial" font-size="14">10 ft wide</text>
+  
+  <!-- Total Height -->
+  <line x1="30" y1="0" x2="30" y2="540" stroke="black" stroke-width="1" />
+  <text x="20" y="270" text-anchor="end" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="30" y1="180" x2="30" y2="540" stroke="blue" stroke-width="1" />
+  <text x="20" y="360" text-anchor="end" font-family="Arial" font-size="14" fill="blue">12 ft depth</text>
+  
+  <!-- Indicator for Top Edge -->
+  <path d="M 350,0 L 350,50" stroke="red" stroke-width="1" stroke-dasharray="4" />
+  <text x="360" y="30" font-family="Arial" font-size="12" fill="red">Pump over top</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Tank Outline -->
+  <!-- The tank is a cone, shown in side view as a triangle -->
+  <!-- Vertex is at the bottom center (200, 550) -->
+  <!-- Top base is 10m high from vertex, width corresponds to radius 4m -->
+  <path d="M200,550 L50,50 L350,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <!-- Depth is 6m from the bottom. Total height is 10m. -->
+  <!-- So water surface is at 550 - 6 = 490 height. -->
+  <!-- At depth 6, using similar triangles (r/h = 4/10), r = 2.4 -->
+  <line x1="152" y1="490" x2="248" y2="490" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Region -->
+  <path d="M200,550 L152,490 L248,490 Z" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Tank Dimensions -->
+  <text x="360" y="50" font-family="Arial" font-size="14">Radius = 4 m</text>
+  <line x1="350" y1="50" x2="380" y2="50" stroke="black" />
+  
+  <!-- Height Label -->
+  <line x1="30" y1="50" x2="30" y2="550" stroke="black" stroke-dasharray="4" />
+  <text x="10" y="300" font-family="Arial" font-size="14" transform="rotate(-90, 10, 300)">Height = 10 m</text>
+
+  <!-- Water Depth Label -->
+  <line x1="30" y1="490" x2="30" y2="550" stroke="red" stroke-width="2" />
+  <text x="10" y="525" font-family="Arial" font-size="14" fill="red">Depth = 6 m</text>
+  
+  <!-- Water Surface Radius Label -->
+  <text x="255" y="480" font-family="Arial" font-size="14" fill="blue">r</text>
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="550" r="3" fill="black" />
+  <text x="205" y="565" font-family="Arial" font-size="12">Vertex</text>
+</svg>

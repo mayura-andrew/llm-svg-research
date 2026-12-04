@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" style="background-color: white;">
+  <!-- Coordinate System / Orientation -->
+  <text x="20" y="20" font-family="Arial" font-size="14" fill="black">Height (h)</text>
+  <line x1="20" y1="450" x2="20" y2="50" stroke="black" stroke-width="1" />
+  <text x="10" y="455" font-family="Arial" font-size="12" fill="black">0</text>
+  <text x="10" y="50" font-family="Arial" font-size="12" fill="black">18 ft</text>
+
+  <!-- Tank Outline (Pyramid) -->
+  <!-- The pyramid base is at the top, apex at the bottom. -->
+  <!-- Top width is 10 units (scaled for diagram), height is 18 units -->
+  <path d="M 100,50 L 300,50 L 200,450 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Side edges to show 3D perspective (slanted) -->
+  <path d="M 100,50 L 150,100 L 200,450 L 250,100 Z" 
+        fill="none" 
+        stroke="gray" 
+        stroke-dasharray="4" />
+  <path d="M 300,50 L 250,100 L 150,100 Z" 
+        fill="none" 
+        stroke="gray" 
+        stroke-dasharray="4" />
+
+  <!-- Water Level -->
+  <!-- Water depth is 12 ft from the point (bottom). -->
+  <!-- Since total height is 18, the water surface is at height 12. -->
+  <!-- Calculation: 450 - (12/18 * 400) approx 250 height from bottom. -->
+  <line x1="50" y1="300" x2="350" y2="300" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M 50,300 L 150,100 L 200,450 L 250,100 Z" 
+        fill="rgba(0, 0, 255, 0.2)" 
+        data-role="water" />
+  <path d="M 300,50 L 250,100 L 150,100 Z" 
+        fill="rgba(0, 0, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Top Square Side -->
+  <line x1="100" y1="60" x2="300" y2="60" stroke="black" stroke-width="1" />
+  <text x="180" y="65" font-family="Arial" font-size="12" text-anchor="middle">10 ft</text>
+  
+  <!-- Total Height -->
+  <line x1="310" y1="50" x2="310" y2="450" stroke="black" stroke-dasharray="2" />
+  <text x="320" y1="250" font-family="Arial" font-size="12">18 ft</text>
+
+  <!-- Water Depth -->
+  <line x1="20" y1="300" x2="100" y2="300" stroke="blue" stroke-width="1" />
+  <text x="40" y="290" font-family="Arial" font-size="12" fill="blue">12 ft depth</text>
+
+  <!-- Labels for the shape -->
+  <text x="200" y="480" font-family="Arial" font-size="12" text-anchor="middle">Apex (Bottom)</text>
+  <text x="200" y="40" font-family="Arial" font-size="12" text-anchor="middle">Square Top</text>
+</svg>

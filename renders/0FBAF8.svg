@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 300" data-role="diagram">
+  <!-- Trough End (Inverted Isosceles Triangle) -->
+  <polygon points="100,80 200,20 300,80" fill="none" stroke="black" stroke-width="2" data-role="trough_end"/>
+  
+  <!-- Water Surface (Horizontal line at top of triangle base) -->
+  <line x1="100" y1="80" x2="300" y2="80" stroke="blue" stroke-width="2" stroke-dasharray="5,5" data-role="water_surface"/>
+  
+  <!-- Water Region (Filled area below water surface and inside triangle) -->
+  <polygon points="100,80 200,20 300,80" fill="lightblue" opacity="0.5" data-role="water"/>
+  
+  <!-- Labels -->
+  <text x="200" y="30" text-anchor="middle" font-size="14" font-weight="bold">6 m</text>
+  <text x="200" y="50" text-anchor="middle" font-size="12" font-style="italic">height = 4 m</text>
+  <text x="200" y="75" text-anchor="middle" font-size="12" font-style="italic">base = 6 m</text>
+  <text x="120" y="95" font-size="12">12 m long</text>
+  <text x="280" y="95" font-size="12">12 m long</text>
+</svg>

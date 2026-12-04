@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Background and labels -->
+  <text x="200" y="30" text-anchor="middle" font-family="Arial" font-size="16">Tank Cross-Section (One End)</text>
+  
+  <!-- The Triangle Profile (One end of the tank) -->
+  <!-- Base is 6m wide at top, 4m tall -->
+  <!-- Coordinates: Top Left (50, 50), Top Right (250, 50), Bottom Center (150, 250) -->
+  <path d="M 50,50 L 250,50 L 150,250 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Dimensions Labels -->
+  <!-- Top Width -->
+  <line x1="50" y1="60" x2="250" y2="60" stroke="blue" stroke-dasharray="4" />
+  <text x="150" y="55" text-anchor="middle" font-family="Arial" font-size="12" fill="blue">6 m</text>
+  
+  <!-- Height -->
+  <line x1="260" y1="50" x2="260" y2="250" stroke="blue" stroke-dasharray="4" />
+  <text x="265" y1="150" font-family="Arial" font-size="12" fill="blue">4 m</text>
+  
+  <!-- Water Surface -->
+  <line x1="50" y1="50" x2="250" y2="50" 
+        stroke="cyan" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Fill Area -->
+  <path d="M 50,50 L 250,50 L 150,250 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Tank Length Note -->
+  <text x="20" y="150" font-family="Arial" font-size="12" transform="rotate(-90, 20, 150)">Length = 12 m</text>
+</svg>

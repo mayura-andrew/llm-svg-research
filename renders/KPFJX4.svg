@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Tank Outline -->
+  <polygon points="100,250 300,250 150,20" data-role="tank" fill="none" stroke="black" stroke-width="2"/>
+  
+  <!-- Water Surface Line -->
+  <line x1="100" y1="170" x2="300" y2="170" data-role="water_surface" stroke="blue" stroke-width="2" stroke-dasharray="5,5"/>
+  
+  <!-- Water Region (Optional Fill) -->
+  <polygon points="100,250 300,250 150,20 150,170" data-role="water" fill="lightblue" opacity="0.5"/>
+  
+  <!-- Labels for Given Quantities -->
+  <!-- Radius Label -->
+  <text x="200" y="280" text-anchor="middle" font-size="14">radius = 4 m</text>
+  <line x1="140" y1="250" x2="260" y2="250" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"/>
+  
+  <!-- Height/Altitude Label (Tank) -->
+  <line x1="150" y1="250" x2="150" y2="20" stroke="black" stroke-width="1" marker-end="url(#arrowhead)"/>
+  <text x="135" y="130" font-size="12" transform="rotate(-90 135 130)">altitude = 10 m</text>
+  
+  <!-- Water Depth Label -->
+  <line x1="150" y1="170" x2="150" y2="250" stroke="blue" stroke-width="1" marker-end="url(#arrowhead)"/>
+  <text x="135" y="210" font-size="12" fill="blue" transform="rotate(-90 135 210)">depth = 6 m</text>
+  
+  <!-- Drain Rate Label -->
+  <text x="350" y="170" font-size="12" fill="green">drain rate = 2 m³/min</text>
+  
+  <!-- Arrowhead Marker Definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <polygon points="0 0, 6 3, 0 6" fill="black"/>
+    </marker>
+  </defs>
+</svg>

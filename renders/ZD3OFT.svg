@@ -1,0 +1,55 @@
+<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- 
+    Coordinate System:
+    Y=0 is the top of the tank.
+    Y=153 is the bottom of the tank.
+    Scale: 1 ft = 8.5 pixels.
+    Width of top square (10 ft) = 85 pixels. 
+    Left edge x = 100 - 42.5 = 57.5.
+    Right edge x = 100 + 42.5 = 142.5.
+    Center x = 100.
+  -->
+
+  <!-- 1. Tank Outline (Pyramid) -->
+  <!-- Points: Top-Left (57.5, 0), Top-Right (142.5, 0), Bottom (100, 153) -->
+  <path d="M 57.5 0 L 142.5 0 L 100 153 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2"
+        data-role="tank" />
+
+  <!-- 2. Water Surface Line -->
+  <!-- Height = 12 ft. 
+       Width ratio = 12/18 = 2/3.
+       Top width = 85 px. Water surface width = 85 * (2/3) = 56.67 px.
+       Left x = 100 - 28.33 = 71.67.
+       Right x = 100 + 28.33 = 128.33.
+       y = 153 - (12 * 8.5) = 51. -->
+  <line x1="71.67" y1="51" x2="128.33" y2="51" 
+        stroke="blue" 
+        stroke-width="2" 
+        stroke-dasharray="4,2"
+        data-role="water_surface" />
+
+  <!-- 3. Water Region -->
+  <!-- Polygon: Bottom (100, 153), Top-Left of water surface (71.67, 51), Top-Right of water surface (128.33, 51). -->
+  <polygon points="100,153 71.67,51 128.33,51" 
+           fill="blue" 
+           fill-opacity="0.3"
+           data-role="water" />
+
+  <!-- Labels -->
+  <!-- Label for Tank Top -->
+  <text x="100" y="-10" text-anchor="middle" font-size="14" font-family="Arial">Top (18 ft)</text>
+  
+  <!-- Label for Water Surface -->
+  <text x="100" y="45" text-anchor="middle" font-size="14" font-family="Arial">Water Surface (12 ft)</text>
+
+  <!-- Label for Bottom -->
+  <text x="100" y="165" text-anchor="middle" font-size="14" font-family="Arial">Bottom (0 ft)</text>
+
+  <!-- Label for Side Length -->
+  <text x="120" y="10" font-size="12" font-family="Arial">Side = 10 ft</text>
+  <line x1="142.5" y1="0" x2="142.5" y2="15" stroke="black" stroke-width="1" />
+
+</svg>

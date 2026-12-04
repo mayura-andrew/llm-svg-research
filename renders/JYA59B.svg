@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <!-- Background / Reference -->
+  <rect width="300" height="300" fill="white" />
+  
+  <!-- Trough End Shape -->
+  <polygon points="30,50 270,50 150,210" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="3" 
+           data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="30" y1="50" x2="270" y2="50" 
+        stroke="blue" 
+        stroke-width="2" 
+        stroke-dasharray="4" 
+        data-role="water_surface" />
+  
+  <!-- Water Fill -->
+  <polygon points="30,50 270,50 150,210" 
+           fill="rgba(0, 150, 255, 0.2)" 
+           data-role="water" />
+
+  <!-- Labels -->
+  <text x="150" y="30" font-family="Arial" font-size="16" text-anchor="middle">Water Surface</text>
+  
+  <!-- Dimension lines for Base -->
+  <line x1="30" y1="70" x2="270" y2="70" stroke="black" stroke-width="1" />
+  <text x="150" y="65" font-family="Arial" font-size="14" text-anchor="middle">6 m</text>
+  
+  <!-- Dimension line for Height -->
+  <line x1="280" y1="50" x2="280" y2="210" stroke="black" stroke-width="1" />
+  <text x="290" y="130" font-family="Arial" font-size="14" transform="rotate(90, 290, 130)">4 m</text>
+  
+  <!-- Indicating the side view -->
+  <text x="150" y="250" font-family="Arial" font-size="14" text-anchor="middle">Side View (Cross-section)</text>
+</svg>

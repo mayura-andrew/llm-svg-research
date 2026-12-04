@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Tank (Cone outline) -->
+  <path d="M100,50 L300,50 L200,250 Z" fill="none" stroke="black" stroke-width="2" data-role="tank"/>
+  
+  <!-- Water Surface (Circle at height corresponding to 6m depth) -->
+  <!-- Tank height is 10m. Depth is 6m from bottom. So surface is at y = 250 - 6 = 190. -->
+  <!-- Radius scales linearly. R=4 at y=250, R=0 at y=250? No, point is at bottom (y=250). -->
+  <!-- At y=250 (bottom), r=0. At y=50 (top), r=4.
+   Relationship: r / (y_top - y) = R / H => r = (R/H) * (y_top - y)
+   Here y_top=50, H=10, R=4.
+   We need depth 6m, so y = 250 - 6 = 190.
+   r = (4/10) * (50 - 190) ? Wait, coordinate system.
+   Let's re-evaluate geometry.
+   Top is y=50. Bottom is y=250. Height H=200 units? No, problem says 10m.
+   Let's map 10m to 200 pixels. Scale = 20 px/m.
+   Top y = 50. Bottom y = 50 + 10*20 = 250. Correct.
+   Depth d = 6m. y_water = 250 - 6*20 = 190.
+   Radius at depth d: r(d) = (R/H) * d = (4/10) * 6 = 2.4m.
+   Pixels: 2.4 * 20 = 48.
+   Center x = 200.
+  -->
+  <circle cx="200" cy="190" r="48" fill="none" stroke="blue" stroke-width="2" data-role="water_surface"/>
+  
+  <!-- Water Region -->
+  <!-- Draw the cone filled with water up to y=190 -->
+  <path d="M152,190 L200,250 L248,190 Z" fill="lightblue" stroke="blue" stroke-width="2" data-role="water"/>
+  
+  <!-- Labels -->
+  <!-- Label Radius 4m at the top -->
+  <text x="200" y="40" text-anchor="middle" font-size="14">r = 4 m</text>
+  
+  <!-- Label Height 10m -->
+  <line x1="195" y1="50" x2="195" y2="250" stroke="black" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="185" y="150" font-size="12" writing-mode="tb" text-anchor="middle">10 m</text>
+  
+  <!-- Label Water Depth 6m -->
+  <line x1="245" y1="190" x2="245" y2="250" stroke="black" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="255" y="220" font-size="12" writing-mode="tb" text-anchor="middle">6 m</text>
+  
+  <!-- Flow Rate Label -->
+  <text x="280" y="100" font-size="14" fill="red">Flow: 2 m³/min</text>
+  
+  <!-- Arrows definition -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="black"/>
+    </marker>
+  </defs>
+</svg>

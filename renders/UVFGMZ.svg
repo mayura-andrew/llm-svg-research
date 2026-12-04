@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background and Tank -->
+  <path d="M200,450 L100,100 L300,100 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <ellipse cx="200" cy="100" rx="100" ry="20" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water -->
+  <path d="M200,450 L100,100 L300,100 Z" fill="none" stroke="blue" stroke-width="1" stroke-dasharray="4" data-role="water" />
+  <ellipse cx="200" cy="250" rx="133" ry="26" fill="none" stroke="blue" stroke-dasharray="4" />
+  
+  <!-- Water Surface -->
+  <line x1="70" y1="250" x2="330" y2="250" stroke="blue" stroke-width="2" data-role="water_surface" />
+
+  <!-- Labels -->
+  <!-- Radius at the top -->
+  <line x1="200" y1="100" x2="300" y2="100" stroke="black" stroke-width="1" />
+  <text x="250" y="90" font-family="Arial" font-size="14" text-anchor="middle">R = 4 m</text>
+  
+  <!-- Altitude / Height -->
+  <line x1="200" y1="100" x2="200" y2="450" stroke="black" stroke-dasharray="5,5" />
+  <text x="210" y="275" font-family="Arial" font-size="14">Altitude = 10 m</text>
+  
+  <!-- Water Depth -->
+  <line x1="200" y1="450" x2="200" y2="250" stroke="red" stroke-width="2" />
+  <text x="210" y="350" font-family="Arial" font-size="14" fill="red">h = 6 m</text>
+  
+  <!-- Flow rate -->
+  <path d="M200,450 L200,480" stroke="black" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="210" y="490" font-family="Arial" font-size="14">dV/dt = -2 m³/min</text>
+
+  <!-- Cone orientation markers -->
+  <text x="50" y="50" font-family="Arial" font-size="16" font-weight="bold">Inverted Conical Tank</text>
+</svg>

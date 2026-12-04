@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank -->
+  <path d="M 100,100 L 300,100 L 200,400 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M 100,100 L 300,100 L 200,400 L 100,100" />
+  <!-- Actually, a square pyramid needs 4 edges for the base. Since it's a 2D drawing, we show the profile. -->
+  <!-- To show the square top: -->
+  <path d="M 100,100 L 300,100 L 300,120 L 100,120 Z" fill="none" stroke="gray" stroke-dasharray="4" />
+  
+  <!-- Let's redraw the pyramid more clearly as a 3D-ish perspective or 2D profile -->
+  <path d="M 100,100 L 300,100 L 200,400 L 100,100" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M 300,100 L 300,120 L 100,120 L 100,100 Z" fill="none" stroke="black" stroke-width="1" />
+  
+  <!-- Let's try a better visual representation of the pyramid -->
+  <defs>
+    <marker>
+      <circle cx="2" cy="2" r="1" fill="black" />
+    </marker>
+  </defs>
+  
+  <!-- Clearer Geometry -->
+  <line x1="100" y1="100" x2="300" y2="100" stroke="black" stroke-width="2" /> <!-- Top edge -->
+  <line x1="100" y1="100" x2="200" y2="400" stroke="black" stroke-width="2" /> <!-- Left edge -->
+  <line x1="300" y1="100" x2="200" y2="400" stroke="black" stroke-width="2" /> <!-- Right edge -->
+  
+  <!-- Water Surface -->
+  <!-- Depth is 12 ft out of 18 ft. 
+       The height from bottom is 12. The y-coordinate from bottom is 400 - 200 = 200.
+       The width of the water surface at height 12 is (12/18) * 10 = 6.67.
+  -->
+  <line x1="133.3" y1="200" x2="266.7" y2="200" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Fill -->
+  <path d="M 133.3,200 L 266.7,200 L 200,400 L 133.3,200" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <text x="210" y="250" font-size="14" fill="blue">Water</text>
+  
+  <!-- Dimension Lines -->
+  <!-- Total Height -->
+  <line x1="320" y1="100" x2="320" y2="400" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="250" font-size="12">18 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="320" y1="400" x2="320" y2="200" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="300" font-size="12">12 ft</text>
+  
+  <!-- Top Width -->
+  <line x1="100" y1="110" x2="300" y2="110" stroke="black" stroke-dasharray="4" />
+  <text x="180" y="125" font-size="12">10 ft</text>
+  
+  <!-- Pointing to the apex -->
+  <text x="190" y="420" font-size="12">Apex (Point)</text>
+</svg>

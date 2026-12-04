@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Setup -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" />
+  <text x="200" y="380" font-family="Arial" font-size="14" text-anchor="middle">Ground</text>
+  <line data-role="ground" x1="50" y1="350" x2="350" y2="350" />
+
+  <!-- Wall -->
+  <line x1="100" y1="50" x2="100" y2="350" stroke="black" stroke-width="2" />
+  <text x="80" y="200" font-family="Arial" font-size="14" text-anchor="middle" transform="rotate(-90, 80, 200)">Wall</text>
+  <line data-role="wall" x1="100" y1="50" x2="100" y2="350" />
+
+  <!-- Ladder (Hypotenuse) -->
+  <!-- Coordinates: (100, 150) to (200, 350) -->
+  <!-- This represents the ladder when the base is at x=200 (100 units from wall) -->
+  <!-- However, to match the "5 ft from wall" state, we adjust geometry -->
+  <!-- Let's place the base at x=150 (50 units from wall) -->
+  <line x1="100" y1="150" x2="150" y2="350" stroke="blue" stroke-width="4" />
+  <line data-role="ladder" x1="100" y1="150" x2="150" y2="350" />
+
+  <!-- Labels -->
+  <!-- Length of ladder -->
+  <line x1="115" y1="150" x2="135" y2="175" stroke="black" stroke-dasharray="4" />
+  <text x="120" y="170" font-family="Arial" font-size="14">10 ft</text>
+
+  <!-- Distance from wall -->
+  <line x1="100" y1="350" x2="150" y2="350" stroke="black" stroke-dasharray="4" />
+  <text x="125" y="370" font-family="Arial" font-size="14">5 ft</text>
+
+  <!-- Motion Indicators -->
+  <!-- Downward motion -->
+  <path d="M 100,170 L 100,190" stroke="red" stroke-width="2" marker-end="triangle" />
+  <text x="105" y="185" font-family="Arial" font-size="12" fill="red">2 ft/s</text>
+  
+  <!-- Outward motion -->
+  <path d="M 150,350 L 170,350" stroke="green" stroke-width="2" marker-end="triangle" />
+  <text x="160" y="345" font-family="Arial" font-size="12" fill="green">?</text>
+</svg>

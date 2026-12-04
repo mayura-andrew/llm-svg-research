@@ -1,0 +1,41 @@
+<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .text { font-family: sans-serif; font-size: 14px; fill: black; }
+      .label { font-family: sans-serif; font-size: 12px; fill: black; font-style: italic; }
+      .dim-line { stroke: black; stroke-width: 1; fill: none; }
+      .arrow-head { fill: black; }
+    </style>
+  </defs>
+
+  <!-- Wall (Vertical Line) -->
+  <line x1="250" y1="50" x2="250" y2="200" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ground (Horizontal Line) -->
+  <line x1="50" y1="200" x2="250" y2="200" stroke="black" stroke-width="2" data-role="ground" />
+
+  <!-- Ladder (Hypotenuse) -->
+  <!-- Length 10ft. Bottom is 5ft from wall. Height is sqrt(100-25)=sqrt(75) ~ 8.66ft. -->
+  <!-- Scale: 1ft = 10px. -->
+  <!-- Bottom: (200, 200) -->
+  <!-- Top: (250, 113.4) -->
+  <line x1="200" y1="200" x2="250" y2="113.4" stroke="black" stroke-width="2" data-role="ladder" />
+
+  <!-- Labels for quantities given -->
+  
+  <!-- Label for distance of bottom from wall (5 ft) -->
+  <line x1="200" y1="200" x2="240" y2="200" stroke="black" stroke-width="1" class="dim-line" />
+  <line x1="240" y1="195" x2="240" y2="205" stroke="black" stroke-width="1" class="dim-line" />
+  <text x="220" y="200" class="text">5 ft</text>
+
+  <!-- Label for ladder length (10 ft) -->
+  <text x="210" y="150" class="text">10 ft</text>
+
+  <!-- Arrow indicating rate of top sliding down (2 ft/sec) -->
+  <!-- Vertical arrow pointing down along the wall, near the top of the ladder -->
+  <line x1="250" y1="113.4" x2="250" y2="130" stroke="black" stroke-width="1.5" />
+  <polygon points="250,130 248,127 252,127" class="arrow-head" />
+  <text x="245" y="125" class="label">2 ft/sec</text>
+
+</svg>

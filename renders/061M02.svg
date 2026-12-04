@@ -1,0 +1,45 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background and axes -->
+  <line x1="50" y1="550" x2="350" y2="550" stroke="black" stroke-width="1" />
+  <line x1="200" y1="50" x2="200" y2="550" stroke="black" stroke-width="1" stroke-dasharray="4" />
+  
+  <!-- Tank (Inverted Pyramid) -->
+  <!-- The base is at the top (y=100), vertex is at the bottom (y=500) -->
+  <path d="M 100,100 L 300,100 L 200,500 Z" 
+        fill="none" stroke="black" stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Side view of the square top -->
+  <line x1="100" y1="100" x2="300" y2="100" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <!-- Depth is 12ft from the bottom. Total height is 18ft.
+       Coordinate calculation: 
+       Bottom (Vertex) is at y=500. 
+       Top is at y=100. 
+       Total height = 400 units.
+       Water depth = 12/18 of the total height from the bottom.
+       Water surface y = 500 - (12/18 * 400) = 500 - 266.6 = 233.4
+  -->
+  <line x1="100" y1="233" x2="300" y2="233" stroke="blue" stroke-width="3" />
+  <path d="M 100,233 L 300,233 L 200,500 L 100,233 Z" 
+        fill="rgba(0, 0, 255, 0.2)" 
+        data-role="water" />
+  <text x="210" y="350" fill="blue" font-family="Arial" font-size="14">Water</text>
+
+  <!-- Labels -->
+  <!-- Tank Height -->
+  <line x1="210" y1="100" x2="210" y2="500" stroke="black" stroke-dasharray="2" />
+  <text x="215" y="300" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Top width -->
+  <text x="180" y="90" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Water depth -->
+  <path d="M 200,500 L 200,233" stroke="red" stroke-width="2" />
+  <text x="205" y="370" font-family="Arial" font-size="14" fill="red">12 ft</text>
+  
+  <!-- Outlet indication -->
+  <path d="M 300,100" arc="none" stroke="black" stroke-width="1" />
+  <text x="310" y="100" font-family="Arial" font-size="12">Outlet</text>
+</svg>

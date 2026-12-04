@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background / Coordinate System -->
+  <line x1="20" y1="150" x2="180" y2="150" stroke="#ccc" stroke-dasharray="4" />
+  <text x="10" y="155" font-family="Arial" font-size="12">Ground</text>
+
+  <!-- Trough End Shape -->
+  <!-- An inverted isosceles triangle: base at top, vertex at bottom -->
+  <!-- Base is 6m, height is 4m. Scaling: 1m = 30 units -->
+  <path d="M 50,100 L 170,100 L 110,140 Z" 
+        fill="none" stroke="black" stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Labels for the Triangle -->
+  <text x="110" y="155" font-family="Arial" font-size="12" text-anchor="middle">Base = 6 m</text>
+  <line x1="110" y1="100" x2="110" y2="140" stroke="black" stroke-dasharray="2" />
+  <text x="115" y="120" font-family="Arial" font-size="12">Height = 4 m</text>
+
+  <!-- Water Surface -->
+  <!-- Since the trough is full, the surface is the top line of the triangle -->
+  <line x1="50" y1="100" x2="170" y2="100" stroke="blue" stroke-width="2" 
+        data-role="water_surface" />
+  <text x="110" y="90" font-family="Arial" font-size="12" text-anchor="middle">Water Surface</text>
+
+  <!-- Water Body -->
+  <path d="M 50,100 L 170,100 L 110,140 Z" 
+        fill="rgba(0, 0, 255, 0.1)" 
+        data-role="water" />
+
+  <!-- Trough Length Indicator -->
+  <line x1="170" y1="100" x2="170" y2="140" stroke="black" stroke-width="1" />
+  <text x="175" y="120" font-family="Arial" font-size="12">Length = 12 m</text>
+</svg>

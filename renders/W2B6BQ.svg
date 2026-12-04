@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background/Container -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Tank Outline -->
+  <path d="M200,350 L100,50 L300,50 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="133" y1="150" x2="267" y2="150" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M200,350 L133,150 L267,150 Z" 
+        fill="rgba(0, 150, 255, 0.3)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <g font-family="Arial, sans-serif" font-size="14" fill="black">
+    <!-- Tank Height -->
+    <line x1=320, y1=50 x2=320, y2=350 stroke="gray" stroke-dasharray="4" />
+    <text x="325" y="200" alignment="center">18 ft</text>
+    
+    <!-- Top Width -->
+    <text x="200" y="40" text-anchor="middle">10 ft wide top</text>
+    
+    <!-- Water Depth -->
+    <line x1=60, y1=350 x2=60, y2=150 stroke="gray" stroke-dasharray="4" />
+    <text x="55" y="250" text-anchor="end">12 ft depth</text>
+    
+    <!-- Vertex Label -->
+    <text x="200" y="370" text-anchor="middle">Vertex</text>
+  </g>
+</svg>

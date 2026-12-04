@@ -1,0 +1,23 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground Line -->
+  <line x1="0" y1="250" x2="400" y2="250" stroke="black" stroke-width="2" fill="none" data-role="ground"/>
+  
+  <!-- Tall Pole (20 ft) -->
+  <rect x="40" y="50" width="20" height="200" fill="white" stroke="black" stroke-width="2" data-role="pole_tall"/>
+  <text x="50" y="35" font-family="Arial" font-size="14" text-anchor="middle" fill="black">20 ft</text>
+  
+  <!-- Short Pole (10 ft) -->
+  <rect x="330" y="150" width="20" height="100" fill="white" stroke="black" stroke-width="2" data-role="pole_short"/>
+  <text x="350" y="100" font-family="Arial" font-size="14" text-anchor="middle" fill="black">10 ft</text>
+  
+  <!-- Wire -->
+  <!-- Segment 1: Top of tall pole to point on ground -->
+  <line x1="50" y1="50" x2="250" y2="250" stroke="red" stroke-width="3" fill="none" stroke-dasharray="5,5" data-role="wire"/>
+  
+  <!-- Segment 2: Point on ground to top of short pole -->
+  <line x1="250" y1="250" x2="350" y2="150" stroke="red" stroke-width="3" fill="none" data-role="wire"/>
+  
+  <!-- Label for the point on the ground -->
+  <circle cx="250" cy="250" r="4" fill="black"/>
+  <text x="250" y="270" font-family="Arial" font-size="12" text-anchor="middle" fill="black">P</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground Line -->
+  <line x1="0" y1="150" x2="200" y2="150" stroke="black" stroke-width="2" data-role="ground"/>
+  
+  <!-- Tall Pole (20 ft) -->
+  <!-- Base at (40, 150), Top at (40, 130) -->
+  <line x1="40" y1="150" x2="40" y2="130" stroke="black" stroke-width="2" data-role="pole_tall"/>
+  <text x="40" y="125" text-anchor="middle" font-size="14" font-family="Arial">20 ft</text>
+
+  <!-- Short Pole (10 ft) -->
+  <!-- Base at (70, 150), Top at (70, 140) -->
+  <line x1="70" y1="150" x2="70" y2="140" stroke="black" stroke-width="2" data-role="pole_short"/>
+  <text x="70" y="135" text-anchor="middle" font-size="14" font-family="Arial">10 ft</text>
+
+  <!-- Wire -->
+  <!-- Connects Top of Tall Pole (40, 130) to Top of Short Pole (70, 140) -->
+  <!-- The line crosses the ground. We draw the full line. -->
+  <line x1="40" y1="130" x2="70" y2="140" stroke="blue" stroke-width="3" stroke-dasharray="5,5" data-role="wire"/>
+
+  <!-- Labels for distances on the ground to set up the problem variables -->
+  <!-- Intersection point is visually where the wire crosses y=150 -->
+  <!-- Line equation: y - 130 = ((140-130)/(70-40)) * (x - 40) => y = 130 + x/30 * 10 -->
+  <!-- At y=150: 150 = 130 + 10x/30 => 20 = 10x/30 => 60 = 10x => x = 60. -->
+  <!-- I will draw the intersection point at x=60. -->
+  <!-- Point: (60, 150) -->
+  <circle cx="60" cy="150" r="4" fill="blue" stroke="white" stroke-width="1"/>
+  
+  <!-- Label left segment (x) -->
+  <line x1="40" y1="150" x2="60" y2="150" stroke="blue" stroke-width="2" stroke-dasharray="5,5"/>
+  <text x="50" y="170" text-anchor="middle" font-size="12" fill="blue">x</text>
+
+  <!-- Label right segment (30-x) -->
+  <line x1="60" y1="150" x2="70" y2="150" stroke="blue" stroke-width="2" stroke-dasharray="5,5"/>
+  <text x="65" y="170" text-anchor="middle" font-size="12" fill="blue">30 - x</text>
+  
+  <!-- Text indicating distance between poles -->
+  <text x="55" y="190" text-anchor="middle" font-size="14" font-family="Arial">30 ft</text>
+
+</svg>

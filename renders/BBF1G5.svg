@@ -1,0 +1,22 @@
+<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground Line -->
+  <line x1="0" y1="120" x2="200" y2="120" stroke="black" stroke-width="2" data-role="ground"/>
+
+  <!-- Tall Pole (Left) -->
+  <line x1="20" y1="120" x2="20" y2="20" stroke="black" stroke-width="2" data-role="pole_tall"/>
+  <text x="15" y="70" font-family="Arial" font-size="14" text-anchor="end" fill="black">20 ft</text>
+
+  <!-- Short Pole (Right) -->
+  <line x1="170" y1="120" x2="170" y2="70" stroke="black" stroke-width="2" data-role="pole_short"/>
+  <text x="175" y="70" font-family="Arial" font-size="14" text-anchor="start" fill="black">10 ft</text>
+
+  <!-- Stake -->
+  <circle cx="100" cy="120" r="4" fill="black" data-role="stake"/>
+  <text x="100" y="135" font-family="Arial" font-size="12" text-anchor="middle" fill="black">Stake</text>
+
+  <!-- Wire -->
+  <!-- Segment 1: Top Tall Pole to Stake -->
+  <line x1="20" y1="20" x2="100" y2="120" stroke="gray" stroke-width="2" stroke-dasharray="5,5" data-role="wire"/>
+  <!-- Segment 2: Stake to Top Short Pole -->
+  <line x1="100" y1="120" x2="170" y2="70" stroke="gray" stroke-width="2" stroke-dasharray="5,5" data-role="wire"/>
+</svg>

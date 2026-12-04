@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background / Context -->
+  <text x="10" y="15" font-family="Arial" font-size="4" fill="black">Trough Cross-Section</text>
+  
+  <!-- The Trough Shape -->
+  <path d="M 20,20 L 80,20 L 50,60 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="20" y1="20" x2="80" y2="20" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+  
+  <!-- Water Fill -->
+  <path d="M 20,20 L 80,20 L 50,60 Z" 
+        fill="rgba(0, 0, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Base Label -->
+  <text x="50" y="18" font-family="Arial" font-size="3" text-anchor="middle">Base = 6 m</text>
+  
+  <!-- Height Label (dashed line) -->
+  <line x1="85" y1="20" x2="85" y2="60" stroke="black" stroke-dasharray="2" />
+  <text x="87" y="40" font-family="Arial" font-size="3">Height = 4 m</text>
+  
+  <!-- Vertex indicator -->
+  <circle cx="50" cy="60" r="1" fill="black" />
+</svg>

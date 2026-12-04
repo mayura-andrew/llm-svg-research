@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" description="Diagram of a triangular tank filled with water">
+  <!-- Background / Container -->
+  <path d="M 50 100 L 350 100 L 200 300 Z" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- The Triangle (The end of the tank) -->
+  <!-- Based on the problem: 6m wide top, 4m tall, isosceles. -->
+  <!-- Coordinates: Top width is 300 units (6m), Height is 200 units (4m). -->
+  <polygon data-role="trough_end" points="50,100 350,100 200,300" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <!-- Filled right up to the top. -->
+  <line data-role="water_surface" x1="50" y1="100" x2="350" y2="100" stroke="blue" stroke-width="2" />
+  
+  <!-- Labels for dimensions -->
+  <text x="170" y="90" font-family="Arial" font-size="14" text-anchor="middle">6 m (Top Width)</text>
+  <text x="360" y="200" font-family="Arial" font-size="14" text-anchor="end" transform="rotate(90, 360, 200)">4 m (Height)</text>
+  
+  <!-- Vertex indicator -->
+  <circle cx="200" cy="300" r="3" fill="black" />
+  <text x="200" y="320" font-family="Arial" font-size="12" text-anchor="middle">Vertex (Apex)</text>
+</svg>

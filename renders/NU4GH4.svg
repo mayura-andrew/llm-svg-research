@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" description="Diagram of a triangular tank filled with water.">
+  <!-- Background / Water surface -->
+  <line x1="100" y1="100" x2="300" y2="100" stroke="blue" stroke-dasharray="5,5" />
+  
+  <!-- The tank end (Isosceles Triangle) -->
+  <polygon points="200,300 100,100 300,100" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="2" 
+           data-role="trough_end" />
+  
+  <!-- Water surface line -->
+  <line x1="100" y1="100" x2="300" y2="100" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  <text x="200" y="80" font-family="Arial" font-size="16" text-anchor="middle">6 m</text>
+  
+  <!-- Height indicator -->
+  <line x1="50" y1="100" x2="50" y2="300" stroke="black" stroke-width="1" />
+  <line x1="50" y1="100" x2="80" y2="100" stroke="black" stroke-width="1" />
+  <line x1="50" y1="300" x2="80" y2="300" stroke="black" stroke-width="1" />
+  <text x="40" y="200" font-family="Arial" font-size="16" transform="rotate(-90, 40, 200)">4 m</text>
+</svg>

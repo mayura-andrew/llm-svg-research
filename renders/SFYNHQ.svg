@@ -1,0 +1,38 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Ground -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" />
+  <text x="175" y="270" text-anchor="middle" font-family="Arial" font-size="14">Ground</text>
+
+  <!-- Pole 1 (Tall) -->
+  <line x1="100" y1="250" x2="100" y2="50" stroke="black" stroke-width="4" />
+  <text x="85" y="150" font-family="Arial" font-size="14">20 ft</text>
+  <text x="100" y="270" text-anchor="middle" font-family="Arial" font-size="14">Pole A</text>
+
+  <!-- Pole 2 (Short) -->
+  <line x1="300" y1="250" x2="300" y2="150" stroke="black" stroke-width="4" />
+  <text x="300" y1="130" text-anchor="middle" font-family="Arial" font-size="14">10 ft</text>
+  <text x="300" y="270" text-anchor="middle" font-family="Arial" font-size="14">Pole B</text>
+
+  <!-- Distance between poles -->
+  <line x1="100" y1="250" x2="300" y2="250" stroke="black" stroke-dasharray="5,5" />
+  <text x="200" y="265" text-anchor="middle" font-family="Arial" font-size="14">30 ft</text>
+
+  <!-- The Stake -->
+  <circle cx="200" cy="250" r="4" fill="black" />
+  <text x="200" y="240" text-anchor="middle" font-family="Arial" font-size="14">Stake</text>
+
+  <!-- The Wire -->
+  <!-- Wire from top of Pole A to Stake -->
+  <path d="M 100,50 L 200,250" stroke="red" stroke-width="2" />
+  <!-- Wire from Stake to top of Pole B -->
+  <path d="M 200,250 L 300,150" stroke="red" stroke-width="2" />
+  
+  <!-- Labels for clarity -->
+  <text x="150" y="150" font-family="Arial" font-size="12" fill="red">Wire</text>
+
+  <!-- Data roles for identification -->
+  <rect x="100" y="50" width="1" height="200" fill="transparent" data-role="pole_tall" />
+  <rect x="300" y="150" width="1" height="100" fill="transparent" data-role="pole_short" />
+  <line x1="50" y1="250" x2="350" y2="250" stroke="none" data-role="ground" />
+  <path d="M 100,50 L 200,250 L 300,150" fill="none" stroke="none" data-role="wire" />
+</svg>

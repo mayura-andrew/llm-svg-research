@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background/Frame -->
+  <rect x="0" y="0" width="400" height="400" fill="white" />
+  
+  <!-- Labels for the tank dimensions -->
+  <text x="100" y="30" font-family="Arial" font-size="14" text-anchor="middle">Side length = 6 m</text>
+  <text x="200" y="30" font-family="Arial" font-size="14" text-anchor="middle">Length of tank = 12 m</text>
+  
+  <!-- The Triangle (One end of the tank) -->
+  <!-- The base is 6m wide, height is 4m -->
+  <!-- Positioned so the point is at the bottom -->
+  <polygon 
+    points="100,100 300,100 200,300" 
+    fill="none" 
+    stroke="black" 
+    stroke-width="2"
+    data-role="trough_end"
+  />
+  
+  <!-- Water Surface -->
+  <line 
+    x1="100" y1="100" x2="300" y2="100" 
+    stroke="blue" 
+    stroke-width="3" 
+    data-role="water_surface"
+  />
+  
+  <!-- Water area (filled) -->
+  <polygon 
+    points="100,100 300,100 200,300" 
+    fill="rgba(0, 150, 255, 0.2)"
+    data-role="water"
+  />
+
+  <!-- Dimension lines and markers -->
+  <!-- Height marker -->
+  <line x1="50" y1="100" x2="50" y2="300" stroke="black" stroke-dasharray="4" />
+  <line x1="50" y1="100" x2="80" y2="100" stroke="black" />
+  <line x1="50" y1="300" x2="80" y2="300" stroke="black" />
+  <text x="40" y="200" font-family="Arial" font-size="14" transform="rotate(-90, 40, 200)">Height = 4 m</text>
+
+  <!-- Side marker -->
+  <line x1="100" y1="100" x2="150" y2="80" stroke="black" />
+  <text x="130" y="70" font-family="Arial" font-size="14">6 m</text>
+  
+  <!-- Perspective indicator -->
+  <path d="M 300,100 L 350,80 L 350,120 Z" fill="gray" />
+  <text x="330" y="150" font-family="Arial" font-size="12" text-anchor="middle">View of one end</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <!-- Background and labels -->
+  <text x="20" y="30" font-family="Arial" font-size="14">Inverted Pyramid Tank</text>
+  
+  <!-- The Tank: 18ft tall, 10ft square top -->
+  <!-- Represented as a trapezoid-like frustum in 2D -->
+  <path d="M 100,50 L 300,50 L 250,550 L 150,550 Z" 
+        fill="none" stroke="black" stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Top edge -->
+  <line x1="100" y1="50" x2="300" y2="50" stroke="black" stroke-width="2" />
+  <text x="180" y="40" font-family="Arial" font-size="12">10 ft wide</text>
+
+  <!-- Height of tank -->
+  <line x1="80" y1="50" x2="80" y2="550" stroke="gray" stroke-dasharray="4" />
+  <text x="70" y="300" font-family="Arial" font-size="12" transform="rotate(-90, 70, 300)">18 ft total height</text>
+
+  <!-- Water level: filled to a depth of 12 ft -->
+  <!-- Since it's an inverted pyramid, the bottom is at 550. 12ft up from 550 is 430. -->
+  <path d="M 150,550 L 250,550 L 215,430 L 185,430 Z" 
+        fill="blue" fill-opacity="0.3" 
+        data-role="water" />
+  
+  <!-- Water surface line -->
+  <line x1="185" y1="430" x2="215" y2="430" stroke="blue" stroke-width="2" 
+        data-role="water_surface" />
+  <text x="180" y="420" font-family="Arial" font-size="12" fill="blue">Water Surface</text>
+  
+  <!-- Depth label -->
+  <line x1="150" y1="550" x2="150" y2="430" stroke="blue" stroke-width="1" />
+  <text x="130" y="490" font-family="Arial" font-size="12" fill="blue">12 ft depth</text>
+
+  <!-- Labeling the "Top Edge" for pumping -->
+  <text x="305" y="50" font-family="Arial" font-size="12">Top Edge</text>
+</svg>

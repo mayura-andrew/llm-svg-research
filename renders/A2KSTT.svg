@@ -1,0 +1,24 @@
+<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground Line -->
+  <line x1="20" y1="230" x2="380" y2="230" stroke="black" stroke-width="2" fill="none" data-role="ground" />
+  <text x="200" y="250" font-family="Arial" font-size="14" text-anchor="middle">Ground</text>
+
+  <!-- Tall Pole (20 ft) -->
+  <line x1="100" y1="230" x2="100" y2="50" stroke="black" stroke-width="3" data-role="pole_tall" />
+  <line x1="95" y1="50" x2="105" y2="50" stroke="black" stroke-width="3" />
+  <text x="100" y="20" font-family="Arial" font-size="14" text-anchor="middle">20 ft</text>
+
+  <!-- Short Pole (10 ft) -->
+  <line x1="300" y1="230" x2="300" y2="140" stroke="black" stroke-width="3" data-role="pole_short" />
+  <line x1="295" y1="140" x2="305" y2="140" stroke="black" stroke-width="3" />
+  <text x="300" y="120" font-family="Arial" font-size="14" text-anchor="middle">10 ft</text>
+
+  <!-- Wire -->
+  <polyline points="100,50 220,230 300,140" fill="none" stroke="gray" stroke-width="2" data-role="wire" stroke-dasharray="5,5" />
+
+  <!-- Labels for Distances -->
+  <text x="150" y="215" font-family="Arial" font-size="12" text-anchor="middle" fill="gray">?</text>
+  <text x="250" y="215" font-family="Arial" font-size="12" text-anchor="middle" fill="gray">?</text>
+  <line x1="100" y1="230" x2="300" y2="230" stroke="gray" stroke-width="1" />
+  <line x1="100" y1="235" x2="300" y2="235" stroke="gray" stroke-width="1" />
+</svg>

@@ -1,0 +1,68 @@
+<svg viewBox="0 0 450 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <style>
+    .label { font-family: sans-serif; font-size: 14px; fill: black; }
+    .dim-line { stroke: black; stroke-width: 2; fill: none; }
+    .dim-text { font-family: sans-serif; font-size: 12px; fill: black; font-style: italic; }
+    .object-outline { fill: none; stroke: black; stroke-width: 2; }
+    .water-fill { fill: lightblue; stroke: black; stroke-width: 1; opacity: 0.6; }
+  </style>
+
+  <!-- 
+    Geometry:
+    Height (h) = 100 units (representing 4m)
+    Width (w) = 150 units (representing 6m)
+    Length (l) = 300 units (representing 12m)
+    
+    Triangle Apex: (75, 100)
+    Triangle Base Left: (0, 0)
+    Triangle Base Right: (150, 0)
+  -->
+
+  <!-- 1. Tank End Outline (Trough End) -->
+  <!-- Points: Top-Left (0,0), Top-Right (150,0), Bottom (75, 100) -->
+  <polygon points="0,0 150,0 75,100" class="object-outline" data-role="trough_end"/>
+
+  <!-- 2. Water Surface Line -->
+  <!-- Line from Top-Left to Top-Right -->
+  <line x1="0" y1="0" x2="150" y2="0" class="object-outline" stroke-width="3" data-role="water_surface"/>
+
+  <!-- 3. Water Region (Filled Area) -->
+  <!-- Filled polygon of the triangle -->
+  <polygon points="0,0 150,0 75,100" class="water-fill" data-role="water"/>
+
+  <!-- 4. Tank Length Indicator -->
+  <!-- Arrow extending from the right side of the triangle -->
+  <line x1="150" y1="0" x2="450" y2="0" class="dim-line" stroke-dasharray="5,5" data-role="tank_length_indicator"/>
+  <line x1="150" y1="100" x2="450" y2="100" class="dim-line" stroke-dasharray="5,5"/>
+  <!-- Arrowhead at the end of the length dimension -->
+  <polygon points="450,90 440,100 450,110" fill="black"/>
+  <line x1="450" y1="100" x2="450" y2="100" stroke="black" stroke-width="1"/> <!-- Center point of arrow -->
+  
+  <!-- Dimension Lines for Height and Width -->
+  <!-- Height Dimension (4m) -->
+  <line x1="-20" y1="0" x2="-20" y2="100" class="dim-line"/>
+  <line x1="0" y1="0" x2="-20" y2="0" class="dim-line"/>
+  <line x1="75" y1="100" x2="-20" y2="100" class="dim-line"/>
+  <line x1="-20" y1="50" x2="-10" y2="50" class="dim-line"/>
+  <text x="-30" y="50" class="dim-text" text-anchor="end">4 m</text>
+
+  <!-- Width Dimension (6m) -->
+  <line x1="150" y1="0" x2="170" y2="0" class="dim-line"/>
+  <line x1="0" y1="0" x2="0" y2="-10" class="dim-line"/>
+  <line x1="150" y1="0" x2="150" y2="-10" class="dim-line"/>
+  <line x1="0" y1="-10" x2="150" y2="-10" class="dim-line"/>
+  <text x="75" y="-25" class="dim-text" text-anchor="middle">6 m</text>
+
+  <!-- Labels -->
+  <!-- Label for Triangle -->
+  <text x="75" y="90" class="label" text-anchor="middle">Tank End</text>
+  <text x="75" y="110" class="label" text-anchor="middle">(Isosceles)</text>
+
+  <!-- Label for Water -->
+  <text x="75" y="140" class="label" text-anchor="middle">Water</text>
+
+  <!-- Label for Length -->
+  <text x="300" y="110" class="label" text-anchor="middle">12 m Length</text>
+
+</svg>

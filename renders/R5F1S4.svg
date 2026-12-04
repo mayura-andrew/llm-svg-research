@@ -1,0 +1,30 @@
+<svg width="400" height="500" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tank Outline -->
+  <path d="M 200,450 L 40,50 L 360,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="80" y1="150" x2="320" y2="150" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Body -->
+  <path d="M 200,450 L 80,150 L 320,150 Z" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Tank Height -->
+  <line x1="380" y1="450" x2="380" y2="50" stroke="black" stroke-dasharray="4" />
+  <text x="385" y="250" font-family="Arial" font-size="14">10 m</text>
+  
+  <!-- Tank Radius -->
+  <line x1="200" y1="50" x2="360" y2="50" stroke="black" stroke-dasharray="4" />
+  <text x="260" y="40" font-family="Arial" font-size="14">4 m</text>
+  
+  <!-- Water Depth -->
+  <line x1="20" y1="450" x2="20" y2="150" stroke="red" stroke-dasharray="4" />
+  <text x="10" y="300" font-family="Arial" font-size="14" fill="red">6 m</text>
+  
+  <!-- Water Surface Radius -->
+  <line x1="200" y1="150" x2="320" y2="150" stroke="blue" stroke-dasharray="2" />
+  <text x="325" y="155" font-family="Arial" font-size="14" fill="blue">r</text>
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="450" r="3" fill="black" />
+</svg>

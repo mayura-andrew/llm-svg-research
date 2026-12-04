@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <!-- Background/Context -->
+  <rect width="400" height="600" fill="white" />
+  
+  <!-- The Inverted Cone -->
+  <!-- The vertex is at the bottom, the base is at the top -->
+  <path d="M 200,550 L 50,50 L 350,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M 50,50 Q 200,550 350,50" fill="none" stroke="black" stroke-width="2" />
+  <ellipse cx="200" cy="50" rx="150" ry="30" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <!-- The problem states depth is 6m. We represent the water level. -->
+  <line x1="100" y1="300" x2="300" y2="300" stroke="blue" stroke-width="3" data-role="water_surface" />
+  <path d="M 100,300 L 300,300 L 200,550 L 100,300 Z" fill="rgba(0, 150, 255, 0.2)" data-role="water" />
+
+  <!-- Dimensions and Labels -->
+  <!-- Radius -->
+  <line x1="200" y1="50" x2="350" y2="50" stroke="black" stroke-dasharray="4" />
+  <text x="275" y="40" font-family="Arial" font-size="14" text-anchor="middle">R = 4 m</text>
+  
+  <!-- Altitude -->
+  <line x1="200" y1="50" x2="200" y2="550" stroke="black" stroke-dasharray="4" />
+  <text x="210" y="300" font-family="Arial" font-size="14">10 m</text>
+  
+  <!-- Depth -->
+  <line x1="200" y1="550" x2="200" y2="300" stroke="red" stroke-width="2" />
+  <text x="210" y1="425" font-family="Arial" font-size="14" fill="red">h = 6 m</text>
+
+  <!-- Rate indicator -->
+  <path d="M 50,250 L 10,250 L 10,270" stroke="black" fill="none" />
+  <text x="30" y="240" font-family="Arial" font-size="14">dV/dt = -2 m³/min</text>
+  
+  <!-- Label for depth movement -->
+  <path d="M 200,300 L 200,280" stroke="black" stroke-width="2" marker-end="triangle" />
+  <text x="210" y="280" font-family="Arial" font-size="14">dh/dt = ?</text>
+</svg>

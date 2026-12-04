@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Ground Line -->
+  <line x1="20" y1="250" x2="380" y2="250" stroke="black" stroke-width="3" fill="none" data-role="ground"/>
+
+  <!-- Wall Line (Upright) -->
+  <line x1="200" y1="250" x2="200" y2="20" stroke="black" stroke-width="3" fill="none" data-role="wall"/>
+
+  <!-- Ladder (Hypotenuse) -->
+  <!-- Calculated based on: Bottom at x=200+5=205, Top at y=200+sqrt(100-25)=200+sqrt(75)~200+8.66=208.66 -->
+  <!-- To make it look like a standard right triangle setup visually without solving for exact pixels yet, 
+       I will draw it connecting a point on the ground to a point on the wall.
+       Let's place the bottom at x=205 (5ft from wall at x=200).
+       The top will be drawn at a height that implies the 10ft length visually. 
+       Let's set the top at y=60 (so height is 250-60=190ft? No, scale is arbitrary).
+       Let's use a simple geometric representation:
+       Wall at x=200. Ground at y=250.
+       Bottom of ladder at (205, 250).
+       Top of ladder at (200, 60). 
+       Distance sqrt(5^2 + 190^2) is way too long.
+       
+       Let's rescale the visual representation to fit on the screen while maintaining proportions.
+       Let 1 unit = 5 ft.
+       Ladder length = 2 units.
+       Bottom distance = 1 unit.
+       Height = sqrt(4-1) = sqrt(3) ~ 1.732 units.
+       
+       Let's just draw the geometry clearly:
+       Wall vertical line.
+       Ground horizontal line.
+       Ladder connects (205, 250) to (200, 130). 
+       Delta x = 5. Delta y = 120.
+       Scale: 5ft horizontal, 120 pixels vertical. 
+       This implies 1ft = 24 pixels.
+       Then 10ft length = 240 pixels.
+       Hypotenuse length = sqrt(5^2 + 120^2) = sqrt(25+14400) ~ 120.1.
+       So if we draw a 5ft base, the height will be ~120px (5ft visual).
+       Then the ladder length is ~120px. But it should be 10ft.
+       This means the visual scale of the wall height must represent 10ft, not the hypotenuse length directly in pixels relative to the base.
+       
+       Let's try again.
+       Let's assume the visual diagram prioritizes the shape correctness over pixel-perfect metric scaling for the hypotenuse length, OR we scale everything by a factor.
+       Let's set the wall height to represent 10ft.
+       Let 10ft = 150 pixels high. (1ft = 15px).
+       Then 10ft wall = 150px.
+       Bottom is 5ft from wall = 5 * 15 = 75px from the wall line.
+       Top is at (200, 250-150) = (200, 100).
+       Bottom is at (200+75, 250) = (275, 250).
+       Ladder connects (200, 100) to (275, 250).
+       Visual Length = sqrt(75^2 + 150^2) = sqrt(5625 + 22500) = sqrt(28125) ≈ 167.7 px.
+       Wall Length = 150 px.
+       This creates a triangle where the hypotenuse is longer than the wall segment in the drawing, which is physically impossible for a 10ft ladder if the wall segment is 10ft.
+       
+       Correction: The problem states "A ladder is 10 ft long".
+       In the diagram, the ladder segment must be longer than the wall segment if the bottom is 5ft away.
+       Let's set the scale so the 10ft ladder is clearly the hypotenuse.
+       Let 10ft = 160 pixels. (1ft = 16px).
+       Then 5ft base = 80 pixels.
+       Then the height of the top of the ladder (visual) should be sqrt(160^2 - 80^2) = sqrt(25600 - 6400) = sqrt(19200) ≈ 138.56 px.
+       
+       Coordinates:
+       Wall line: x = 200.
+       Ground line: y = 250.
+       Top of ladder: x = 200, y = 250 - 138.6 = 111.4.
+       Bottom of ladder: x = 200 + 80 = 280, y = 250.
+       
+       Labels:
+       "10 ft" near the ladder.
+       "5 ft" near the bottom distance.
+       "2 ft/s" near the top moving down.
+       
+       Drawing:
+       Wall: Line from (200, 250) to (200, 111.4).
+       Ground: Line from (20, 250) to (380, 250).
+       Ladder: Line from (280, 250) to (200, 111.4).
+  <line x1="200" y1="250" x2="200" y2="111.4" stroke="black" stroke-width="3" fill="none" data-role="wall"/>
+  <line x1="20" y1="250" x2="380" y2="250" stroke="black" stroke-width="3" fill="none" data-role="ground"/>
+  <line x1="200" y1="111.4" x2="280" y2="250" stroke="black" stroke-width="3" fill="none" data-role="ladder"/>
+
+  <!-- Labels -->
+  <!-- Label for ladder length (10 ft) -->
+  <text x="240" y="160" font-family="Arial" font-size="14" fill="black">10 ft</text>
+  
+  <!-- Label for bottom distance (5 ft) -->
+  <text x="240" y="290" font-family="Arial" font-size="14" fill="black">5 ft</text>
+  
+  <!-- Label for speed (2 ft/s) -->
+  <text x="160" y="150" font-family="Arial" font-size="14" fill="black">2 ft/s</text>
+  <line x1="180" y1="145" x2="200" y1="145" stroke="gray" stroke-width="1" stroke-dasharray="4,2"/>
+
+</svg>

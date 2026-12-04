@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" description="Diagram of a water trough cross-section">
+  <!-- Background / Trough Area -->
+  <path d="M 50,100 L 350,100 L 200,300 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="50" y1="100" x2="350" y2="100" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+  
+  <!-- Water Fill (Visual only) -->
+  <path d="M 50,100 L 350,100 L 200,300 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <text x="200" y="80" text-anchor="middle" font-family="Arial" font-size="16">6 m (Base)</text>
+  <text x="220" y="200" font-family="Arial" font-size="14">4 m (Height)</text>
+  
+  <!-- Helper line for height -->
+  <line x1="200" y1="100" x2="200" y2="300" 
+        stroke="gray" 
+        stroke-dasharray="4" 
+        stroke-width="1" />
+</svg>

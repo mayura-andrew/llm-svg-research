@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <!-- Background/Canvas -->
+  <rect width="400" height="500" fill="white" />
+  
+  <!-- Cone Tank -->
+  <!-- The cone is oriented with the vertex at the bottom center -->
+  <path d="M 200,450 L 80,50 L 320,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <line x1="80" y1="50" x2="320" y2="50" stroke="black" stroke-width="2" />
+  
+  <!-- Water Level -->
+  <!-- The water level is at 6m deep (measured from the bottom vertex) -->
+  <!-- Since the total height is 10m, we represent the water surface -->
+  <path d="M 100,250 L 300,250 L 200,450 L 100,250 Z" fill="lightblue" stroke="blue" data-role="water" />
+  <line x1="100" y1="250" x2="300" y2="250" stroke="blue" stroke-width="2" data-role="water_surface" />
+
+  <!-- Labels -->
+  <!-- Radius at the top -->
+  <line x1="80" y1="50" x2="120" y2="50" stroke="black" stroke-dasharray="4" />
+  <text x="100" y="40" font-family="Arial" font-size="14" text-anchor="middle">r = 4 m</text>
+  
+  <!-- Total Height -->
+  <line x1="330" y1="50" x2="330" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="340" y="250" font-family="Arial" font-size="14">H = 10 m</text>
+  
+  <!-- Current Depth -->
+  <line x1="50" y1="250" x2="50" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="40" y="350" font-family="Arial" font-size="14" transform="rotate(-90, 40, 350)">h = 6 m</text>
+
+  <!-- Outflow indicator -->
+  <path d="M 200,450 L 200,480" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="210" y="490" font-family="Arial" font-size="14" fill="red">dV/dt = -2 m³/min</text>
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="450" r="3" fill="black" />
+</svg>

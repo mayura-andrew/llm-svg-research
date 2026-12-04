@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background -->
+  <rect width="400" height="500" fill="#ffffff" />
+  
+  <!-- Coordinate system reference (visual only) -->
+  <line x1="200" y1="450" x2="200" y2="50" stroke="#eee" stroke-width="1" />
+  <text x="210" y="50" font-family="Arial" font-size="12" fill="gray">Top</text>
+  <text x="210" y="450" font-family="Arial" font-size="12" fill="gray">Bottom</text>
+
+  <!-- The Cone (Tank) -->
+  <!-- A cone is drawn as a triangle in 2D profile -->
+  <path d="M200,50 L50,450 L350,450 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Dimensions for the full tank -->
+  <!-- Radius R = 4m -->
+  <line x1="350" y1="450" x2="350" y2="410" stroke="black" stroke-dasharray="4" />
+  <text x="355" y="430" font-family="Arial" font-size="14">R = 4 m</text>
+  
+  <!-- Altitude H = 10m -->
+  <line x1="200" y1="450" x2="200" y2="50" stroke="black" stroke-dasharray="4" />
+  <text x="205" y="250" font-family="Arial" font-size="14" rotation="90">H = 10 m</text>
+
+  <!-- Water Level -->
+  <!-- The water is 6m deep from the bottom. 
+       Since total height is 10, the water surface is at 10 - 6 = 4 units from top.
+       Proportionally: 4/10 of the way down.
+  -->
+  <path d="M100,340 L300,340" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water region -->
+  <path d="M100,340 L300,340 L350,450 L50,450 Z" fill="rgba(0, 150, 255, 0.2)" data-role="water" />
+  
+  <!-- Height of water (h = 6m) -->
+  <line x1="200" y1="450" x2="200" y2="340" stroke="red" stroke-width="2" />
+  <text x="205" y="400" font-family="Arial" font-size="14" fill="red">h = 6 m</text>
+
+  <!-- Rate indicator -->
+  <path d="M50,450 L30,450" stroke="black" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="10" y="440" font-family="Arial" font-size="14">dV/dt = -2 m³/min</text>
+
+  <!-- Legend/Labels -->
+  <text x="200" y="480" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold">Inverted Conical Tank</text>
+</svg>

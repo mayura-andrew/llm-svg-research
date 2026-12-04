@@ -1,0 +1,54 @@
+<svg viewBox="0 0 150 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles for clarity -->
+  <style>
+    .label { font-family: sans-serif; font-size: 14px; fill: black; }
+    .dimension-line { stroke: black; stroke-width: 1; fill: none; }
+  </style>
+
+  <!-- Tank End (Triangle Outline) -->
+  <!-- Points: Top-Left (10, 20), Top-Right (70, 20), Bottom (40, 60) -->
+  <!-- Height in drawing: 40 units (represents 4m) -->
+  <!-- Width in drawing: 60 units (represents 6m) -->
+  <polygon points="10,20 70,20 40,60" 
+           data-role="trough_end" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="2"/>
+
+  <!-- Water Surface (Line at the top of the triangle) -->
+  <!-- Represents the level "right up to the top" -->
+  <line x1="10" y1="20" x2="70" y2="20" 
+        data-role="water_surface" 
+        stroke="blue" 
+        stroke-width="2" 
+        stroke-dasharray="4,2"/>
+
+  <!-- Water Region (Filled triangle) -->
+  <polygon points="10,20 70,20 40,60" 
+           data-role="water" 
+           fill="cyan" 
+           fill-opacity="0.5"/>
+
+  <!-- Labels for quantities given in the problem -->
+  
+  <!-- Label for Top Side (6 m) -->
+  <line x1="10" y1="20" x2="70" y2="20" 
+        data-role="trough_end" 
+        stroke="black" 
+        stroke-width="1" 
+        stroke-dasharray="2,2"/>
+  <text x="40" y="14" text-anchor="middle" class="label">6 m</text>
+
+  <!-- Label for Height (4 m) -->
+  <line x1="40" y1="20" x2="40" y2="60" 
+        data-role="trough_end" 
+        stroke="black" 
+        stroke-width="1" 
+        stroke-dasharray="2,2"/>
+  <text x="44" y="40" class="label">4 m</text>
+
+  <!-- Label for Tank Length (12 m) -->
+  <!-- Placed to the right of the triangle to indicate the tank extends -->
+  <text x="80" y="40" class="label">12 m long</text>
+
+</svg>

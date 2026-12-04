@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank -->
+  <path d="M 200,450 L 200,50 L 0,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 200,450 L 200,50 L 0,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" />
+  <!-- Actually, let's draw the cone propery -->
+  <path d="M 200,450 L 200,50 L 0,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Let's restart the drawing for clarity -->
+  <defs>
+    <ellipse id="tank_top" cx="200" cy="50" rx="200" ry="50" />
+  </defs>
+
+  <!-- The Tank Outline -->
+  <path d="M 200,450 L 200,50 L 0,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" />
+  <!-- The circular top -->
+  <ellipse cx="200" cy="50" rx="200" ry="50" fill="none" stroke="black" stroke-width="2" />
+
+  <!-- Water Surface -->
+  <line x1="0" y1="150" x2="400" y2="150" stroke="blue" stroke-width="2" stroke-dasharray="5,5" />
+  
+  <!-- Water Volume -->
+  <path d="M 200,450 L 200,150 L 0,150 L 200,450 Z" fill="rgba(0, 100, 255, 0.2)" />
+
+  <!-- Labels -->
+  <text x="220" y="30" font-family="Arial" font-size="14">Radius = 4 m</text>
+  <text x="220" y="250" font-family="Arial" font-size="14">Height = 10 m</text>
+  <text x="220" y="140" font-family="Arial" font-size="14">Depth = 6 m</text>
+  
+  <!-- Dimension line for height -->
+  <line x1="230" y1="50" x2="230" y2="450" stroke="gray" stroke-dasharray="2,2" />
+  
+  <!-- Dimension line for depth -->
+  <line x1="230" y1="150" x2="230" y2="450" stroke="red" stroke-dasharray="2,2" />
+
+  <!-- Adding a side view representation of the cone -->
+  <path d="M 200,450 L 200,50 L 0,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 200,450 L 200,50 L 400,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Better rendering -->
+  <path d="M 200,450 L 200,50 L 0,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" />
+</svg>

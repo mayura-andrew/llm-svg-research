@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Background/Context -->
+  <rect width="400" height="300" fill="white" />
+  
+  <!-- Perspective lines to show depth (length of 12m) -->
+  <path d="M 50,50 L 0,20" stroke="gray" stroke-dasharray="4" />
+  <path d="M 350,50 L,400,20" stroke="gray" stroke-dasharray="4" />
+  
+  <!-- The Triangle (End of the tank) -->
+  <!-- Based on the problem: Top side is 6m, Height is 4m -->
+  <path d="M 50,50 L 350,50 L 200,250 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <!-- Since it is filled to the top, the line coincides with the top edge -->
+  <line x1="50" y1="50" x2="350" y2="50" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  <text x="185" y="40" font-family="Arial" font-size="14" text-anchor="middle">6 m</text>
+  <text x="370" y="150" font-family="Arial" font-size="14" transform="rotate(90, 370, 150)">4 m</text>
+  
+  <!-- Indicator for length -->
+  <path d="M 50,50 L 50,10" fill="none" stroke="black" />
+  <text x="50" y="20" font-family="Arial" font-size="12" text-anchor="middle">12 m (Length)</text>
+  
+  <!-- Illustrating the "point" at the bottom -->
+  <circle cx="200" cy="250" r="3" fill="black" />
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Trough cross-section -->
+  <path d="M 20,20 L 80,20 L 50,80 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="20" y1="20" x2="80" y2="20" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+  
+  <!-- Labels -->
+  <text x="50" y="15" font-size="8" text-anchor="middle">6 m</text>
+  <text x="85" y="50" font-size="8" text-anchor="start" transform="rotate(90, 85, 50)">4 m</text>
+</svg>

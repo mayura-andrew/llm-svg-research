@@ -1,0 +1,44 @@
+<svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background for clarity -->
+  <rect x="0" y="0" width="300" height="100" fill="#f9f9f9" stroke="#ccc" stroke-width="1"/>
+  
+  <!-- Define the triangle path -->
+  <!-- Height = 80 units, Top Width = 120 units -->
+  <!-- Center X = 150, Top Y = 0, Bottom Y = 80 -->
+  <!-- Top Left: (150-60, 0) = (90, 0) -->
+  <!-- Top Right: (150+60, 0) = (210, 0) -->
+  <!-- Bottom: (150, 80) -->
+  <polygon points="90,0 210,0 150,80" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="2" 
+           data-role="trough_end" />
+  
+  <!-- Water Surface (Top edge of the triangle) -->
+  <line x1="90" y1="0" x2="210" y2="0" 
+        stroke="blue" 
+        stroke-width="2" 
+        stroke-dasharray="5,5" 
+        data-role="water_surface" />
+  
+  <!-- Water Region (Filled triangle) -->
+  <polygon points="90,0 210,0 150,80" 
+           fill="lightblue" 
+           opacity="0.6" 
+           data-role="water" />
+  
+  <!-- Labels for quantities -->
+  <!-- Height Label -->
+  <text x="150" y="70" text-anchor="middle" font-size="12" fill="black">4 m</text>
+  <line x1="150" y1="80" x2="150" y2="65" stroke="black" stroke-width="1"/>
+  
+  <!-- Top Width Label -->
+  <text x="150" y="-15" text-anchor="middle" font-size="12" fill="black">6 m</text>
+  <line x1="90" y1="5" x2="210" y2="5" stroke="black" stroke-width="1"/>
+  
+  <!-- Tank Length Label (Side) -->
+  <!-- 12 m scaled to 240 units, placed to the right -->
+  <line x1="210" y1="40" x2="290" y2="40" stroke="black" stroke-width="1" data-role="trough_end"/>
+  <text x="250" y="45" font-size="12" fill="black">12 m</text>
+  
+</svg>

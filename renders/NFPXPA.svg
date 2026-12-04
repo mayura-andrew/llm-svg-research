@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">
+  <!-- Background and context -->
+  <rect x="50" y="50" width="100" height="100" fill="none" stroke="#ccc" stroke-dasharray="4" />
+  <text x="100" y="40" font-family="Arial" font-size="14" text-anchor="middle">Cross-section of Trough</text>
+
+  <!-- The Trough Shape (Inverted Isosceles Triangle) -->
+  <!-- Base is 6m, Height is 4m. 
+       Centered at x=100, y=130. 
+       Base width is 6 units, height is 4 units. -->
+  <path d="M 70,130 L 100,90 L 130,130 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+
+  <!-- Water Surface -->
+  <!-- Since the trough is full, the surface is at the top of the triangle. -->
+  <line x1="70" y1="130" x2="130" y2="130" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+  
+  <!-- Labels -->
+  <!-- Base label -->
+  <text x="100" y="145" font-family="Arial" font-size="12" text-anchor="middle">Base = 6 m</text>
+  
+  <!-- Height label (indicated by a dashed line to the vertex) -->
+  <line x1="130" y1="130" x2="130" y2="90" stroke="gray" stroke-dasharray="2" />
+  <text x="135" y="110" font-family="Arial" font-size="12" style="writing-mode: vertical-lr;">Height = 4 m</text>
+
+  <!-- Contextual Note -->
+  <text x="100" y="180" font-family="Arial" font-size="12" text-anchor="middle">Full of water</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Tank -->
+  <path d="M 100,0 L 300,0 L 200,360 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <!-- Since it's a 3D pyramid, we draw the side faces to give perspective -->
+  <path d="M 100,0 L 300,0 L 200,360 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="133" y1="120" x2="267" y2="120" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Body (Optional but helpful) -->
+  <path d="M 133,120 L 267,120 L 200,360 Z" fill="rgba(0, 100, 255, 0.2)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Total Height -->
+  <line x1="320" y1="0" x2="320" y2="360" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="180" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="50" y1="360" x2="50" y2="120" stroke="black" stroke-dasharray="4" />
+  <text x="30" y="240" font-family="Arial" font-size="14">12 ft</text>
+  
+  <!-- Top Width -->
+  <text x="180" y="20" font-family="Arial" font-size="14">10 ft</text>
+  <line x1="100" y1="0" x2="300" y2="0" stroke="black" stroke-width="1" />
+  
+  <!-- Indicators -->
+  <path d="M 100,0 L 100,20" stroke="black" />
+  <path d="M 300,0 L 300,20" stroke="black" />
+</svg>

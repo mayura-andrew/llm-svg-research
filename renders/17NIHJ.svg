@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background/Reference -->
+  <line x1="200" y1="50" x2="200" y2="450" stroke="#ccc" stroke-dasharray="4" />
+  
+  <!-- The Cone (Tank) -->
+  <!-- Based on the problem: Vertex is at the bottom, base is at the top. -->
+  <path d="M 200,450 L 100,50 L 300,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <ellipse cx="200" cy="50" rx="100" ry="20" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <!-- The depth is 6m. The tank is 10m tall. 
+       The vertex is at 450, the top is at 50. 
+       The water surface is at 450 - (6 * (400/10)) = 450 - 240 = 210. -->
+  <line x1="120" y1="210" x2="280" y2="210" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M 200,450 L 120,210 L 280,210 Z" fill="rgba(0, 0, 255, 0.1)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Radius at the top -->
+  <line x1="200" y1="50" x2="300" y2="50" stroke="black" stroke-width="1" />
+  <text x="205" y="40" font-family="Arial" font-size="14">r = 4 m</text>
+  
+  <!-- Height of the tank -->
+  <line x1="320" y1="50" x2="320" y2="450" stroke="black" stroke-width="1" />
+  <text x="330" y="250" font-family="Arial" font-size="14" transform="rotate(90, 330, 250)">10 m</text>
+  
+  <!-- Depth of water -->
+  <line x1="80" y1="210" x2="80" y2="450" stroke="red" stroke-width="1" />
+  <text x="70" y="330" font-family="Arial" font-size="14" text-anchor="end" fill="red">h = 6 m</text>
+  
+  <!-- Flow indicator -->
+  <path d="M 200,450 L 180,480 L 220,480 Z" fill="none" stroke="black" />
+  <text x="200" y="495" font-family="Arial" font-size="12" text-anchor="middle">Outflow: 2 m³/min</text>
+</svg>

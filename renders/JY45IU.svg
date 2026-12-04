@@ -1,0 +1,25 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Reference -->
+  <rect width="400" height="300" fill="#f9f9f9" />
+  
+  <!-- The Wall -->
+  <line x1="50" y1="50" x2="50" y2="250" stroke="black" stroke-width="3" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="3" data-role="ground" />
+  
+  <!-- The Ladder -->
+  <line x1="50" y1="77" x2="150" y2="250" stroke="red" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <!-- Label for the 10ft length -->
+  <text x="100" y="150" font-family="Arial" font-size="14" transform="rotate(-30, 100, 150)">10 ft</text>
+  
+  <!-- Label for the 5ft distance -->
+  <text x="100" y="240" font-family="Arial" font-size="14">5 ft</text>
+  
+  <!-- Labels for points -->
+  <circle cx="50" cy="250" r="3" fill="black" />
+  <circle cx="150" cy="250" r="3" fill="black" />
+  <circle cx="50" cy="77" r="3" fill="black" />
+</svg>

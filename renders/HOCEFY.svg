@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Wall -->
+  <line x1="50" y1="0" x2="50" y2="350" stroke="black" stroke-width="3" data-role="wall" />
+  
+  <!-- Ground -->
+  <line x1="0" y1="350" x2="400" y2="350" stroke="black" stroke-width="3" data-role="ground" />
+  
+  <!-- Ladder -->
+  <line x1="50" y1="90" x2="200" y2="350" stroke="brown" stroke-width="8" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="120" y="340" font-family="Arial" font-size="14">5 ft</text>
+  <text x="100" y="200" font-family="Arial" font-size="14" rotation="30">10 ft</text>
+  
+  <!-- Velocity Arrow -->
+  <path d="M 50 120 L 50 160" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="55" y="145" font-family="Arial" font-size="12" fill="red">2 ft/sec</text>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto">
+      <path d="M0,0 L0,6 M0,3 L9,3" fill="none" stroke="red" stroke-width="2" />
+    </marker>
+  </defs>
+</svg>

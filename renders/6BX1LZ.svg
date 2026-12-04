@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" description="A diagram showing a cross-section of a water trough filled with water.">
+  <!-- Trough End Shape -->
+  <polygon points="20,50 380,50 200,290" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="3" 
+           data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="20" y1="50" x2="380" y2="50" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Labels -->
+  <text x="170" y="40" font-family="Arial" font-size="16" fill="black">6 m</text>
+  <text x="200" y="170" font-family="Arial" font-size="14" text-anchor="middle" fill="gray">Height</text>
+  <text x="200" y="290" font-family="Arial" font-size="14" text-anchor="middle" fill="black">Vertex</text>
+  
+  <!-- Water Level Indicator -->
+  <text x="50" y="35" font-family="Arial" font-size="14" fill="blue">Water Surface</text>
+  
+  <!-- Dimension lines for height -->
+  <line x1="200" y1="50" x2="200" y2="290" stroke="red" stroke-dasharray="4" />
+  <text x="210" y="170" font-family="Arial" font-size="14" fill="red" orientation="rotate-90">4 m</text>
+</svg>

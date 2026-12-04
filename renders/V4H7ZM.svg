@@ -1,0 +1,39 @@
+<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground Line -->
+  <line x1="0" y1="30" x2="100" y2="30" stroke="black" stroke-width="2" fill="none" data-role="ground"/>
+  <text x="50" y="35" font-family="Arial" font-size="14" text-anchor="middle">Ground</text>
+
+  <!-- Tall Pole (20 ft) -->
+  <!-- Base at (0, 30), Top at (0, 10) -->
+  <line x1="0" y1="30" x2="0" y2="10" stroke="black" stroke-width="2" fill="none" data-role="pole_tall"/>
+  <text x="8" y="20" font-family="Arial" font-size="12" text-anchor="start">20 ft</text>
+
+  <!-- Short Pole (10 ft) -->
+  <!-- Base at (30, 30), Top at (30, 20) -->
+  <line x1="30" y1="30" x2="30" y2="20" stroke="black" stroke-width="2" fill="none" data-role="pole_short"/>
+  <text x="38" y="25" font-family="Arial" font-size="12" text-anchor="start">10 ft</text>
+
+  <!-- Wire -->
+  <!-- Segment 1: Top Tall (0,10) to Stake (15,30) -->
+  <!-- Segment 2: Stake (15,30) to Top Short (30,20) -->
+  <path d="M 0 10 L 15 30 L 30 20" stroke="black" stroke-width="2" fill="none" data-role="wire"/>
+
+  <!-- Labels for dimensions -->
+  <!-- Height of tall pole label -->
+  <text x="0" y="5" font-family="Arial" font-size="10" text-anchor="end">20</text>
+  
+  <!-- Height of short pole label -->
+  <text x="30" y="15" font-family="Arial" font-size="10" text-anchor="start">10</text>
+  
+  <!-- Distance label (optional visual aid, though not strictly required by "quantities given" if text labels suffice) -->
+  <!-- Adding a dimension line for the 30ft distance to be explicit -->
+  <line x1="0" y1="35" x2="30" y2="35" stroke="black" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="0" y1="32" x2="0" y2="35" stroke="black" stroke-width="1"/>
+  <line x1="30" y1="32" x2="30" y2="35" stroke="black" stroke-width="1"/>
+  <text x="15" y="40" font-family="Arial" font-size="12" text-anchor="middle">30 ft</text>
+
+  <!-- Stake Label -->
+  <circle cx="15" cy="30" r="3" fill="black"/>
+  <text x="15" y="45" font-family="Arial" font-size="12" text-anchor="middle">Stake</text>
+
+</svg>

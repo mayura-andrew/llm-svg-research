@@ -1,0 +1,44 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Coordinate System Reference -->
+  <!-- The vertex is at the bottom center -->
+  
+  <!-- The Tank (represented as a triangle in side view) -->
+  <!-- Base width is 10ft, Height is 18ft -->
+  <!-- We scale this for the drawing: Height 18 units, Base 10 units -->
+  <path d="M 200,550 L 50,50 10,100 L 390,100 L 350,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M 200,550 L 50,50 L 350,50 Z" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- The Water Surface -->
+  <!-- Depth is 12ft from the bottom (550 - 12/18 * (550-50)) -->
+  <!-- 550 - 12/18 * 500 = 550 - 333.3 = 216.7 -->
+  <!-- Wait, the height of the tank is 18ft. Let's use a more intuitive scale. -->
+  <!-- Let y=550 be the vertex. y=50 be the top. -->
+  <!-- Depth 12 means the surface is 12/18 of the way up from the vertex. -->
+  <!-- Height of water = 12/18 * (550 - 50) = 333.3 units from the vertex. -->
+  <!-- Position = 550 - 333.3 = 216.7 -->
+  <line x1="83.3" y1="216.7" x2="316.7" y2="216.7" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M 200,550 L 83.3,216.7 L 316.7,216.7 Z" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Vertex -->
+  <circle cx="200" cy="550" r="3" fill="black" />
+  <text x="210" y="570" font-size="14" font-family="Arial">Vertex</text>
+
+  <!-- Tank Height -->
+  <line x1="360" y1="50" x2="360" y2="550" stroke="black" stroke-dasharray="4" />
+  <text x="370" y="300" font-size="14" font-family="Arial">18 ft</text>
+
+  <!-- Water Depth -->
+  <line x1="20" y1="550" x2="20" y2="216.7" stroke="black" stroke-dasharray="4" />
+  <text x="10" y="383" font-size="14" font-family="Arial" text-anchor="end">12 ft</text>
+
+  <!-- Tank Top -->
+  <line x1="50" y1="50" x2="350" y2="50" stroke="black" stroke-width="2" />
+  <text x="180" y="40" font-size="14" font-family="Arial">10 ft wide top</text>
+  
+  <!-- Outlet Indicator -->
+  <path d="M 350,50 L 380,50" stroke="red" stroke-width="2" />
+  <text x="360" y="30" fill="red" font-size="12" font-family="Arial">Outlet</text>
+</svg>

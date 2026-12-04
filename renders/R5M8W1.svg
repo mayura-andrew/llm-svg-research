@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" description="Diagram of a water trough end.">
+  <!-- Background / Frame -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- The Trough End -->
+  <!-- Based on the problem: Inverted isosceles triangle. 
+       Base is at the top, vertex at the bottom. -->
+  <path d="M 50,100 L 350,100 L 200,300 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <!-- The trough is full, so the water surface is at the top base. -->
+  <line x1="50" y1="100" x2="350" y2="100" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Labels -->
+  <text x="200" y="40" font-family="Arial" font-size="16" text-anchor="middle">Water Trough End</text>
+  
+  <!-- Dimension Labels -->
+  <!-- Base width -->
+  <text x="200" y="85" font-family="Arial" font-size="14" text-anchor="middle">6 m</text>
+  
+  <!-- Height -->
+  <!-- Drawing a dashed line for height -->
+  <line x1="40" y1="100" x2="40" y2="300" stroke="gray" stroke-dasharray="4" />
+  <line x1="40" y1="100" x2="150" y2="100" stroke="gray" stroke-dasharray="4" />
+  <text x="20" y="200" font-family="Arial" font-size="14" transform="rotate(-90, 20, 200)">4 m</text>
+  
+  <!-- Optional: Water Fill -->
+  <path d="M 50,100 L 350,100 L 200,300 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+</svg>

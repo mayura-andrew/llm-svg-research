@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+  <!-- Background / Frame -->
+  <rect x="0" y="0" width="200" height="150" fill="none" stroke="black" stroke-width="1"/>
+  
+  <!-- The Tank End (Triangle) -->
+  <!-- The base is 6m wide (at top), height is 4m -->
+  <polygon points="50,10 100,130 150,10" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="2" 
+           data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <!-- The problem says filled right up to the top -->
+  <line x1="50" y1="10" x2="150" y2="10" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  <text x="100" y="20" font-size="12" text-anchor="middle">6 m</text>
+  <text x="30" y="70" font-size="12" rotation="-90">4 m</text>
+  <text x="100" y="140" font-size="12" text-anchor="middle">Tank End Profile</text>
+  
+  <!-- Perspective Context -->
+  <path d="M 50,10 L 50,100" stroke="gray" stroke-dasharray="4" />
+  <text x="40" y="10" font-size="10">Top</text>
+</svg>

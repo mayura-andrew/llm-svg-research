@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background/Context -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- The Wall -->
+  <line x1="100" y1="0" x2="100" y2="400" stroke="black" stroke-width="4" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="0" y1="350" x2="400" y2="350" stroke="black" stroke-width="4" data-role="ground" />
+  
+  <!-- The Ladder (Hypotenuse) -->
+  <!-- Calculated positions: 
+       Base of wall is (100, 350). 
+       Bottom of ladder is 5ft from wall at (100+50, 350) -> (150, 350).
+       Ladder length is 10ft. If base is 5 units away, height is sqrt(10^2 - 5^2) = sqrt(75) approx 8.66.
+       In our coordinate system, 1ft = 20 units.
+       Base is at (150, 350). Top is at (100, 350 - 8.66*20) = (100, 182.8).
+  -->
+  <line x1="150" y1="350" x2="100" y2="182.8" stroke="blue" stroke-width="8" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="125" y="340" font-family="Arial" font-size="14" fill="black">5 ft</text>
+  <text x="105" y="260" font-family="Arial" font-size="14" fill="black">2 ft/sec</text>
+  <text x="120" y="200" font-family="Arial" font-size="14" fill="black">10 ft</text>
+  
+  <!-- Right angle indicator -->
+  <polyline points="100,350 120,350 120,330" fill="none" stroke="black" />
+</svg>

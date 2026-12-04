@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Tank Outline -->
+  <path d="M 50,50 L 350,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <ellipse cx="200" cy="50" rx="150" ry="30" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <line x1="110" y1="210" x2="290" y2="210" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Body (Optional visualization) -->
+  <path d="M 110,210 L 290,210 L 200,450 Z" fill="rgba(0, 150, 255, 0.2)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Base Radius -->
+  <line x1="200" y1="80" x2="350" y2="50" stroke="black" stroke-dasharray="4" />
+  <text x="240" y="70" font-family="Arial" font-size="14">r = 4 m</text>
+  
+  <!-- Total Altitude -->
+  <line x1="350" y1="50" x2="350" y2="100" stroke="black" stroke-dasharray="4" />
+  <text x="360" y="80" font-family="Arial" font-size="14">10 m</text>
+  
+  <!-- Current Depth -->
+  <line x1="110" y1="210" x2="110" y2="280" stroke="red" stroke-dasharray="4" />
+  <text x="80" y="250" font-family="Arial" font-size="14" fill="red">6 m</text>
+  
+  <!-- Height Indicator -->
+  <line x1="200" y1="450" x2="200" y2="210" stroke="black" stroke-width="1" />
+  <text x="210" y="330" font-family="Arial" font-size="14">h</text>
+</svg>

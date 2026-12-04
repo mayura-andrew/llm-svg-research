@@ -1,0 +1,45 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background/Coordinate System -->
+  <!-- Y=0 is top, Y=600 is bottom. -->
+  
+  <!-- Tank (Triangle representation of a pyramid side view) -->
+  <!-- Base is 10ft wide at top, Height is 18ft -->
+  <!-- We scale the drawing: 1 foot = 30 pixels -->
+  <!-- Top width = 10 * 30 = 300 pixels. Height = 18 * 30 = 540 pixels. -->
+  <path d="M 50,50 L 350,50 L 200,590 Z" 
+        fill="none" 
+        stroke="black" 
+        strokeWidth="3" 
+        data-role="tank" />
+
+  <!-- Water Surface -->
+  <!-- Depth is 12ft from bottom. 
+       Total height is 18ft. 
+       Distance from top = 18 - 12 = 6ft.
+       6ft * 30 = 180 pixels from top. -->
+  <line x1="100" y1="230" x2="300" y2="230" 
+        stroke="blue" 
+        strokeWidth="3" 
+        data-role="water_surface" />
+
+  <!-- Water Volume -->
+  <path d="M 100,230 L 300,230 L 200,590 Z" 
+        fill="rgba(0, 150, 255, 0.3)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Tank Height -->
+  <line x1="360,50" y1="50" x2="360,590" y2="590" stroke="gray" strokeDasharray="4" />
+  <text x="370" y="320" font-family="Arial" font-size="14">18 ft</text>
+
+  <!-- Tank Top Width -->
+  <text x="180" y="40" font-family="Arial" font-size="14">10 ft</text>
+
+  <!-- Water Depth -->
+  <line x1="20" y1="590" x2="20" y2="230" stroke="gray" strokeDasharray="4" />
+  <text x="10" y="410" font-family="Arial" font-size="14" transform="rotate(-90, 10, 410)">12 ft</text>
+
+  <!-- Reference Points -->
+  <circle cx="200" cy="590" r="3" fill="black" />
+  <text x="205" y="585" font-family="Arial" font-size="12">Vertex</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Environment -->
+  <line x1="50" y1="0" x2="50" y2="380" stroke="black" stroke-width="4" data-role="wall" />
+  <line x1="0" y1="380" x2="400" y2="380" stroke="black" stroke-width="4" data-role="ground" />
+  
+  <!-- The Ladder -->
+  <line x1="50" y1="34" x2="200" y2="380" stroke="blue" stroke-width="8" data-role="ladder" />
+  
+  <!-- Labels -->
+  <!-- Base distance -->
+  <line x1="50" y1="380" x2="200" y2="380" stroke="red" stroke-dasharray="4" />
+  <text x="125" y="370" font-family="Arial" font-size="14" fill="red" text-anchor="middle">5 ft</text>
+  
+  <!-- Ladder length -->
+  <text x="110" y="180" font-family="Arial" font-size="14" rotation="-45" textAnchor="middle">10 ft</text>
+  
+  <!-- Movement indicator -->
+  <path d="M 50 50 L 50 80" stroke="green" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="60" y="70" font-family="Arial" font-size="14" fill="green">2 ft/sec</text>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="2" orient="auto">
+      <path d="M0,0 L0,4 L2,2 Z" fill="green" />
+    </marker>
+  </defs>
+</svg>

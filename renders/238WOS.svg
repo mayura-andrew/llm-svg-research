@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Tank outline (Side view) -->
+  <path d="M 25,10 L 75,10 L 50,90 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="1" 
+        data-role="tank" />
+  
+  <!-- Water region -->
+  <path d="M 25,10 L 75,10 L 50,90 Z" 
+        fill="none" 
+        stroke="blue" 
+        stroke-width="0.5" 
+        opacity="0.3" />
+  
+  <!-- Water Surface -->
+  <!-- Calculated at y = 36.67. 
+       The width of the tank at height y is found by linear interpolation.
+       At y=10, width=50. At y=90, width=0.
+       Width at y=36.67: (90-36.67)/(90-10) * 50 = 53.33/80 * 50 = 33.33
+       Left point: 50 - 16.67 = 33.33
+       Right point: 50 + 16.67 = 66.67
+  -->
+  <line x1="33.3" y1="36.7" x2="66.7" y2="36.7" 
+        stroke="blue" 
+        stroke-width="1" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  <text x="50" y="5" text-anchor="middle" font-size="4">10 ft</text>
+  <text x="85" y="50" font-size="3" rotation="90">18 ft</text>
+  <text x="50" y="100" text-anchor="middle" font-size="3">Vertex</text>
+  
+  <!-- Depth indicator -->
+  <line x1="20" y1="90" x2="20" y2="36.7" stroke="red" stroke-dasharray="2" />
+  <text x="15" y="63" font-size="3" fill="red">12 ft</text>
+</svg>

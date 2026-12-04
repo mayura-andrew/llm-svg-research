@@ -1,0 +1,46 @@
+<svg viewBox="0 0 400 250" data-role="diagram">
+  <!-- Define the triangle end (isosceles, point down) -->
+  <!-- Base at top: 6m wide, Height: 4m -->
+  <!-- Coordinates: Top-left (150, 50), Top-right (250, 50), Bottom (200, 90) -->
+  <polygon 
+    points="150,50 250,50 200,90" 
+    fill="none" 
+    stroke="black" 
+    stroke-width="2" 
+    data-role="trough_end"
+  />
+
+  <!-- Water surface line (top of the triangle) -->
+  <line 
+    x1="150" 
+    y1="50" 
+    x2="250" 
+    y2="50" 
+    stroke="blue" 
+    stroke-width="2" 
+    data-role="water_surface"
+  />
+
+  <!-- Water region (filled triangle) -->
+  <polygon 
+    points="150,50 250,50 200,90" 
+    fill="blue" 
+    opacity="0.4" 
+    data-role="water"
+  />
+
+  <!-- Labels for dimensions -->
+  <!-- Length of tank (not drawn fully, but labeled near the end for context) -->
+  <text x="30" y="70" font-family="Arial" font-size="14" fill="black">12 m</text>
+  <line x1="30" y1="65" x2="80" y2="65" stroke="black" stroke-width="1" />
+
+  <!-- Base width label (6 m) -->
+  <text x="200" y="40" font-family="Arial" font-size="14" fill="black">6 m</text>
+
+  <!-- Height label (4 m) -->
+  <line x1="190" y1="50" x2="190" y2="90" stroke="black" stroke-width="1" />
+  <text x="185" y="70" font-family="Arial" font-size="12" fill="black">4 m</text>
+
+  <!-- Tank body outline (simple rectangle for visualization) -->
+  <rect x="80" y="50" width="120" height="40" fill="none" stroke="black" stroke-width="2" />
+</svg>

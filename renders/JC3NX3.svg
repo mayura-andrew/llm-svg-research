@@ -1,0 +1,50 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Coordinate System -->
+  <!-- The tank is an inverted cone -->
+  <!-- Center of the base (top) is at (200, 100) -->
+  <!-- Radius is 4m, Height is 10m -->
+  
+  <!-- Tank Outline -->
+  <path d="M 160,100 L 240,100 L 200,500 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Top Circle (Base) -->
+  <ellipse cx="200" cy="100" rx="40" ry="10" 
+           fill="none" 
+           stroke="black" 
+           stroke-dasharray="4" />
+
+  <!-- Water Level -->
+  <!-- Depth is 6m from the bottom vertex (at y=500) -->
+  <!-- Since total height is 10m, the water surface is at y = 500 - (6 * scale) -->
+  <!-- Let's use a visual scale where 10m = 400 units -->
+  <!-- Water surface is at y = 500 - (6/10 * 400) = 260 -->
+  <line x1="140" y1="260" x2="260" y2="260" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+
+  <!-- Water Volume -->
+  <path d="M 140,260 L 260,260 L 200,500 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Total Height -->
+  <line x1="230" y1="100" x2="230" y2="500" stroke="gray" stroke-dasharray="2" />
+  <text x="240" y="300" font-family="Arial" font-size="14">10 m</text>
+
+  <!-- Radius -->
+  <text x="150" y="90" font-family="Arial" font-size="14">r = 4 m</text>
+
+  <!-- Depth Label -->
+  <line x1="200" y1="500" x2="200" y2="260" stroke="red" stroke-width="2" />
+  <text x="205" y="380" font-family="Arial" font-size="14" fill="red">6 m</text>
+
+  <!-- Outflow indicator -->
+  <path d="M 200,500 L 200,530" stroke="black" stroke-width="2" marker-end="arrow" />
+  <text x="205" y="550" font-family="Arial" font-size="12">Outflow: 2 m³/min</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Tank Profile -->
+  <polygon points="200,450 100,90 300,90" 
+           fill="none" stroke="black" stroke-width="2" 
+           data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="133" y1="210" x2="267" y2="210" 
+        stroke="blue" stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Region (Optional/Visual) -->
+  <polygon points="200,450 133,210 267,210" 
+           fill="rgba(0, 150, 255, 0.3)" 
+           data-role="water" />
+
+  <!-- Labels -->
+  <text x="320" y="270" font-family="Arial" font-size="14">12 ft depth</text>
+  <line x1="300" y1="270" x2="267" y2="210" stroke="black" stroke-dasharray="4" />
+
+  <text x="180" y="50" font-family="Arial" font-size="14">10 ft wide</text>
+  <line x1="100" y1="90" x2="300" y2="90" stroke="black" stroke-dasharray="4" />
+  
+  <line x1="35" y1="150" x2="35" y2="350" stroke="black" stroke-dasharray="4" />
+  <text x="10" y="250" font-family="Arial" font-size="14">18 ft total height</text>
+
+  <!-- Reference line for top edge -->
+  <path d="M 100,90 L 300,90" stroke="red" stroke-width="1" stroke-dasharray="2" />
+  <text x="180" y="80" fill="red" font-family="Arial" font-size="12">Top Edge</text>
+</svg>

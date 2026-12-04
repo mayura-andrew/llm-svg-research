@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Background and labels -->
+  <text x="10" y="390" font-family="Arial" font-size="14">Ground</text>
+  <text x="20" y="10" font-family="Arial" font-size="14">Wall</text>
+  
+  <!-- The Wall -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="4" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="4" data-role="ground" />
+  
+  <!-- The Ladder -->
+  <line x1="50" y1="150" x2="250" y2="350" stroke="blue" stroke-width="8" data-role="ladder" />
+  
+  <!-- Labels for values -->
+  <text x="100" y="140" font-family="Arial" font-size="14">Top slides down at 2 ft/sec</text>
+  <text x="150" y="370" font-family="Arial" font-size="14">5 ft from wall</text>
+  <text x="100" y="250" font-family="Arial" font-size="14">10-ft ladder</text>
+</svg>

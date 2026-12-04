@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Ground -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" fill="none" data-role="ground"/>
+  
+  <!-- Wall (vertical line from ground upwards) -->
+  <line x1="200" y1="250" x2="200" y2="50" stroke="black" stroke-width="2" fill="none" data-role="wall"/>
+  
+  <!-- Ladder (hypotenuse connecting top of wall to bottom of ground) -->
+  <!-- Top point: (200, 50), Bottom point: (250, 250) -->
+  <line x1="200" y1="50" x2="250" y2="250" stroke="black" stroke-width="3" fill="none" data-role="ladder"/>
+  
+  <!-- Labels for quantities given in the problem -->
+  <!-- Ladder length label -->
+  <text x="225" y="150" font-family="Arial" font-size="14" fill="black">10 ft</text>
+  
+  <!-- Top slide rate label -->
+  <text x="180" y="130" font-family="Arial" font-size="12" fill="black">top slides down: 2 ft/sec</text>
+  
+  <!-- Bottom position label -->
+  <text x="255" y="260" font-family="Arial" font-size="14" fill="black">5 ft from wall</text>
+  
+  <!-- Arrows to indicate motion/direction (optional visual aid for "sliding" and "moving") -->
+  <!-- Arrow down on wall -->
+  <line x1="195" y1="60" x2="195" y2="70" stroke="red" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="185" y="65" font-family="Arial" font-size="10" fill="red">↓</text>
+  
+  <!-- Arrow right on ground -->
+  <line x1="245" y1="245" x2="255" y2="245" stroke="red" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="260" y="245" font-family="Arial" font-size="10" fill="red">→</text>
+
+  <!-- Arrowhead definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto">
+      <polygon points="0 0, 6 2, 0 4" fill="red"/>
+    </marker>
+  </defs>
+</svg>

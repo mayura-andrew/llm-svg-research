@@ -1,0 +1,60 @@
+<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definitions for gradients/shadows if needed, keeping it simple lines and fills -->
+  
+  <!-- 
+    Coordinate System:
+    Bottom Vertex: (100, 180)
+    Top Edge Y: 144 (180 - 36 units for 18 ft)
+    Top Corners: (90, 144) and (110, 144) [Width 20 units for 10 ft]
+    Water Surface Y: 156 (180 - 24 units for 12 ft)
+    Water Surface Width: 13.33 units (6.67 half-width) -> (93.33, 156) to (106.67, 156)
+  -->
+
+  <!-- Tank Outline (Inverted Pyramid) -->
+  <!-- Points: Top-Left (90, 144), Top-Right (110, 144), Bottom (100, 180) -->
+  <path d="M 90 144 L 110 144 L 100 180 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+
+  <!-- Water Region (Filled below the surface line) -->
+  <!-- Polygon: Top-Left Surface (93.33, 156), Top-Right Surface (106.67, 156), Bottom (100, 180) -->
+  <polygon points="93.33,156 106.67,156 100,180" 
+           fill="blue" 
+           opacity="0.6" 
+           data-role="water" />
+
+  <!-- Water Surface Line -->
+  <!-- Line from (93.33, 156) to (106.67, 156) -->
+  <line x1="93.33" y1="156" x2="106.67" y2="156" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  
+  <!-- Label for Tank Height (18 ft) -->
+  <!-- Vertical line from bottom to top center -->
+  <line x1="95" y1="144" x2="95" y2="180" 
+        stroke="gray" 
+        stroke-width="1" 
+        stroke-dasharray="4,2" />
+  <text x="80" y="160" font-family="Arial" font-size="14" fill="black">18 ft</text>
+
+  <!-- Label for Top Width (10 ft) -->
+  <!-- Horizontal line at top -->
+  <line x1="90" y1="140" x2="110" y2="140" 
+        stroke="gray" 
+        stroke-width="1" />
+  <text x="100" y="135" font-family="Arial" font-size="14" fill="black">10 ft</text>
+
+  <!-- Label for Water Depth (12 ft) -->
+  <!-- Vertical line from bottom to water surface -->
+  <line x1="105" y1="156" x2="105" y2="180" 
+        stroke="gray" 
+        stroke-width="1" 
+        stroke-dasharray="4,2" />
+  <text x="90" y="165" font-family="Arial" font-size="14" fill="black">12 ft</text>
+
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <!-- Background and labels -->
+  <text x="200" y="480" font-family="Arial" font-size="16" text-anchor="middle">Diagram of the Cone Tank</text>
+  
+  <!-- Tank geometry -->
+  <!-- The tank is a cone with vertex at (200, 400) and base at y=100 -->
+  <path d="M 200,400 L 50,100 L 350,100 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  <line x1="50" y1="100" x2="350" y2="100" stroke="black" stroke-width="2" />
+  
+  <!-- Water surface -->
+  <!-- The water is 6m deep. Since the total height is 10m, 
+       the water surface is 6m above the vertex (400 - 6 = 340).
+       The radius at height h is r = (4/10)*h. At h=6, r = 2.4.
+       The cone width at height 10 is 300 (from 50 to 350).
+       The width at height 6 is (6/10) * 300 = 180.
+       Center is at 200. Left edge is 200 - 90 = 110. Right is 200 + 90 = 290. -->
+  <path d="M 110,340 L 290,340" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water region -->
+  <path d="M 200,400 L 110,340 L 290,340 Z" 
+       fill="rgba(0, 0, 255, 0.2)" 
+       data-role="water" />
+
+  <!-- Labels -->
+  <!-- Tank Height -->
+  <line x1="370" y1="100" x2="370" y2="400" stroke="black" stroke-dasharray="4" />
+  <text x="380" y="250" font-family="Arial" font-size="14">H = 10 m</text>
+
+  <!-- Radius at top -->
+  <line x1="350" y1="100" x2="350" y2="120" stroke="black" />
+  <line x1="350" y1="100" x2="300" y2="100" stroke="black" />
+  <text x="350" y1="120" font-family="Arial" font-size="14" text-anchor="start">R = 4 m</text>
+
+  <!-- Water depth -->
+  <line x1="20" y1="340" x2="20" y2="400" stroke="black" stroke-dasharray="4" />
+  <line x1="20" y1="400" x2="100" y2="400" stroke="black" stroke-dasharray="4" />
+  <text x="20" y1="380" font-family="Arial" font-size="14" text-anchor="end">h = 6 m</text>
+
+  <!-- Outflow indicator -->
+  <path d="M 200,400 L 180,430 L 220,430 Z" fill="none" stroke="red" stroke-width="2" />
+  <text x="200" y="450" font-family="Arial" font-size="14" text-anchor="middle" fill="red">Outflow: 2 m³/min</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank -->
+  <path d="M200,450 L40,50 L360,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="104" y1="210" x2="296" y2="210" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water volume -->
+  <path d="M200,450 L104,210 L296,210 Z" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <text x="370" y="50" font-family="Arial" font-size="14" text-anchor="start">Radius = 4 m</text>
+  <text x="370" y="100" font-family="Arial" font-size="14" text-anchor="start">Height = 10 m</text>
+  
+  <!-- Water depth indicator -->
+  <line x1="200" y1="450" x2="200" y2="210" stroke="red" stroke-dasharray="4" />
+  <text x="210" y="330" font-family="Arial" font-size="14" fill="red">6 m deep</text>
+  
+  <!-- Vertex label -->
+  <circle cx="200" cy="450" r="3" fill="black" />
+  <text x="200" y="475" font-family="Arial" font-size="12" text-anchor="middle">Vertex</text>
+</svg>

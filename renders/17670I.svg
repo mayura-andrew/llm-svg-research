@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ladder -->
+  <line x1="50" y1="150" x2="250" y2="350" stroke="blue" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="60" y="250" font-family="Arial" font-size="14">Wall</text>
+  <text x="180" y="370" font-family="Arial" font-size="14">Ground</text>
+  <text x="100" y="140" font-family="Arial" font-size="14">10-ft ladder</text>
+  
+  <!-- Dimension lines for the 5ft distance -->
+  <line x1="50" y1="350" x2="100" y2="350" stroke="red" stroke-dasharray="4" />
+  <text x="65" y="365" font-family="Arial" font-size="14" fill="red">5 ft</text>
+  
+  <!-- Movement Indicators -->
+  <path d="M 140 150 L 140 180" stroke="green" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="145" y="170" font-family="Arial" font-size="12" fill="green">2 ft/sec</text>
+</svg>

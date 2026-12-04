@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Guide -->
+  <line x1="200" y1="50" x2="200" y2="480" stroke="#ccc" stroke-dasharray="4" />
+  
+  <!-- Tank Profile -->
+  <path d="M200,450 L100,90 L300,90 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Perspective Square Top -->
+  <path d="M100,90 L300,90 L350,130 L150,130 Z" fill="none" stroke="black" stroke-width="1" />
+  <path d="M100,90 L150,130 L350,130 L300,90" fill="none" stroke="black" stroke-width="1" />
+
+  <!-- Water Surface -->
+  <line x1="100" y1="210" x2="300" y2="210" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Region (filled) -->
+  <path d="M200,450 L100,210 L300,210 Z" fill="rgba(0, 0, 255, 0.2)" data-role="water" />
+
+  <!-- Labels -->
+  <text x="220" y="460" font-size="14" font-family="Arial">Apex</text>
+  <text x="20" y="90" font-size="14" font-family="Arial">Top (10 ft wide)</text>
+  
+  <!-- Height indicators -->
+  <line x1="320" y1="90" x2="320" y2="210" stroke="black" />
+  <text x="330" y="150" font-size="12" font-family="Arial">12 ft (Water Depth)</text>
+  
+  <line x1="320" y1="210" x2="320" y2="450" stroke="black" />
+  <text x="330" y="330" font-size="12" font-family="Arial">6 ft</text>
+  
+  <line x1="320" y1="90" x2="320" y2="450" stroke="red" stroke-dasharray="2" />
+  <text x="330" y="270" font-size="14" font-family="Arial" fill="red">Total Height = 18 ft</text>
+</svg>

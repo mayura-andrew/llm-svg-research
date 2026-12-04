@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank Frame -->
+  <path d="M200,450 L100,100 L300,100 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M100,100 L300,100 L100,100" stroke="none" />
+  
+  <!-- Square Top Perspective -->
+  <path d="M100,100 L300,100 L350,150 L150,150 Z" fill="none" stroke="black" stroke-dasharray="4" />
+  
+  <!-- Water Body -->
+  <path d="M200,450 L100,100 L300,100 Z" fill="none" />
+  <!-- Water fill (calculated based on height 12ft from bottom) -->
+  <!-- Total height 18ft. Water is 12ft high. -->
+  <!-- The water surface is at 18-12 = 6ft from the top. -->
+  <!-- At height 6/18 of the way down, the width is 1/3 of the top width. -->
+  <path d="M200,450 L133,150 L266,150 Z" fill="rgba(0, 150, 255, 0.3)" stroke="blue" data-role="water" />
+  
+  <!-- Water Surface Line -->
+  <line x1="133" y1="150" x2="266" y2="150" stroke="blue" stroke-width="2" data-role="water_surface" />
+
+  <!-- Labels -->
+  <text x="200" y="480" font-family="Arial" font-size="14" text-anchor="middle">Point (Bottom)</text>
+  <text x="200" y="50" font-family="Arial" font-size="14" text-anchor="middle">Square Top (10 ft x 10 ft)</text>
+  
+  <!-- Height dimension -->
+  <line x1="330" y1="100" x2="330" y2="450" stroke="black" stroke-dasharray="2" />
+  <text x="340" y="275" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="30" y1="450" x2="30" y2="150" stroke="black" stroke-dasharray="2" />
+  <text x="20" y="300" font-family="Arial" font-size="14" rotation="90">12 ft depth</text>
+</svg>

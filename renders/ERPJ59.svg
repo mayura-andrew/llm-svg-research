@@ -1,0 +1,40 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- The Wall -->
+  <line x1="100" y1="0" x2="100" y2="400" stroke="black" stroke-width="4" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="0" y1="350" x2="400" y2="350" stroke="black" stroke-width="4" data-role="ground" />
+  
+  <!-- The Ladder -->
+  <!-- Positioned so it touches the ground and the wall -->
+  <!-- If ground is at y=350 and wall is at x=100 -->
+  <!-- Let the base be at (200, 350) and top at (100, 150) -->
+  <!-- Distance from wall = 200 - 100 = 100. Height = 350 - 150 = 200. -->
+  <!-- We need a length of 10. Let's scale the coordinates. -->
+  <!-- Let the base be at (x_base, 350) and top at (100, y_top) -->
+  <!-- Distance from wall = x_base - 100. -->
+  <!-- Let's place the base at (200, 350) and top at (100, 150) for visualization -->
+  <!-- To represent "5 ft from wall", we will label the distance. -->
+  <line x1="200" y1="350" x2="100" y2="150" stroke="blue" stroke-width="8" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="120" y="140" font-family="Arial" font-size="14">Top of ladder</text>
+  <text x="180" y="370" font-family="Arial" font-size="14">Bottom of ladder</text>
+  
+  <!-- Length Label -->
+  <text x="140" y="240" font-family="Arial" font-size="16" fill="red">10 ft</text>
+  
+  <!-- Distance from wall label -->
+  <text x="120" y="340" font-family="Arial" font-size="14">5 ft</text>
+  
+  <!-- Motion arrows -->
+  <!-- Downward motion -->
+  <path d="M 100 180 L 100 210" stroke="green" stroke-width="2" marker-end="triangle" />
+  <text x="110" y="200" font-family="Arial" font-size="12">2 ft/s</text>
+  
+  <!-- Rightward motion -->
+  <path d="M 220 350 L 250 350" stroke="green" stroke-width="2" marker-end="triangle" />
+</svg>

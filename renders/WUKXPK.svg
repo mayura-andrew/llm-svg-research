@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <!-- Background -->
+  <rect width="400" height="600" fill="white" />
+  
+  <!-- Cone Tank -->
+  <!-- The cone is represented as a triangle with a rounded top or a trapezoid-like profile -->
+  <path d="M200,50 L350,550 L50,550 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <ellipse cx="200" cy="50" rx="150" ry="30" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Level -->
+  <!-- Water is 6m deep. The total height is 10m. -->
+  <!-- We place the water surface at a height proportional to 6m from the bottom. -->
+  <path d="M100,340 L300,340" stroke="blue" stroke-width="3" stroke-dasharray="5,5" data-role="water_surface" />
+  <path d="M100,340 L200,550 L300,340 L100,340 Z" fill="rgba(0, 150, 255, 0.2)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Radius at top -->
+  <line x1=200,y1=50 x2=350,y2=50 stroke="black" stroke-width="1" />
+  <text x="210" y="30" font-family="Arial" font-size="14">R = 4 m</text>
+  
+  <!-- Total Height -->
+  <line x1=360,y1=50 x2=360,y2=550 stroke="black" stroke-dasharray="4,2" />
+  <text x="370" y="300" font-family="Arial" font-size="14">H = 10 m</text>
+  
+  <!-- Current depth -->
+  <line x1=40,y1=550 x2=40,y2=340 stroke="black" stroke-dasharray="4,2" />
+  <text x="10" y="450" font-family="Arial" font-size="14">h = 6 m</text>
+  
+  <!-- Flow rate -->
+  <path d="M250,100 L280,150" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="290" y="120" font-family="Arial" font-size="14" fill="red">dV/dt = -2 m³/min</text>
+
+  <!-- Labels for clarity -->
+  <text x="180" y="580" font-family="Arial" font-size="16" text-anchor="middle">Conical Tank Diagram</text>
+</svg>

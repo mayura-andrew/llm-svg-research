@@ -1,0 +1,35 @@
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background/Reference -->
+  <line x1="200" y1="50" x2="200" y2="450" stroke="#ccc" stroke-dasharray="4" />
+  
+  <!-- The Tank (Cone side view) -->
+  <path d="M200,450 L50,50 L350,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- The Water Surface -->
+  <line x1="80" y1="250" x2="320" y2="250" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Region -->
+  <path d="M200,450 L80,250 L320,250 L200,450" fill="rgba(0, 0, 255, 0.1)" />
+
+  <!-- Labels for Tank Dimensions -->
+  <text x="360" y="50" font-size="14" font-family="Arial">Radius = 4 m</text>
+  <line x1="350" y1="50" x2="380" y2="50" stroke="black" />
+  
+  <text x="10" y="250" font-size="14" font-family="Arial">Height = 10 m</text>
+  <line x1="10" y1="50" x2="10" y2="450" stroke="black" />
+  <line x1="10" y1="50" x2="50" y2="50" stroke="black" />
+
+  <!-- Labels for Water Depth -->
+  <text x="10" y="300" font-size="14" font-family="Arial" fill="blue">Depth = 6 m</text>
+  <line x1="10" y1="300" x2="50" y2="300" stroke="blue" />
+  <line x1="10" y1="300" x2="10" y2="450" stroke="blue" />
+
+  <!-- Water Surface Radius Label -->
+  <text x="180" y="230" font-size="14" font-family="Arial" fill="blue">r</text>
+  <line x1="150" y1="250" x2="200" y2="250" stroke="blue" stroke-dasharray="2" />
+  <line x1="150" y1="250" x2="150" y2="230" stroke="blue" stroke-dasharray="2" />
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="450" r="3" fill="black" />
+  <text x="210" y="465" font-size="12" font-family="Arial">Vertex</text>
+</svg>

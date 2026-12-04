@@ -1,0 +1,24 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground line -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Tall Pole (20 ft) -->
+  <line x1="80" y1="250" x2="80" y2="50" stroke="black" stroke-width="4" data-role="pole_tall" />
+  <text x="60" y="150" font-family="Arial" font-size="14">20 ft</text>
+  
+  <!-- Short Pole (10 ft) -->
+  <line x1="320" y1="250" x2="320" y2="150" stroke="black" stroke-width="4" data-role="pole_short" />
+  <text x="325" y="200" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Distance between poles -->
+  <line x1="80" y1="250" x2="320" y2="250" stroke="black" stroke-dasharray="4" stroke-width="1" />
+  <text x="180" y="270" font-family="Arial" font-size="14">30 ft</text>
+  
+  <!-- The Stake (Variable position) -->
+  <circle cx="180" cy="250" r="4" fill="black" data-role="stake" />
+  <text x="185" y="240" font-family="Arial" font-size="12">Stake</text>
+  
+  <!-- The Wire (V-shape) -->
+  <!-- Note: The wire goes from top of 20ft pole to stake, then to top of 10ft pole -->
+  <polyline points="80,50 180,250 320,150" fill="none" stroke="red" stroke-width="2" data-role="wire" />
+</svg>

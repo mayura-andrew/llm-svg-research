@@ -1,0 +1,34 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Tank Structure -->
+  <!-- The tank is represented as a triangle (side view of a square pyramid) -->
+  <path d="M200,500 L50,50 L350,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Labels for the Tank dimensions -->
+  <text x="200" y="580" text-anchor="middle" font-family="Arial" font-size="14">Vertex (Bottom)</text>
+  <text x="200" y="30" text-anchor="middle" font-family="Arial" font-size="14">Top (Square Opening)</text>
+  
+  <!-- Height line -->
+  <line x1="200" y1="500" x2="200" y2="50" stroke="gray" stroke-dasharray="4" />
+  <text x="210" y="275" transform="rotate(-90, 210, 275)" font-family="Arial" font-size="14">18 ft Total Height</text>
+
+  <!-- Water Surface -->
+  <!-- Water depth is 12 ft from the vertex. 
+       Total height is 18. 
+       Calculation for y-coordinate: 
+       The vertex is at y=500. 
+       The distance from vertex to surface is 12.
+       The y-coordinate of the surface is 500 - 12 = 480.
+  -->
+  <line x1="83.3" y1="480" x2="316.7" y2="480" stroke="blue" stroke-width="3" data-role="water_surface" />
+  <text x="320" y="480" font-family="Arial" font-size="14" fill="blue">Water Surface</text>
+
+  <!-- Water Region -->
+  <path d="M200,500 L50,50 L350,50 L316.7,480 L83.3,480 Z" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+  
+  <!-- Depth Label -->
+  <line x1="200" y1="500" x2="200" y2="480" stroke="red" stroke-width="2" />
+  <text x="200" y1="495" text-anchor="middle" font-family="Arial" font-size="14" fill="red">12 ft Depth</text>
+
+  <!-- Top Width Label -->
+  <text x="200" y="40" text-anchor="middle" font-family="Arial" font-size="14">10 ft Wide</text>
+</svg>

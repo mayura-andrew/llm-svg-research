@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background and Coordinate System -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Trough End (Inverted Isosceles Triangle) -->
+  <!-- Base is at the top (width 6m), Vertex at the bottom -->
+  <!-- We use a coordinate system where the top-left of the triangle is at (100, 100) -->
+  <!-- Scaling: 1 unit = 50 pixels. Base 6m = 300px. Height 4m = 200px. -->
+  <path d="M 100,100 L 400,100 L 250,300 Z" 
+        fill="none" 
+        stroke="black" 
+        strokeWidth="2" 
+        data-role="trough_end" />
+  
+  <!-- Labels for the geometry -->
+  <!-- Base label -->
+  <text x="250" y="90" textAnchor="middle" font-family="Arial" fontSize="14">Base = 6 m</text>
+  
+  <!-- Height label (pointing to the center axis) -->
+  <line x1="250" y1="100" x2="250" y2="300" stroke="gray" stroke-dasharray="4" />
+  <text x="260" y="200" font-family="Arial" fontSize="14">Height = 4 m</text>
+  
+  <!-- Water Surface -->
+  <!-- Since the trough is full, the surface is coincident with the top base -->
+  <line x1="100" y1="100" x2="400" y2="100" 
+        stroke="blue" 
+        strokeWidth="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Region -->
+  <path d="M 100,100 L 400,100 L 250,300 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Contextual labels -->
+  <text x="20" y="30" font-family="Arial" fontSize="16" font-weight="bold">Trough Cross-section</text>
+  <text x="20" y="60" font-family="Arial" fontSize="12">Inverted Triangle</text>
+</svg>

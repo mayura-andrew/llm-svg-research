@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Background / Ground -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" />
+  <text x="200" y="270" font-family="Arial" font-size="14">Ground</text>
+
+  <!-- Wall -->
+  <line x1="50" y1="250" x2="50" y2="50" stroke="black" stroke-width="2" />
+  <text x="30" y="150" font-family="Arial" font-size="14" transform="rotate(-90, 30, 150)">Wall</text>
+
+  <!-- Ladder -->
+  <line x1="50" y1="50" x2="250" y2="250" stroke="blue" stroke-width="4" />
+  
+  <!-- Labels -->
+  <!-- Distance from wall -->
+  <text x="150" y="270" font-family="Arial" font-size="14">5 ft</text>
+  
+  <!-- Ladder length -->
+  <text x="150" y="130" font-family="Arial" font-size="14" transform="rotate(-30, 150, 130)">10 ft</text>
+
+  <!-- Variables for the student -->
+  <!-- x is the distance from the wall -->
+  <text x="180" y="270" font-family="Arial" font-size="16" fill="red">x</text>
+  <!-- y is the height on the wall -->
+  <text x="30" y="150" font-family="Arial" font-size="16" fill="red" transform="rotate(-90, 30, 150)">y</text>
+</svg>

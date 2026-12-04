@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200">
+  <!-- Background / Tank -->
+  <path d="M 0,20 L 100,20 L 50,200 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <!-- Representing the square top visually -->
+  <line x1="0" y1="20" x2="100" y2="20" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <line x1="0" y1="80" x2="100" y2="80" stroke="blue" stroke-width="2" stroke-dasharray="4" data-role="water_surface" />
+  
+  <!-- Water volume (shaded) -->
+  <path d="M 0,80 L 100,80 L 50,200 Z" fill="rgba(0, 0, 255, 0.2)" data-role="water" />
+
+  <!-- Labels -->
+  <text x="50" y="10" text-anchor="middle" font-size="12">Inverted Pyramid Tank</text>
+  
+  <!-- Dimensions -->
+  <line x1="50" y1="20" x2="50" y2="200" stroke="red" stroke-dasharray="2" />
+  <text x="55" y="110" fill="red" font-size="10">Height = 18 ft</text>
+  
+  <line x1="0" y1="20" x2="100" y2="20" stroke="green" stroke-dasharray="2" />
+  <text x="50" y="15" fill="green" font-size="10">10 ft wide</text>
+  
+  <line x1="50" y1="200" x2="50" y2="80" stroke="blue" stroke-dasharray="2" />
+  <text x="55" y="140" fill="blue" font-size="10">Depth = 12 ft</text>
+  
+  <!-- Indicator for outlet -->
+  <circle cx="50" cy="20" r="3" fill="black" />
+  <text x="50" y="35" text-anchor="middle" font-size="10">Outlet</text>
+</svg>

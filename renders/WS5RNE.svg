@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background and coordinate system -->
+  <rect width="400" height="500" fill="white" />
+  
+  <!-- Tank dimensions labels -->
+  <text x="20" y="40" font-family="Arial" font-size="14" fill="black">Inverted Conical Tank</text>
+  
+  <!-- Tank Geometry -->
+  <!-- The cone is inverted, so the vertex is at the bottom -->
+  <!-- Base radius R = 4, Height H = 10 -->
+  <path d="M 200,450 L 100,50 L 300,50 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Base of the cone (top surface of the tank) -->
+  <ellipse cx="200" cy="50" rx="100" ry="20" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="1" />
+
+  <!-- Water Level -->
+  <!-- The water is 6m deep from the bottom vertex -->
+  <!-- By similar triangles, if height is 6, radius r = (4/10) * 6 = 2.4 -->
+  <path d="M 100,190 L 300,190 L 200,450 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water" />
+  
+  <!-- Water Surface Line -->
+  <line x1="100" y1="190" x2="300" y2="190" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+
+  <!-- Labels for dimensions -->
+  <!-- Total Height H = 10 -->
+  <line x1="320" y1="50" x2="320" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="250" font-family="Arial" font-size="14">H = 10 m</text>
+
+  <!-- Current Water Depth h = 6 -->
+  <line x1="50" y1="190" x2="50" y2="450" stroke="red" stroke-dasharray="4" />
+  <text x="30" y="320" font-family="Arial" font-size="14" fill="red">h = 6 m</text>
+
+  <!-- Radius labels -->
+  <line x1="100" y1="50" x2="300" y2="50" stroke="black" stroke-width="1" />
+  <text x="185" y="40" font-family="Arial" font-size="14">R = 4 m</text>
+  
+  <!-- Flow rate indicator -->
+  <path d="M 250,100 L 280,80 L 300,100" fill="none" stroke="black" stroke-width="2" />
+  <text x="280" y="70" font-family="Arial" font-size="14">dV/dt = -2 m³/min</text>
+</svg>

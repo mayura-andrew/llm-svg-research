@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Frame -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Trough End (Isosceles Triangle) -->
+  <path d="M 50,50 L 350,50 L 200,250 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface (at the top) -->
+  <line x1="50" y1="50" x2="350" y2="50" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Labels -->
+  <!-- Width Label -->
+  <text x="200" y="40" font-family="Arial" font-size="16" text-anchor="middle">6 m (Width)</text>
+  
+  <!-- Height Label -->
+  <line x1="370" y1="50" x2="370" y2="250" stroke="gray" stroke-dasharray="4" />
+  <text x="380" y="150" font-family="Arial" font-size="16" transform="rotate(90, 380, 150)">4 m (Height)</text>
+  
+  <!-- Water Surface Label -->
+  <text x="380" y="40" font-family="Arial" font-size="14" fill="blue">Water Surface</text>
+  
+  <!-- Indicators -->
+  <path d="M 50,50 L 50,250" stroke="black" stroke-width="1" stroke-dasharray="2" />
+  <path d="M 350,50 L 350,250" stroke="black" stroke-width="1" stroke-dasharray="2" />
+</svg>

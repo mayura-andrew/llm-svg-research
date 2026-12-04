@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank -->
+  <path d="M200,400 L50,100 L350,100 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <ellipse cx="200" cy="100" rx="150" ry="40" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <!-- Water height is 6m out of 10m. Total height is 300 units (from y=400 to y=100).
+       Height from vertex = 6/10 * 300 = 180. 
+       Y-coordinate = 400 - 180 = 220.
+       Radius at this height = 6/10 * 150 = 90. -->
+  <line x1="110" y1="220" x2="290" y2="220" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water volume -->
+  <path d="M200,400 L110,220 L290,220 Z" fill="lightblue" opacity="0.5" data-role="water" />
+
+  <!-- Labels -->
+  <text x="360" y="100" font-family="Arial" font-size="14">Radius = 4 m</text>
+  <text x="360" y="250" font-family="Arial" font-size="14">Altitude = 10 m</text>
+  <text x="200" y="210" font-family="Arial" font-size="14" text-anchor="middle">6 m deep</text>
+  <text x="50" y="250" font-family="Arial" font-size="14" fill="red">dV/dt = -2 m³/min</text>
+  
+  <!-- Dimension lines -->
+  <line x1="200" y1="400" x2="200" y2="100" stroke="gray" stroke-dasharray="4" />
+  <line x1="200" y1="220" x2="200" y2="400" stroke="gray" stroke-dasharray="4" />
+</svg>

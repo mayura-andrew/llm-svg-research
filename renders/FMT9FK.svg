@@ -1,0 +1,28 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall -->
+  <line x1="100" y1="50" x2="100" y2="350" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ladder (Hypotenuse) -->
+  <!-- The ladder connects the wall and the ground. -->
+  <!-- Based on the problem, the bottom is 5ft from the wall. -->
+  <!-- We represent the ladder as a line. -->
+  <line x1="100" y1="150" x2="250" y2="350" stroke="red" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="110" y="140" font-family="Arial" font-size="14">Top of ladder</text>
+  <text x="250" y="370" font-family="Arial" font-size="14">Bottom of ladder</text>
+  
+  <!-- Dimension Labels -->
+  <text x="150" y="250" font-family="Arial" font-size="14" fill="blue">10 ft</text>
+  <text x="150" y="370" font-family="Arial" font-size="14" fill="blue">5 ft</text>
+  
+  <!-- Movement indicators -->
+  <path d="M 100 160 L 100 180" stroke="green" stroke-width="2" marker-end="triangle" />
+  <text x="110" y="180" font-family="Arial" font-size="12" fill="green">2 ft/sec</text>
+</svg>

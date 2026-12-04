@@ -1,0 +1,43 @@
+<svg viewBox="0 0 800 500" data-role="diagram">
+  <!-- Define styles -->
+  <style>
+    .trough-body { fill: #e0f7fa; stroke: #006064; stroke-width: 2; }
+    .trough-outline { fill: none; stroke: #006064; stroke-width: 3; }
+    .water { fill: #4dd0e1; opacity: 0.6; }
+    .water-surface { stroke: #00bcd4; stroke-width: 2; fill: none; }
+    .label { font-family: Arial, sans-serif; font-size: 14px; fill: #333; }
+    .dimension { font-family: Arial, sans-serif; font-size: 14px; fill: #006064; text-anchor: middle; }
+  </style>
+
+  <!-- Trough End (Left Side): Inverted Isosceles Triangle -->
+  <polygon points="100,50 100,250 300,250" class="trough-outline" data-role="trough_end" />
+  <polygon points="100,50 100,250 300,250" class="trough-body" />
+
+  <!-- Trough End (Right Side): Inverted Isosceles Triangle -->
+  <polygon points="400,50 400,250 600,250" class="trough-outline" data-role="trough_end" />
+  <polygon points="400,50 400,250 600,250" class="trough-body" />
+
+  <!-- Trough Length Label (Horizontal arrow between tops of ends) -->
+  <line x1="100" y1="40" x2="600" y2="40" class="dimension" stroke="#555" stroke-width="1" />
+  <text x="350" y="35" class="label" text-anchor="middle">Length = 12 m</text>
+
+  <!-- Water Surface: Horizontal line at height 0 (top of triangle) -->
+  <line x1="100" y1="50" x2="600" y2="50" class="water-surface" data-role="water_surface" />
+
+  <!-- Water Region: Filled area below water surface and inside trough ends -->
+  <path d="M100,50 L300,250 L300,250 L100,250 Z" class="water" />
+  <path d="M400,50 L600,250 L600,250 L400,250 Z" class="water" />
+
+  <!-- Base Label (Bottom of triangle) -->
+  <text x="200" y="280" class="label" text-anchor="middle">Base = 6 m</text>
+  <text x="500" y="280" class="label" text-anchor="middle">Base = 6 m</text>
+
+  <!-- Height Label (Vertical arrow from water surface to base) -->
+  <line x1="200" y1="50" x2="200" y2="250" class="dimension" stroke="#555" stroke-width="1" />
+  <line x1="200" y1="50" x2="205" y2="50" class="dimension" stroke="#555" stroke-width="1" />
+  <line x1="200" y1="250" x2="205" y2="250" class="dimension" stroke="#555" stroke-width="1" />
+  <text x="210" y="150" class="label">Height = 4 m</text>
+
+  <!-- Water Label -->
+  <text x="350" y="200" class="label" text-anchor="middle">Water</text>
+</svg>

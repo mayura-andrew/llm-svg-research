@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background/Context -->
+  <rect x="0" y="0" width="200" height="200" fill="none" />
+  
+  <!-- The isosceles triangle end of the trough -->
+  <!-- Base is 6m wide, height is 4m -->
+  <path d="M 50,150 L 100,40 L 150,150 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water surface (Full) -->
+  <!-- Since it's "full", the surface is at the top of the triangle -->
+  <line x1="50" y1="150" x2="150" y2="150" 
+        stroke="blue" 
+        stroke-width="1" 
+        stroke-dasharray="4" 
+        data-role="water_surface" />
+  
+  <!-- Labels for dimensions -->
+  <text x="100" y="170" font-size="12" text-anchor="middle">Base = 6 m</text>
+  <text x="30" y="100" font-size="12" transform="rotate(-90, 30, 100)">Height = 4 m</text>
+  
+  <!-- Indicating the depth/height -->
+  <line x1="50" y1="150" x2="50" y2="40" stroke="gray" stroke-dasharray="2" />
+  <line x1="150" y1="150" x2="150" y2="40" stroke="gray" stroke-dasharray="2" />
+</svg>

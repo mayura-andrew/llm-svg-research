@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Tank Frame -->
+  <path d="M200,450 L50,50 L350,50 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="80" y1="240" x2="320" y2="240" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Region -->
+  <path d="M200,450 L50,50 L350,50 L320,240 L80,240 Z" fill="rgba(0, 150, 255, 0.2)" stroke="none" data-role="water" />
+  <!-- Note: The water fills the bottom part of the cone. 
+       The cone vertex is at (200,450). 
+       The water surface is at y=240. 
+       The water occupies the area between the vertex and the surface. -->
+  <path d="M200,450 L50,50 L350,50 L320,240 L80,240 Z" fill="rgba(0, 150, 255, 0.2)" />
+  <path d="M200,450 L80,240 L320,240 Z" fill="rgba(0, 150, 255, 0.2)" />
+
+  <!-- Dimensions -->
+  <!-- Total Height -->
+  <line x1="360" y1="50" x2="360" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="365" y="250" font-family="Arial" font-size="14">10 m</text>
+  
+  <!-- Water Depth -->
+  <line x1="30" y1="450" x2="30" y2="240" stroke="black" stroke-dasharray="4" />
+  <text x="25" y="345" font-family="Arial" font-size="14">6 m</text>
+  
+  <!-- Radius at top -->
+  <line x1="50" y1="50" x2="350" y2="50" stroke="black" stroke-width="1" />
+  <text x="180" y="40" font-family="Arial" font-size="14">Radius = 4 m</text>
+  
+  <!-- Water Surface Radius -->
+  <line x1="80" y1="240" x2="320" y2="240" stroke="blue" stroke-width="2" />
+  <text x="180" y2="260" font-family="Arial" font-size="14" fill="blue">r</text>
+  
+  <!-- Labels -->
+  <text x="200" y="480" font-family="Arial" font-size="14" text-anchor="middle">Vertex</text>
+</svg>

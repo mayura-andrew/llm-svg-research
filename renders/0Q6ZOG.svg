@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Context -->
+  <rect width="400" height="500" fill="white" />
+  
+  <!-- Tank Construction -->
+  <!-- A pyramid with square base at top and vertex at bottom -->
+  <!-- Coordinates: Bottom vertex at (200, 450). Top square corners at (100, 50), (300, 50), (300, 100), (100, 100) -->
+  <!-- Since it's a 2D representation of a 3D pyramid, we show the profile -->
+  <path d="M200,450 L100,100 L300,100 L200,450 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Top Square Opening (Perspective representation) -->
+  <line x1="100" y1="100" x2="300" y2="100" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <!-- Depth is 12 ft from the bottom. Total height is 18 ft. -->
+  <!-- Height of water = 18 - 12 = 6 ft from the top? No, "depth of 12 ft, measured from the point". -->
+  <!-- So water surface is at y = 450 - 12 = 438. -->
+  <line x1="133" y1="438" x2="267" y2="438" stroke="blue" stroke-width="3" stroke-dasharray="4" data-role="water_surface" />
+  
+  <!-- Water volume -->
+  <path d="M200,450 L133,438 L267,438 Z" fill="rgba(0, 150, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Total Height -->
+  <line x1="320" y1="100" x2="320" y2="450" stroke="black" stroke-dasharray="2" />
+  <text x="330" y="275" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="50" y1="450" x2="50" y2="438" stroke="black" stroke-dasharray="2" />
+  <text x="40" y="445" font-family="Arial" font-size="14">12 ft</text>
+  
+  <!-- Top Width -->
+  <line x1="100" y1="100" x2="300" y2="100" stroke="black" stroke-dasharray="2" />
+  <text x="180" y="85" font-family="Arial" font-size="14">10 ft</text>
+
+  <!-- Vertex Label -->
+  <circle cx="200" cy="450" r="3" fill="black" />
+  <text x="210" y="465" font-family="Arial" font-size="12">Vertex</text>
+  
+  <!-- Title/Instruction -->
+  <text x="10" y="30" font-family="Arial" font-size="16" font-weight="bold">Pyramid Tank Geometry</text>
+</svg>

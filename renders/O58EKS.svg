@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" data-role="diagram">
+  <!-- Tank Outline (Pyramid) -->
+  <polygon points="200,20 100,180 300,180" fill="none" stroke="black" stroke-width="2" data-role="tank"/>
+  
+  <!-- Water Surface Line -->
+  <line x1="100" y1="110" x2="300" y2="110" stroke="blue" stroke-width="2" data-role="water_surface"/>
+  
+  <!-- Water Region (Optional fill) -->
+  <polygon points="100,110 300,110 300,180 100,180" fill="blue" fill-opacity="0.3" data-role="water"/>
+  
+  <!-- Labels for Dimensions -->
+  <text x="200" y="195" text-anchor="middle" font-family="Arial" font-size="12">18 ft (Tall)</text>
+  <line x1="200" y1="180" x2="200" y2="200" stroke="black" stroke-width="1" marker-end="none"/>
+  <line x1="190" y1="180" x2="210" y2="180" stroke="black" stroke-width="1"/>
+  
+  <text x="150" y="125" text-anchor="middle" font-family="Arial" font-size="12">10 ft (Top Side)</text>
+  <line x1="100" y1="110" x2="100" y2="120" stroke="black" stroke-width="1" marker-end="none"/>
+  <line x1="90" y1="110" x2="100" y2="110" stroke="black" stroke-width="1"/>
+  <line x1="100" y1="120" x2="100" y2="110" stroke="black" stroke-width="1"/>
+  
+  <text x="150" y="115" text-anchor="middle" font-family="Arial" font-size="12" fill="blue">12 ft (Depth)</text>
+  <line x1="100" y1="110" x2="200" y2="110" stroke="blue" stroke-width="1" marker-end="none"/>
+  <line x1="100" y1="110" x2="100" y2="180" stroke="blue" stroke-width="1" marker-end="none"/>
+</svg>

@@ -1,0 +1,56 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define the cone geometry -->
+  <!-- Total Height = 80 units, Top Radius = 32 units -->
+  <!-- Vertex at (50, 80) -->
+  <!-- Top Edge at y=0, x from 18 to 82 -->
+
+  <!-- 1. Tank Outline (The full cone) -->
+  <!-- Lines from (18, 0) to (50, 80) and (82, 0) to (50, 80) -->
+  <path d="M 18 0 L 50 80 L 82 0 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+
+  <!-- 2. Water Surface Line -->
+  <!-- Depth is 6m. In our scale (10m -> 80 units), 6m is 48 units. 
+       So the water surface is at y = 80 - 48 = 32.
+       Radius at this depth: r = 4 * (6/10) = 2.4m. 
+       In drawing units: 2.4 * 8 = 19.2.
+       Left x: 50 - 19.2 = 30.8
+       Right x: 50 + 19.2 = 69.2 -->
+  <line x1="30.8" y1="32" x2="69.2" y2="32" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="water_surface" />
+
+  <!-- 3. Water Region (Optional fill) -->
+  <!-- Bounded by vertex (50, 80), water surface line, and tank sides below the surface. -->
+  <path d="M 18 0 L 50 80 L 69.2 32 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="1" 
+        data-role="water" />
+  <path d="M 18 0 L 50 80 L 69.2 32 Z" 
+        fill="#e0f7fa" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Label Top Radius -->
+  <text x="50" y="15" text-anchor="middle" font-size="12" fill="black">
+    r = 4 m
+  </text>
+  <!-- Label Total Height -->
+  <text x="50" y="95" text-anchor="middle" font-size="12" fill="black">
+    H = 10 m
+  </text>
+  <!-- Label Water Depth -->
+  <text x="50" y="65" text-anchor="middle" font-size="12" fill="black">
+    h = 6 m
+  </text>
+  <!-- Label Flow Rate -->
+  <text x="85" y="32" text-anchor="start" font-size="12" fill="black">
+    dV/dt = 2 m³/min
+  </text>
+
+</svg>

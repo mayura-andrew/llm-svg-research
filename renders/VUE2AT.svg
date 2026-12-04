@@ -1,0 +1,30 @@
+<svg viewBox="0 0 16 14" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tank Outline (Inverted Cone) -->
+  <!-- Tip at (8, 13.5), Base edges at (4, 3.5) and (12, 3.5) -->
+  <path d="M 8 13.5 L 4 3.5 L 12 3.5 Z" fill="none" stroke="black" stroke-width="2" data-role="tank"/>
+
+  <!-- Water Surface (Horizontal Line at depth h=6) -->
+  <!-- Surface radius r = 2.4. Left (5.6, 8.5), Right (10.4, 8.5) -->
+  <line x1="5.6" y1="8.5" x2="10.4" y2="8.5" stroke="blue" stroke-width="2" data-role="water_surface"/>
+
+  <!-- Water Region (Filled Triangle) -->
+  <!-- Vertices: Tip (8, 13.5), Surface Left (5.6, 8.5), Surface Right (10.4, 8.5) -->
+  <path d="M 8 13.5 L 5.6 8.5 L 10.4 8.5 Z" fill="lightblue" stroke="blue" stroke-width="1" data-role="water"/>
+
+  <!-- Depth Indicator Line (Vertical from tip to surface edge) -->
+  <!-- From Tip (8, 13.5) to Surface Right (10.4, 8.5) -->
+  <line x1="8" y1="13.5" x2="10.4" y2="8.5" stroke="red" stroke-width="1.5" stroke-dasharray="2,2"/>
+
+  <!-- Labels -->
+  <!-- Radius Label -->
+  <text x="9" y="4" font-family="Arial" font-size="12" fill="black">Radius = 4 m</text>
+  
+  <!-- Height Label -->
+  <text x="9" y="2" font-family="Arial" font-size="12" fill="black">Altitude = 10 m</text>
+  
+  <!-- Depth Label -->
+  <text x="8" y="11" font-family="Arial" font-size="12" fill="red">h = 6 m</text>
+  
+  <!-- Rate Label -->
+  <text x="13" y="10" font-family="Arial" font-size="10" fill="black">Rate: 2 m³/min</text>
+</svg>

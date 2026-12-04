@@ -1,0 +1,31 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.apache.org/2000/svg">
+  <!-- Background Ground -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" />
+  <text x="180" y="270" font-family="Arial" font-size="14">Ground</text>
+
+  <!-- Pole A (20 ft tall) -->
+  <line x1="100" y1="250" x2="100" y2="50" stroke="black" stroke-width="4" />
+  <text x="80" y="150" font-family="Arial" font-size="14" transform="rotate(-90, 80, 150)">20 ft</text>
+  <text x="85" y="40" font-family="Arial" font-size="14">Pole A</text>
+
+  <!-- Pole B (10 ft tall) -->
+  <line x1="300" y1="250" x2="300" y2="150" stroke="black" stroke-width="4" />
+  <text x="305" y="200" font-family="Arial" font-size="14" transform="rotate(90, 305, 200)">10 ft</text>
+  <text x="305" y="140" font-family="Arial" font-size="14">Pole B</text>
+
+  <!-- Distance between poles -->
+  <line x1="100" y1="250" x2="300" y2="250" stroke="blue" stroke-dasharray="4" />
+  <text x="185" y="240" font-family="Arial" font-size="14" fill="blue">30 ft</text>
+
+  <!-- The Stake -->
+  <circle cx="180" cy="250" r="4" fill="red" />
+  <text x="170" y="270" font-family="Arial" font-size="14" fill="red">Stake</text>
+  
+  <!-- Distance from Pole A to Stake -->
+  <line x1="100" y1="250" x2="180" y2="250" stroke="black" stroke-dasharray="2" />
+  <text x="130" y="240" font-family="Arial" font-size="14">x</text>
+
+  <!-- The Wire -->
+  <path d="M 100,50 L 180,250 L 300,150" fill="none" stroke="green" stroke-width="2" />
+  <text x="200" y="100" font-family="Arial" font-size="14" fill="green">Wire</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Trough Outline -->
+  <path d="M 50,50 L 350,50 L 200,350 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="50" y1="50" x2="350" y2="50" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Area -->
+  <path d="M 50,50 L 350,50 L 200,350 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <text x="200" y="30" text-anchor="middle" font-family="Arial" font-size="16">Trough Cross-Section</text>
+  
+  <!-- Base Label -->
+  <text x="200" y="45" text-anchor="middle" font-family="Arial" font-size="14">Base = 6 m</text>
+  
+  <!-- Height Label -->
+  <line x1="380" y1="50" x2="380" y2="350" stroke="gray" stroke-dasharray="4" />
+  <text x="390" y="200" font-family="Arial" font-size="14" transform="rotate(90, 380, 200)">Height = 4 m</text>
+  
+  <!-- Indicator for the triangle shape -->
+  <path d="M 50,50 L 200,350" stroke="black" stroke-width="1" stroke-dasharray="2" />
+  <path d="M 350,50 L 200,350" stroke="black" stroke-width="1" stroke-dasharray="2" />
+</svg>

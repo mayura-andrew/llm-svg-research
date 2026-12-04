@@ -1,0 +1,23 @@
+<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground Line -->
+  <line x1="50" y1="220" x2="350" y2="220" stroke="black" stroke-width="2" fill="none" data-role="ground"/>
+
+  <!-- Tall Pole (20 ft) -->
+  <!-- Positioned at x=100, height corresponds to 20 units relative to scale where 10ft=50px -->
+  <line x1="100" y1="170" x2="100" y2="220" stroke="black" stroke-width="3" fill="none" data-role="pole_tall"/>
+  <text x="90" y="165" font-family="Arial" font-size="14" fill="black">20 ft</text>
+
+  <!-- Short Pole (10 ft) -->
+  <!-- Positioned at x=300, height corresponds to 10 units -->
+  <line x1="300" y1="170" x2="300" y2="220" stroke="black" stroke-width="3" fill="none" data-role="pole_short"/>
+  <text x="290" y="165" font-family="Arial" font-size="14" fill="black">10 ft</text>
+
+  <!-- Wire -->
+  <!-- Connects top of tall pole (100, 170) to top of short pole (300, 170) via a point on the ground (x?, 220) -->
+  <!-- The diagram shows the wire going from top of tall pole to a point on the ground, then up to the top of the short pole -->
+  <path d="M 100 170 L 200 220 L 300 170" stroke="red" stroke-width="2" fill="none" data-role="wire"/>
+
+  <!-- Labels for distances -->
+  <text x="140" y="240" font-family="Arial" font-size="12" fill="black">?</text>
+  <text x="260" y="240" font-family="Arial" font-size="12" fill="black">?</text>
+</svg>

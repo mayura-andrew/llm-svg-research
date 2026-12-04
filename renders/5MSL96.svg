@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background / Tank -->
+  <path d="M50,50 L350,50 L200,450 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <ellipse cx="200" cy="50" rx="150" ry="20" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Water -->
+  <path d="M110,210 L290,210 L200,450 Z" fill="lightblue" opacity="0.5" data-role="water" />
+  <line x1="110" y1="210" x2="290" y2="210" stroke="blue" stroke-width="2" data-role="water_surface" />
+
+  <!-- Labels -->
+  <!-- Radius at top -->
+  <line x1=150 y1=50 x2=150 y2=70 stroke="black" stroke-dasharray="4" />
+  <text x="140" y="70" font-size="14" font-family="Arial">r = 4 m</text>
+  
+  <!-- Total Height -->
+  <line x1=370 y1=50 x2=370 y2=450 stroke="black" stroke-dasharray="4" />
+  <text x="375" y="250" font-size="14" font-family="Arial">10 m</text>
+  
+  <!-- Water Depth -->
+  <line x1=10 y1=210 x2=10 y1=450 stroke="black" stroke-dasharray="4" />
+  <text x="5" y="330" font-size="14" font-family="Arial">6 m</text>
+  
+  <!-- Note for student -->
+  <text x="200" y="480" text-anchor="middle" font-size="14" font-family="Arial">Tank Profile</text>
+</svg>

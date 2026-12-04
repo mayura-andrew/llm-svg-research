@@ -1,0 +1,25 @@
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background / Grid (optional, omitted for clarity) -->
+  
+  <!-- The Wall -->
+  <line x1="100" y1="50" x2="100" y2="400" stroke="black" stroke-width="3" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="100" y1="400" x2="450" y2="400" stroke="black" stroke-width="3" data-role="ground" />
+  
+  <!-- The Ladder -->
+  <line x1="100" y1="54" x2="300" y2="400" stroke="red" stroke-width="5" data-role="ladder" />
+  
+  <!-- Labels -->
+  <!-- X-axis label (distance from wall) -->
+  <text x="200" y="420" font-family="Arial" font-size="16" fill="black">x</text>
+  
+  <!-- Y-axis label (height) -->
+  <text x="60" y="200" font-family="Arial" font-size="16" fill="black">y</text>
+  
+  <!-- Ladder length label -->
+  <text x="180" y="150" font-family="Arial" font-size="14" rotation="-30" data-role="ladder-label">10 ft</text>
+  
+  <!-- Distance label -->
+  <text x="150" y="380" font-family="Arial" font-size="14" data-role="distance-label">5 ft</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Grid (Optional, omitted for clarity) -->
+  
+  <!-- The Wall -->
+  <line x1="100" y1="50" x2="100" y2="350" stroke="black" stroke-width="4" data-role="wall" />
+  
+  <!-- The Ground -->
+  <line x1="100" y1="350" x2="350" y2="350" stroke="black" stroke-width="4" data-role="ground" />
+  
+  <!-- The Ladder -->
+  <line x1="100" y1="50" x2="350" y2="350" stroke="red" stroke-width="6" data-role="ladder" />
+  
+  <!-- Labels -->
+  <!-- Label for the distance from wall (x) -->
+  <text x="225" y="370" font-family="Arial" font-size="16" text-anchor="middle">x</text>
+  
+  <!-- Label for the height (y) -->
+  <text x="70" y="200" font-family="Arial" font-size="16" text-anchor="end">y</text>
+  
+  <!-- Indicator for the 5ft distance -->
+  <!-- Since the problem states "when it is 5 ft from the wall", we show the point -->
+  <circle cx="350" cy="350" r="4" fill="black" />
+  <text x="350" y="380" font-family="Arial" font-size="14" text-anchor="middle">5 ft</text>
+</svg>

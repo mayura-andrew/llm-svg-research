@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background/Context -->
+  <text x="10" y="15" font-family="Arial" font-size="10" fill="black">Tank Cross-section</text>
+  
+  <!-- The triangular end of the tank -->
+  <path d="M 10,20 L 90,20 L 50,80 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface (top line) -->
+  <line x1="10" y1="20" x2="90" y2="20" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+  
+  <!-- Labels for dimensions -->
+  <!-- Base width -->
+  <line x1="10" y1="25" x2="90" y2="25" stroke="gray" stroke-dasharray="2" />
+  <text x="45" y="28" font-family="Arial" font-size="8">6 m</text>
+  
+  <!-- Height -->
+  <line x1="50" y1="20" x2="50" y2="80" stroke="gray" stroke-dasharray="2" />
+  <text x="53" y="50" font-family="Arial" font-size="8" rotation="90">4 m</text>
+  
+  <!-- Length indicator -->
+  <text x="10" y="50" font-family="Arial" font-size="8" transform="rotate(-90, 10, 50)">Length = 12 m</text>
+</svg>

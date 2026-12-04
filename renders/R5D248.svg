@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <!-- Tank Outline -->
+  <path d="M40,50 L160,50 L100,250 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <line x1="40" y1="50" x2="160" y2="50" stroke="black" stroke-width="2" />
+  
+  <!-- Water Surface -->
+  <line x1="60" y1="140" x2="140" y2="140" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M60,140 L140,140 L100,250 L100,140 Z" fill="lightblue" opacity="0.3" data-role="water" />
+  <path d="M60,140 L140,140 L100,250 L100,140 Z" fill="none" stroke="blue" stroke-dasharray="4" />
+
+  <!-- Labels -->
+  <text x="100" y="30" text-anchor="middle" font-family="Arial" font-size="12">Tank</text>
+  
+  <!-- Radius Label -->
+  <line x1="100" y1="50" x2="160" y2="50" stroke="black" stroke-dasharray="2" />
+  <text x="130" y="45" text-anchor="middle" font-family="Arial" font-size="12">r = 4 m</text>
+  
+  <!-- Height Label -->
+  <line x1="170" y1="50" x2="170" y2="250" stroke="black" stroke-dasharray="2" />
+  <text x="175" y="150" text-anchor="start" font-family="Arial" font-size="12">h = 10 m</text>
+  
+  <!-- Water Depth Label -->
+  <line x1="30" y1="140" x2="30" y2="250" stroke="black" stroke-dasharray="2" />
+  <text x="25" y="195" text-anchor="end" font-family="Arial" font-size="12">6 m deep</text>
+  
+  <!-- Flow Rate Label -->
+  <path d="M100,250 L100,270 L120,270" fill="none" stroke="black" />
+  <text x="110" y="290" text-anchor="middle" font-family="Arial" font-size="12">Outflow: 2 m³/min</text>
+</svg>

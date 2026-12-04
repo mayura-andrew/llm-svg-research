@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" class="diagram">
+  <!-- Background / Workspace -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Ground -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ladder -->
+  <line x1="50" y1="177" x2="150" y2="350" stroke="brown" stroke-width="6" data-role="ladder" />
+  
+  <!-- Labels -->
+  <!-- Distance from wall -->
+  <text x="100" y="370" font-family="Arial" font-size="14" text-anchor="middle">5 ft</text>
+  
+  <!-- Ladder length -->
+  <text x="100" y="260" font-family="Arial" font-size="14" rotation="35" text-anchor="middle">10 ft</text>
+  
+  <!-- Rate of sliding -->
+  <path d="M 65,185 L 65,210" stroke="red" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="75" y="200" font-family="Arial" font-size="14" fill="red">2 ft/sec</text>
+  
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="10" orient="auto">
+      <path d="M0,0 L0,10 L10,5 L0,0" fill="none" stroke="red" />
+    </marker>
+  </defs>
+</svg>

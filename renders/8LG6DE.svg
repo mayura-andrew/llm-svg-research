@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" data-role="diagram">
+  <!-- Define styles -->
+  <style>
+    .tank { fill: none; stroke: #333; stroke-width: 2; stroke-linecap: round; }
+    .water_surface { fill: none; stroke: #0056b3; stroke-width: 2; stroke-dasharray: 5,5; }
+    .water { fill: #0056b3; opacity: 0.6; }
+    .label { font-family: Arial, sans-serif; font-size: 14px; fill: #000; }
+    .dimension { font-family: Arial, sans-serif; font-size: 12px; fill: #333; }
+  </style>
+
+  <!-- Tank Outline (Inverted Pyramid) -->
+  <!-- Base at bottom (x=100, y=250) to (x=300, y=250), Top at (x=200, y=80) -->
+  <!-- Height = 18 ft (from y=80 to y=250) -->
+  <polygon class="tank" points="200,80 100,250 300,250" data-role="tank"/>
+
+  <!-- Water Surface Line -->
+  <!-- Depth = 12 ft. Since total height is 18 ft, water level is 6 ft from the top. -->
+  <!-- Top vertex y=80. Water surface y = 80 + 6 = 86. -->
+  <!-- Calculate base of water triangle at y=86 -->
+  <!-- Similar triangles: (y - 80) / (250 - 80) = (base_width / 2) / (300 - 200) -->
+  <!-- (86 - 80) / 170 = w / 100  => 6/170 = w/100 => w = 35.29 -->
+  <!-- Left point x = 200 - 17.64 = 182.36, Right point x = 217.64 -->
+  <line class="water_surface" x1="182.36" y1="86" x2="217.64" y2="86" data-role="water_surface"/>
+
+  <!-- Water Region -->
+  <!-- Triangle bounded by water surface and tank base -->
+  <polygon class="water" points="182.36,86 217.64,86 100,250 300,250" data-role="water"/>
+
+  <!-- Labels for quantities -->
+  
+  <!-- Total Height Label -->
+  <text class="label" x="200" y="170" text-anchor="middle">Total Height = 18 ft</text>
+  <line class="dimension" x1="100" y1="80" x2="100" y2="100" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="300" y1="80" x2="300" y2="100" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="100" y1="100" x2="300" y1="100" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="100" y1="100" x2="100" y2="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="300" y1="100" x2="300" y2="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="100" y1="250" x2="300" y1="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="200" y1="250" x2="200" y2="250" stroke="none"/> <!-- Center mark -->
+  <text class="dimension" x="200" y="240" text-anchor="middle">Base: 10 ft square</text>
+
+  <!-- Depth Label -->
+  <!-- Distance from top (y=80) to water surface (y=86) is 6 ft, but problem says filled to depth 12 ft from bottom -->
+  <!-- Bottom is y=250. Water surface y=86. Depth = 250 - 86 = 164? Wait. -->
+  <!-- Re-read: "filled to a depth of 12 ft". In an inverted pyramid, depth usually means from the bottom up. -->
+  <!-- So water goes from bottom (y=250) up 12 ft. -->
+  <!-- Water surface y = 250 - 12 = 238. -->
+  <!-- Recalculate geometry based on correct depth interpretation. -->
+  
+  <!-- CORRECTED GEOMETRY FOR SVG -->
+  <!-- Total Height = 18 ft. Top at y=80, Bottom at y=250. -->
+  <!-- Filled to depth of 12 ft means water fills from bottom up 12 ft. -->
+  <!-- Water surface y = 250 - 12 = 238. -->
+  <!-- Triangle height for water = 12 ft. -->
+  <!-- Ratio: 12/18 = 2/3. -->
+  <!-- Top width (tank) = 10 ft. Bottom width (tip) = 0 ft. -->
+  <!-- At y=238 (12 ft from bottom), the width is proportional. -->
+  <!-- Width at height h from tip (y=250): w = (10/18) * h -->
+  <!-- h = 12. w = (10/18)*12 = 6.666... ft. -->
+  <!-- Half-width = 3.333... ft. -->
+  <!-- Center x = 200. -->
+  <!-- Left x = 200 - 3.333 = 196.667. Right x = 203.333. -->
+  <!-- Water Surface Line -->
+  <line class="water_surface" x1="196.67" y1="238" x2="203.33" y2="238" data-role="water_surface"/>
+
+  <!-- Water Region (Corrected) -->
+  <!-- Triangle from water surface (y=238) to bottom tip (y=250) -->
+  <polygon class="water" points="196.67,238 203.33,238 200,250" data-role="water"/>
+
+  <!-- Labels (Corrected) -->
+  
+  <!-- Total Height Label -->
+  <text class="label" x="200" y="170" text-anchor="middle">Total Height = 18 ft</text>
+  <line class="dimension" x1="100" y1="80" x2="100" y2="100" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="300" y1="80" x2="300" y2="100" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="100" y1="100" x2="300" y1="100" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="100" y1="100" x2="100" y2="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="300" y1="100" x2="300" y2="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="100" y1="250" x2="300" y1="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="200" y1="250" x2="200" y2="250" stroke="none"/> 
+  <text class="dimension" x="200" y="240" text-anchor="middle">Top: 10 ft square</text>
+
+  <!-- Depth Label -->
+  <text class="label" x="200" y="270" text-anchor="middle">Depth of Water = 12 ft</text>
+  <line class="dimension" x1="196.67" y1="238" x2="196.67" y2="248" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="203.33" y1="238" x2="203.33" y2="248" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="196.67" y1="248" x2="203.33" y1="248" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="196.67" y1="248" x2="196.67" y2="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="203.33" y1="248" x2="203.33" y2="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="196.67" y1="250" x2="203.33" y1="250" stroke="#333" stroke-width="1"/>
+  <line class="dimension" x1="200" y1="250" x2="200" y2="250" stroke="none"/>
+
+</svg>

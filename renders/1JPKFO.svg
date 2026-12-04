@@ -1,0 +1,46 @@
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" style="stop-color:#4488cc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4488cc;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Tank Outline -->
+  <polygon points="150,280 350,280 350,100 150,100" 
+           fill="none" stroke="black" stroke-width="3" 
+           data-role="tank" />
+  
+  <!-- Water Region (Filled Pyramid) -->
+  <polygon points="166.67,220 333.33,220 333.33,100 166.67,100" 
+           fill="url(#waterGrad)" 
+           data-role="water" />
+  
+  <!-- Water Surface Line -->
+  <line x1="166.67" y1="220" x2="333.33" y2="220" 
+        stroke="black" stroke-width="2" stroke-dasharray="5,5" 
+        data-role="water_surface" />
+  
+  <!-- Tank Top Edge Line -->
+  <line x1="150" y1="280" x2="350" y2="280" 
+        stroke="black" stroke-width="2" />
+  
+  <!-- Labels -->
+  <!-- Tank Height Label -->
+  <line x1="150" y1="100" x2="150" y2="280" stroke="black" stroke-width="1" stroke-dasharray="4,2" />
+  <text x="120" y="190" font-family="Arial" font-size="14" fill="black">18 ft</text>
+  
+  <!-- Tank Top Width Label -->
+  <line x1="200" y1="280" x2="350" y2="280" stroke="black" stroke-width="1" />
+  <text x="275" y="270" font-family="Arial" font-size="14" fill="black">10 ft</text>
+  
+  <!-- Water Depth Label -->
+  <line x1="166.67" y1="100" x2="166.67" y2="220" stroke="black" stroke-width="1" stroke-dasharray="4,2" />
+  <text x="140" y="160" font-family="Arial" font-size="14" fill="black">12 ft</text>
+  
+  <!-- Top Edge Label -->
+  <text x="250" y="260" font-family="Arial" font-size="14" fill="black">Top Edge</text>
+  
+  <!-- Water Surface Label -->
+  <text x="250" y="210" font-family="Arial" font-size="14" fill="black">Water Surface</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg width="400" height="500" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tank Outline -->
+  <path d="M100,90 L300,90 L200,450 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="100" y1="210" x2="300" y2="210" stroke="blue" stroke-width="2" stroke-dasharray="5,5" data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M100,210 L300,210 L200,450 Z" fill="rgba(0, 100, 255, 0.3)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Total Height -->
+  <text x="35" y="270" font-family="Arial" font-size="14">18 ft</text>
+  <line x1="80" y1="90" x2="80" y2="450" stroke="gray" stroke-dasharray="2,2" />
+  
+  <!-- Top Width -->
+  <text x="180" y="75" font-family="Arial" font-size="14">10 ft</text>
+  <line x1="100" y1="90" x2="300" y2="90" stroke="gray" stroke-dasharray="2,2" />
+  
+  <!-- Water Depth -->
+  <text x="180" y="340" font-family="Arial" font-size="14">12 ft</text>
+  <line x1="100" y1="210" x2="100" y2="450" stroke="gray" stroke-dasharray="2,2" />
+  <line x1="100" y1="210" x2="100" y2="450" stroke="red" stroke-width="1" />
+  
+  <!-- Label for Vertex -->
+  <text x="200" y="475" font-family="Arial" font-size="12" text-anchor="middle">Vertex</text>
+</svg>

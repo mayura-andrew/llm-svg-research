@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+  <!-- Tank structure (Side view of the cross-section) -->
+  <!-- The triangle has a 6m top and 4m height -->
+  <path d="M 40,40 L 100,100 L 160,40 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water surface line -->
+  <line x1="40" y1="40" x2="160" y2="40" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+
+  <!-- Labels -->
+  <text x="100" y="15" text-anchor="middle" font-size="12">6 m</text>
+  <text x="20" y="70" font-size="12">4 m</text>
+  <path d="M 30,40 L 30,100" stroke="black" stroke-dasharray="2" />
+  <path d="M 30,100 L 100,100" stroke="black" stroke-dasharray="2" />
+  <text x="10" y="105" font-size="12">Height</text>
+  
+  <!-- Perspective indicators -->
+  <text x="100" y="120" text-anchor="middle" font-size="10">Triangle end of tank</text>
+</svg>

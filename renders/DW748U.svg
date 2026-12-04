@@ -1,0 +1,38 @@
+<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background/Axes -->
+  <line x1="100" y1="280" x2="100" y2="20" stroke="black" stroke-width="1" stroke-dasharray="4"/>
+  <text x="105" y="20" font-size="12" font-family="Arial">Top (0 ft)</text>
+  <text x="105" y="280" font-size="12" font-family="Arial">Bottom (18 ft)</text>
+
+  <!-- Tank Outline (Pyramid) -->
+  <path d="M50,50 L150,50 L100,280 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Square Top Label -->
+  <line x1="50" y1="60" x2="150" y2="60" stroke="black" stroke-width="1" />
+  <text x="100" y="45" text-anchor="middle" font-size="12" font-family="Arial">10 ft wide</text>
+
+  <!-- Water Surface -->
+  <!-- 12 ft from bottom means 6 ft from top (18 - 12) -->
+  <!-- Since height is 230 units (280-50), 6ft is approx 6/18 * 230 = 76 units down from top -->
+  <line x1="33" y1="126" x2="167" y2="126" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+  <text x="170" y="126" fill="blue" font-size="12" font-family="Arial">Water Surface</text>
+
+  <!-- Water Region -->
+  <path d="M33,126 L167,126 L100,280 Z" 
+        fill="rgba(0, 150, 255, 0.3)" 
+        data-role="water" />
+
+  <!-- Height Labels -->
+  <line x1="10" y1="126" x2="10" y2="280" stroke="black" stroke-width="1" />
+  <text x="10" y="203" text-anchor="end" font-size="12" font-family="Arial">12 ft depth</text>
+
+  <!-- Pointy Bottom -->
+  <circle cx="100" cy="280" r="3" fill="black" />
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <!-- Background / Drawing Area -->
+  <rect width="400" height="500" fill="white" />
+  
+  <!-- Tank Perspective Drawing (Pyramid) -->
+  <!-- Base of the pyramid is at the bottom, but the problem says point is at bottom -->
+  <!-- Let's draw it with the vertex at the bottom center -->
+  <path d="M 200,450 L 100,100 L 300,100 Z" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 100,100 L 300,100 L 300,100 L 100,100" /> <!-- Just a placeholder for the top edge -->
+  
+  <!-- Better representation: A 3D-ish square pyramid -->
+  <!-- Vertex at bottom center (200, 450) -->
+  <!-- Top Square corners: (100, 100), (300, 100), (350, 150), (150, 150) -->
+  <path d="M 200,450 L 100,100 L 300,100 L 200,450" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 200,450 L 300,100 L 350,150 L 200,450" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 200,450 L 350,150 L 150,150 L 200,450" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 200,450 L 150,150 L 100,100 L 200,450" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 100,100 L 300,100 L 150,150 L 100,100" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 300,100 L 350,150 L 300,100" /> <!-- Side -->
+
+  <!-- Actually, let's draw a cross-section or a clear profile to make it easier for the student -->
+  <g id="tank_geometry">
+    <!-- The Tank Profile -->
+    <path d="M 200,450 L 100,100 L 300,100 L 200,450" fill="none" stroke="black" stroke-width="2" />
+    <path d="M 100,100 L 300,100 L 350,150 L 150,150 Z" fill="none" stroke="black" stroke-width="2" />
+    <path d="M 300,100 L 350,150 L 200,450 L 300,100" fill="none" stroke="black" stroke-width="2" />
+    <path d="M 150,150 L 100,100 L 300,100 L 150,150" fill="none" stroke="black" stroke-width="2" />
+    <!-- This is still confusing. Let's simplify to a 2D representation of the 3D shape -->
+  </g>
+
+  <!-- Simplified Geometry -->
+  <defs>
+    <marker>
+      <cx>1</cx>
+      <cy>1</cy>
+      <markerHeight>6</markerHeight>
+      <markerWidth>6</markerWidth>
+      <markerRotate>0</markerRotate>
+      <markerUnits>none</markerUnits>
+      <path d="M 0,0 L 0,6 L 6,0 Z" fill="black" />
+    </marker>
+  </defs>
+
+  <!-- Tank Outline -->
+  <path d="M 200,450 L 100,100 L 300,100 L 200,450" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 100,100 L 300,100 L 350,150 L 150,150 Z" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 300,100 L 350,150 L 200,450 L 300,100" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 150,150 L 100,100 L 300,100 L 150,150" fill="none" stroke="black" stroke-width="2" />
+  <path d="M 100,100 L 300,100 L 150,150 L 100,100" fill="none" stroke="black" stroke-width="2" />
+  
+  <!-- Let's try a clearer 2D slice approach to avoid confusion -->
+  <g transform="translate(0,0)">
+    <!-- The Tank -->
+    <path d="M 200,450 L 100,100 L 300,100 L 200,450" fill="none" stroke="black" stroke-width="2" />
+    <!-- Water Surface at 12ft from bottom (total height 18ft) -->
+    <!-- Height from bottom = 450 - 120 = 330? No, height is 18ft. -->
+    <!-- Let's use a coordinate system where 0 is bottom, 18 is top. -->
+    <!-- Vertex at (200, 450). Top is at y=100. Height = 350. -->
+    <!-- If height is 18, and top is 100, bottom is 100+18 = 118. -->
+    <!-- Let's restart the coordinate logic for clarity. -->
+  </g>
+</svg>

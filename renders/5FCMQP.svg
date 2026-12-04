@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background and coordinate system -->
+  <rect width="400" height="500" fill="#ffffff" />
+  
+  <!-- Tank (Cone) -->
+  <!-- The cone is represented by a triangle and an ellipse/arc for the top -->
+  <path d="M 200,450 L 100,100 L 300,100 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <ellipse cx="200" cy="100" rx="100" ry="20" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Level -->
+  <!-- Water level at 6m deep. Since total height is 10m, the water surface is 60% up from the vertex. -->
+  <!-- The height is measured from the bottom (450) up. 450 - 60% of (450-100) = 450 - 210 = 240. -->
+  <path d="M 100,240 L 300,240 L 200,450 L 100,240" fill="none" stroke="blue" stroke-width="2" data-role="water" />
+  <line x1="100" y1="240" x2="300" y2="240" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Labels -->
+  <!-- Radius at top -->
+  <line x1="300" y1="100" x2="300" y2="120" stroke="black" stroke-width="1" />
+  <text x="310" y="115" font-family="Arial" font-size="14">r = 4 m</text>
+  
+  <!-- Height of tank -->
+  <line x1="320" y1="100" x2="320" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="275" font-family="Arial" font-size="14">H = 10 m</text>
+  
+  <!-- Water Depth -->
+  <line x1="80" y1="240" x2="80" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="70" y="350" font-family="Arial" font-size="14">h = 6 m</text>
+  
+  <!-- Flow rate indicator -->
+  <path d="M 150,300 L 130,320 L 150,340" fill="none" stroke="red" stroke-width="2" />
+  <text x="110" y="330" font-family="Arial" font-size="14" fill="red">dV/dt = -2 m³/min</text>
+</svg>

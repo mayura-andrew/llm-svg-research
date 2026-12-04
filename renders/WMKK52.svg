@@ -1,0 +1,44 @@
+<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles for lines and text -->
+  <style>
+    .wall { stroke: #888; stroke-width: 4; fill: none; stroke-dasharray: 5,5; }
+    .ground { stroke: #555; stroke-width: 4; fill: none; }
+    .ladder { stroke: #000; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .label-text { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #000; }
+    .motion-arrow { stroke: #d00; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+  </style>
+
+  <!-- Define Arrowhead Marker -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#d00" />
+    </marker>
+  </defs>
+
+  <!-- Ground (Horizontal) -->
+  <line x1="0" y1="150" x2="300" y2="150" class="ground" data-role="ground"/>
+
+  <!-- Wall (Vertical) -->
+  <line x1="0" y1="150" x2="0" y2="10" class="wall" data-role="wall"/>
+
+  <!-- Ladder -->
+  <!-- Bottom point: x=25 (5 ft scaled by 5), y=150 -->
+  <!-- Top point: x=0, y=43.3 (8.66 ft scaled by 5) -->
+  <line x1="25" y1="150" x2="0" y2="43.3" class="ladder" data-role="ladder"/>
+
+  <!-- Labels for Given Quantities -->
+  <!-- Label for bottom distance (5 ft) -->
+  <text x="12.5" y="170" class="label-text" text-anchor="middle">5 ft</text>
+
+  <!-- Label for ladder length (10 ft) - placed roughly in the middle of the hypotenuse -->
+  <!-- Midpoint calculation: x=(25+0)/2 = 12.5, y=(150+43.3)/2 = 96.65 -->
+  <text x="12.5" y="95" class="label-text" text-anchor="middle">10 ft</text>
+
+  <!-- Label for top speed (2 ft/sec) with arrow -->
+  <!-- Draw arrow pointing down along the ladder -->
+  <!-- Start point near top: x=5, y=50 -->
+  <!-- End point near bottom: x=10, y=80 -->
+  <line x1="5" y1="50" x2="10" y2="80" class="motion-arrow" data-role="ladder"/>
+  <text x="8" y="65" class="label-text" fill="#d00">2 ft/sec</text>
+
+</svg>

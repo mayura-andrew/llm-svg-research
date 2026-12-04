@@ -1,0 +1,32 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.wikimedia.org/2003/03/01/SVG%2BMath.svg">
+  <!-- Ground line -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Vertical wall line -->
+  <line x1="50" y1="50" x2="50" y2="350" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- The Ladder (Hypotenuse) -->
+  <!-- Positioned such that the bottom is at (x, 350) and top is at (50, y) -->
+  <!-- The length is 10 units, and we represent the geometry of a right triangle -->
+  <line x1="150" y1="350" x2="100" y2="150" stroke="red" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="60" y="200" font-size="14" fill="black">Wall</text>
+  <text x="200" y="380" font-size="14" fill="black">Ground</text>
+  <text x="110" y="130" font-size="14" fill="red">Ladder (10 ft)</text>
+  
+  <!-- Right angle indicator -->
+  <path d="M 50 350 L 50 320 L 80 320" fill="none" stroke="black" />
+  
+  <!-- Dynamic indicators (Motion) -->
+  <!-- Downward motion -->
+  <path d="M 100 150 L 100 180" stroke="blue" stroke-width="2" marker-end="triangle" />
+  <text x="105" y="170" font-size="12" fill="blue">2 ft/s</text>
+  
+  <!-- Outward motion -->
+  <path d="M 150 350 L 180 350" stroke="blue" stroke-width="2" marker-end="triangle" />
+  <text x="165" y="370" font-size="12" fill="blue">?</text>
+  
+  <!-- Distance from wall label -->
+  <text x="100" y="370" font-size="14" font-weight="bold">5 ft</text>
+</svg>

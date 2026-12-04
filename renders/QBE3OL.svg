@@ -1,0 +1,45 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect x="0" y="0" width="400" height="300" fill="white" />
+  
+  <!-- Trough End (Triangle) -->
+  <!-- Triangle with point at bottom, 6m top side, 4m height -->
+  <!-- Coordinates: Top-Left(100, 50), Top-Right(200, 50), Bottom(150, 150) -->
+  <!-- Height calculation: 150 - 50 = 100 units (scaled 4m) -->
+  <!-- Top width calculation: 200 - 100 = 100 units (scaled 6m) -->
+  <polygon points="100,50 200,50 150,150" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="2" 
+           data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <!-- Line at the top of the triangle (y=50) -->
+  <line x1="100" y1="50" x2="200" y2="50" 
+         stroke="blue" 
+         stroke-width="3" 
+         stroke-dasharray="5,5" 
+         data-role="water_surface" />
+  
+  <!-- Water Region -->
+  <!-- Filled area inside the triangle below the water surface -->
+  <polygon points="100,50 200,50 150,150" 
+           fill="lightblue" 
+           opacity="0.6" 
+           data-role="water" />
+  
+  <!-- Labels for dimensions -->
+  <!-- Length of top side (6m) -->
+  <text x="150" y="40" text-anchor="middle" font-size="14" font-family="Arial">6 m</text>
+  
+  <!-- Height of triangle (4m) -->
+  <!-- Vertical line from top center to bottom point for measurement indication -->
+  <line x1="150" y1="50" x2="150" y2="150" 
+        stroke="gray" 
+        stroke-width="1" 
+        stroke-dasharray="4,4" />
+  <text x="160" y="100" font-size="12" font-family="Arial">4 m</text>
+  
+  <!-- Label for the tank end -->
+  <text x="150" y="180" text-anchor="middle" font-size="14" font-family="Arial" font-weight="bold">Tank End</text>
+</svg>

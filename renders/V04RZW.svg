@@ -1,0 +1,24 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground Line -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Wall Line -->
+  <line x1="100" y1="50" x2="100" y2="250" stroke="black" stroke-width="2" data-role="wall" />
+  
+  <!-- Ladder (Represented as a line connecting the wall and ground) -->
+  <!-- Based on the problem: ladder length is 10, distance from wall is 5 -->
+  <!-- Using Pythagorean theorem: height = sqrt(10^2 - 5^2) = sqrt(75) approx 8.66 -->
+  <!-- Position: Wall is at x=100. Ground point is at x=150. Height is 250 - 8.66 = 163.4 -->
+  <line x1="100" y1="163.4" x2="150" y2="250" stroke="red" stroke-width="4" data-role="ladder" />
+  
+  <!-- Labels -->
+  <text x="110" y="150" font-family="Arial" font-size="14">Top of ladder</text>
+  <text x="140" y="265" font-family="Arial" font-size="14">Bottom of ladder</text>
+  
+  <!-- Dimension labels -->
+  <text x="125" y="200" font-family="Arial" font-size="14" text-anchor="middle">5 ft</text>
+  <text x="100" y="100" font-family="Arial" font-size="14" text-anchor="middle" rotation="270">Wall</text>
+  
+  <!-- Ladder length label -->
+  <text x="125" y="160" font-family="Arial" font-size="14" rotation="-30" text-anchor="middle">10 ft</text>
+</svg>

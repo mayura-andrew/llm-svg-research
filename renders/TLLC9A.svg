@@ -1,0 +1,26 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground line -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Tall Pole (20 ft) -->
+  <line x1="100" y1="250" x2="100" y2="50" stroke="black" stroke-width="4" data-role="pole_tall" />
+  <text x="85" y="150" font-family="Arial" font-size="14">20 ft</text>
+  
+  <!-- Short Pole (10 ft) -->
+  <line x1="300" y1="250" x2="300" y2="150" stroke="black" stroke-width="4" data-role="pole_short" />
+  <text x="305" y="200" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Distance between poles (30 ft) -->
+  <line x1="100" y1="250" x2="300" y2="250" stroke="black" stroke-dasharray="4" stroke-width="1" />
+  <text x="180" y="270" font-family="Arial" font-size="14">30 ft</text>
+  
+  <!-- Stake (Placeholder for the variable point) -->
+  <circle cx="200" cy="250" r="4" fill="red" data-role="stake" />
+  <text x="190" y="280" font-family="Arial" font-size="12" fill="red">Stake (x)</text>
+
+  <!-- Wire from Tall Pole top to Stake -->
+  <line x1="100" y1="50" x2="200" y2="250" stroke="blue" stroke-width="2" data-role="wire" />
+  
+  <!-- Wire from Stake to Short Pole top -->
+  <line x1="200" y1="250" x2="300" y2="150" stroke="blue" stroke-width="2" data-role="wire" />
+</svg>

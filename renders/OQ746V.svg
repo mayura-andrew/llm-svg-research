@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ground -->
+  <line x1="50" y1="250" x2="350" y2="250" stroke="black" stroke-width="2" fill="none" data-role="ground"/>
+  
+  <!-- Wall -->
+  <line x1="200" y1="50" x2="200" y2="250" stroke="black" stroke-width="2" fill="none" data-role="wall"/>
+  
+  <!-- Ladder -->
+  <line x1="200" y1="50" x2="300" y2="250" stroke="black" stroke-width="3" fill="none" data-role="ladder"/>
+  
+  <!-- Labels -->
+  <!-- Length of ladder -->
+  <text x="260" y="140" font-family="Arial" font-size="14" fill="black">10 ft</text>
+  
+  <!-- Distance of bottom from wall -->
+  <text x="250" y="230" font-family="Arial" font-size="14" fill="black">5 ft</text>
+  
+  <!-- Distance of top from ground -->
+  <text x="210" y="140" font-family="Arial" font-size="14" fill="black">h</text>
+  
+  <!-- Velocity indicators (arrows) -->
+  <!-- Top moving down -->
+  <line x1="200" y1="50" x2="200" y2="70" stroke="red" stroke-width="2" marker-end="url(#arrow)" data-role="ladder"/>
+  <text x="190" y="60" font-family="Arial" font-size="12" fill="red">2 ft/s</text>
+  
+  <!-- Bottom moving right -->
+  <line x1="300" y1="250" x2="320" y2="250" stroke="red" stroke-width="2" marker-end="url(#arrow)" data-role="ladder"/>
+  <text x="325" y="250" font-family="Arial" font-size="12" fill="red">?</text>
+  
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="red" />
+    </marker>
+  </defs>
+</svg>

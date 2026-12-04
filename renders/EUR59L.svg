@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background/Reference -->
+  <line x1="50" y1="50" x2="350" y2="50" stroke="black" stroke-width="1" />
+  <text x="50" y="40" font-family="Arial" font-size="14">Top of Tank</text>
+
+  <!-- Tank Structure -->
+  <!-- Drawing the pyramid in perspective -->
+  <path d="M200,450 L89,50 L311,50 L200,450" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  <path d="M89,50 L40,100 L150,150 L311,50" fill="none" stroke="black" stroke-width="1" />
+  <path d="M311,50 L360,100 L250,150 L200,450" fill="none" stroke="black" stroke-width="1" />
+  <path d="M150,150 L250,150 L200,450" fill="none" stroke="black" stroke-width="1" />
+
+  <!-- Water Surface -->
+  <line x1="126" y1="183" x2="273" y2="183" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Body -->
+  <path d="M200,450 L126,183 L273,183 Z" fill="rgba(0, 0, 255, 0.2)" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Height of Tank -->
+  <line x1="330" y1="50" x2="330" y2="450" stroke="black" stroke-dasharray="4" />
+  <text x="340" y="250" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="30" y1="450" x2="30" y2="183" stroke="black" stroke-dasharray="4" />
+  <text x="10" y="315" font-family="Arial" font-size="14">12 ft</text>
+
+  <!-- Top Width -->
+  <text x="170" y="60" font-family="Arial" font-size="14">10 ft</text>
+  <line x1="89" y1="50" x2="311" y2="50" stroke="black" stroke-width="1" />
+  
+  <!-- Point of reference -->
+  <circle cx="200" cy="450" r="3" fill="black" />
+  <text x="205" y="470" font-family="Arial" font-size="12">Point (bottom)</text>
+</svg>

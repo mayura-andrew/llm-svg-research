@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background / Frame -->
+  <rect x="0" y="0" width="200" height="200" fill="white" />
+  
+  <!-- The Trough End -->
+  <path d="M 10 40 L 190 40 L 100 160 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="10" y1="40" x2="190" y2="40" 
+        stroke="blue" 
+        stroke-width="2" 
+        data-role="water_surface" />
+  
+  <!-- Water Area -->
+  <path d="M 10 40 L 190 40 L 100 160 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <text x="100" y="20" text-anchor="middle" font-family="Arial" font-size="14">Front view of trough end</text>
+  
+  <!-- Dimensions -->
+  <line x1="10" y1="30" x2="190" y2="30" stroke="black" stroke-dasharray="4" />
+  <text x="100" y="25" text-anchor="middle" font-family="Arial" font-size="12">6 m</text>
+  
+  <line x1="160" y1="40" x2="160" y2="160" stroke="black" stroke-dasharray="4" />
+  <text x="165" y="100" font-family="Arial" font-size="12">4 m</text>
+</svg>

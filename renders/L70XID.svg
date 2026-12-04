@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Tank Outline: Inverted Pyramid -->
+  <polygon points="200,50 50,250 350,250" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Top Edge Label -->
+  <text x="200" y="45" text-anchor="middle" font-family="Arial" font-size="14">Top Edge (10 ft)</text>
+  <line x1="180" y1="50" x2="220" y2="50" stroke="black" stroke-width="1" />
+  <text x="170" y="52" font-family="Arial" font-size="10">10 ft</text>
+  
+  <!-- Water Surface Line -->
+  <line x1="50" y1="116.67" x2="350" y2="116.67" stroke="blue" stroke-width="2" data-role="water_surface" />
+  
+  <!-- Water Region (Filled Area) -->
+  <polygon points="200,50 50,116.67 350,116.67" fill="rgba(173, 216, 230, 0.6)" data-role="water" />
+  
+  <!-- Height Labels -->
+  <!-- Total Height Label (18 ft) -->
+  <line x1="360" y1="50" x2="360" y2="250" stroke="black" stroke-width="1" />
+  <text x="370" y="150" font-family="Arial" font-size="14" text-anchor="start">18 ft</text>
+  
+  <!-- Water Depth Label (12 ft) -->
+  <line x1="360" y1="50" x2="360" y2="116.67" stroke="blue" stroke-width="1" />
+  <text x="370" y="83" font-family="Arial" font-size="14" text-anchor="start">12 ft</text>
+  
+  <!-- Pyramid Height Label (6 ft) -->
+  <line x1="360" y1="116.67" x2="360" y2="250" stroke="black" stroke-width="1" stroke-dasharray="4,2" />
+  <text x="370" y="183" font-family="Arial" font-size="14" text-anchor="start" font-style="italic">6 ft</text>
+  
+  <!-- Axis Labels -->
+  <text x="355" y="50" font-family="Arial" font-size="10" fill="gray">Top</text>
+  <text x="355" y="250" font-family="Arial" font-size="10" fill="gray">Bottom</text>
+</svg>

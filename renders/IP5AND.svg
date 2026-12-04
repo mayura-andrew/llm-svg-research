@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background and Tank -->
+  <path d="M 40,50 L 360,50 L 200,450 Z" fill="none" stroke="black" stroke-width="2" data-role="tank" />
+  
+  <!-- Water Surface -->
+  <line x1="104" y1="210" x2="296" y2="210" stroke="blue" stroke-width="3" data-role="water_surface" />
+  
+  <!-- Water Region -->
+  <path d="M 104,210 L 296,210 L 200,450 L 104,210 Z" fill="lightblue" fill-opacity="0.3" data-role="water" />
+
+  <!-- Labels -->
+  <!-- Base Radius -->
+  <line x1="40" y1="50" x2="200" y2="50" stroke="gray" stroke-dasharray="4" />
+  <text x="100" y="40" font-family="Arial" font-size="14">R = 4 m</text>
+  
+  <!-- Total Height -->
+  <line x1="200" y1="50" x2="200" y2="450" stroke="gray" stroke-dasharray="4" />
+  <text x="210" y="250" font-family="Arial" font-size="14">H = 10 m</text>
+  
+  <!-- Current Water Depth -->
+  <line x1="200" y1="450" x2="200" y2="210" stroke="red" stroke-dasharray="4" />
+  <text x="210" y="330" font-family="Arial" font-size="14" fill="red">h = 6 m</text>
+  
+  <!-- Tank Label -->
+  <text x="370" y="250" font-family="Arial" font-size="14" text-anchor="end">Inverted Conical Tank</text>
+</svg>

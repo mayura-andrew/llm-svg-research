@@ -1,0 +1,47 @@
+<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background and Labels -->
+  <text x="200" y="30" text-anchor="middle" font-family="Arial" font-size="16" fill="black">Inverted Pyramid Tank</text>
+  
+  <!-- Tank Outline (Triangle) -->
+  <!-- Base at top is 10ft wide, height is 18ft. 
+       To represent this, we use a triangle with a width of 200 units and height of 300 units. -->
+  <path d="M 100 100 L 300 100 L 200 400 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="tank" />
+  
+  <!-- Water Surface -->
+  <!-- Depth is 12ft. Since total height is 18ft, the surface is at 12/18 (2/3) of the way up from the vertex. -->
+  <!-- Vertex is at (200, 400). 400 - (2/3 * 300) = 400 - 200 = 200. -->
+  <line x1="80" y1="200" x2="320" y2="200" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Volume -->
+  <path d="M 80 200 L 320 200 L 200 400 L 80 200 Z" 
+        fill="rgba(0, 150, 255, 0.3)" 
+        data-role="water" />
+
+  <!-- Dimensions and Labels -->
+  <!-- Tank Height -->
+  <line x1="320" y1="100" x2="320" y2="400" stroke="black" stroke-dasharray="4" />
+  <text x="330" y="250" font-family="Arial" font-size="14">18 ft</text>
+  
+  <!-- Tank Top Width -->
+  <line x1="100" y1="100" x2="300" y2="100" stroke="black" stroke-dasharray="4" />
+  <text x="200" y="90" text-anchor="middle" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Water Depth -->
+  <line x1="50" y1="400" x2="50" y2="200" stroke="blue" stroke-dasharray="4" />
+  <text x="40" y="300" text-anchor="end" font-family="Arial" font-size="14" fill="blue">12 ft</text>
+  
+  <!-- Vertex Label -->
+  <circle cx="200" cy="400" r="3" fill="black" />
+  <text x="200" y="420" text-anchor="middle" font-family="Arial" font-size="12">Vertex</text>
+  
+  <!-- Outlet indicator -->
+  <path d="M 300 100 Q 350 100 350 120" fill="none" stroke="red" stroke-width="2" />
+  <text x="360" y="110" font-family="Arial" font-size="12" fill="red">Outlet</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="500" height="300">
+  <!-- Ground -->
+  <line x1="50" y1="250" x2="450" y2="250" stroke="black" stroke-width="2" data-role="ground" />
+  
+  <!-- Poles -->
+  <!-- Tall Pole (20 ft) -->
+  <line x1="100" y1="50" x2="100" y2="250" stroke="black" stroke-width="4" data-role="pole_tall" />
+  <text x="70" y="150" font-family="Arial" font-size="14">20 ft</text>
+  
+  <!-- Short Pole (10 ft) -->
+  <line x1="400" y1="150" x2="400" y2="250" stroke="black" stroke-width="4" data-role="pole_short" />
+  <text x="410" y="200" font-family="Arial" font-size="14">10 ft</text>
+  
+  <!-- Distance between poles -->
+  <text x="220" y="270" font-family="Arial" font-size="14">30 ft</text>
+  
+  <!-- Stake -->
+  <circle cx="250" cy="250" r="4" fill="black" />
+  <text x="245" y="270" font-family="Arial" font-size="12">Stake (S)</text>
+  
+  <!-- Wire -->
+  <path d="M 100,50 L 250,250 L 400,150" fill="none" stroke="red" stroke-width="2" stroke-dasharray="5,5" data-role="wire" />
+</svg>

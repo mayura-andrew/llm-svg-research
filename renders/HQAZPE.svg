@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Background / Tank Body -->
+  <rect x="50" y="50" width="300" height="200" fill="none" stroke="#ccc" stroke-dasharray="5,5" />
+  <text x="150" y="40" font-family="Arial" font-size="14" fill="#666">Long Tank (12 m long)</text>
+
+  <!-- Trough End (Triangle) -->
+  <!-- The triangle is 4m tall and 6m wide at the top -->
+  <polygon points="100,100 200,100 150,200" 
+           fill="none" stroke="black" stroke-width="2" 
+           data-role="trough_end" />
+  
+  <!-- Labels for dimensions -->
+  <line x1="100" y1="100" x2="200" y2="100" stroke="black" stroke-width="1" />
+  <text x="140" y="90" font-family="Arial" font-size="12">6 m (top)</text>
+  
+  <line x1="150" y1="200" x2="150" y2="100" stroke="black" stroke-width="1" />
+  <text x="160" y="155" font-family="Arial" font-size="12">4 m (height)</text>
+
+  <!-- Water Surface -->
+  <line x1="100" y1="100" x2="200" y2="100" stroke="blue" stroke-width="2" 
+        data-role="water_surface" />
+  
+  <!-- Water Fill -->
+  <polygon points="100,100 200,100 150,200" fill="rgba(0, 150, 255, 0.3)" 
+           data-role="water" />
+
+  <!-- Labels for the triangle geometry -->
+  <text x="105" y="120" font-family="Arial" font-size="12" fill="red">Triangle end</text>
+</svg>

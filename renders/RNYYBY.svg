@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Reference -->
+  <rect width="400" height="400" fill="white" />
+  
+  <!-- Tank End Geometry -->
+  <!-- The triangle is isosceles, 6m wide at top, 4m tall -->
+  <path d="M 80,50 L 320,50 L 200,210 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <!-- Since it is filled to the top, the surface is the top line -->
+  <line x1="80" y1="50" x2="320" y2="50" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Water Area (Optional but helpful for visualization) -->
+  <path d="M 80,50 L 320,50 L 200,210 Z" 
+        fill="rgba(0, 150, 255, 0.2)" 
+        data-role="water" />
+
+  <!-- Labels -->
+  <!-- Top width -->
+  <line x1="80" y1="30" x2="320" y2="30" stroke="black" stroke-width="1" />
+  <text x="200" y="25" text-anchor="middle" font-family="Arial" font-size="14">6 m</text>
+  
+  <!-- Height -->
+  <line x1="200" y1="50" x2="200" y2="210" stroke="black" stroke-dasharray="4" />
+  <text x="210" y="130" font-family="Arial" font-size="14">4 m</text>
+  
+  <!-- Context Label -->
+  <text x="200" y="380" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Cross-section of the tank</text>
+  
+  <!-- Dimension indicators for the triangle -->
+  <path d="M 80,50 L 80,10" stroke="black" stroke-width="1" />
+  <path d="M 320,50 L 320,10" stroke="black" stroke-width="1" />
+  <line x1="80" y1="10" x2="320" y2="10" stroke="black" stroke-width="1" />
+  <text x="200" y="15" text-anchor="middle" font-family="Arial" font-size="14">Tank Top</text>
+</svg>

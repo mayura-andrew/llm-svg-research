@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <!-- Background/Reference -->
+  <rect width="200" height="300" fill="white" />
+  
+  <!-- Trough End (Inverted Isosceles Triangle) -->
+  <!-- Base is 6m, Height is 4m -->
+  <!-- Positioned so the vertex is at the bottom -->
+  <polygon points="40,20 160,20 100,160" 
+           fill="none" 
+           stroke="black" 
+           stroke-width="2" 
+           data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <!-- Since the trough is full, the surface is at the top (y=20) -->
+  <line x1="40" y1="20" x2="160" y2="20" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+
+  <!-- Labels for Dimensions -->
+  <!-- Base length -->
+  <line x1="40" y1="30" x2="160" y2="30" stroke="gray" stroke-dasharray="4" />
+  <text x="100" y="45" text-anchor="middle" font-size="12">base = 6 m</text>
+  
+  <!-- Height -->
+  <line x1="100" y1="160" x2="100" y2="80" stroke="gray" stroke-dasharray="4" />
+  <text x="110" y="120" font-size="12">height = 4 m</text>
+
+  <!-- Perspective indicator for the 12m length -->
+  <line x1="160" y1="20" x2="180" y2="10" stroke="black" stroke-width="1" />
+  <line x1="160" y1="20" x2="180" y2="30" stroke="black" stroke-width="1" />
+  <text x="175" y="25" font-size="10" transform="rotate(45, 180, 20)">12 m long</text>
+</svg>

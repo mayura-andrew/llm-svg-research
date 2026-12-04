@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Background / Tank End -->
+  <path d="M 50 100 L 350 100 L 200 300 Z" 
+        fill="none" 
+        stroke="black" 
+        stroke-width="2" 
+        data-role="trough_end" />
+  
+  <!-- Water Surface -->
+  <line x1="50" y1="100" x2="350" y2="100" 
+        stroke="blue" 
+        stroke-width="3" 
+        data-role="water_surface" />
+  
+  <!-- Labels -->
+  <text x="170" y="80" font-family="Arial" font-size="14" text-anchor="middle">6 m</text>
+  <text x="220" y="210" font-family="Arial" font-size="14" rotation="90" text-anchor="middle">4 m</text>
+  <text x="200" y="50" font-family="Arial" font-size="14" text-anchor="middle" fill="blue">Water Surface</text>
+  
+  <!-- Indicator for height -->
+  <line x1="200" y1="100" x2="200" y2="300" stroke="gray" stroke-dasharray="4" />
+</svg>

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg">
+  <!-- Styles -->
+  <style>
+    .label { font-family: sans-serif; font-size: 14px; text-anchor: middle; fill: black; }
+    .ground { stroke: black; stroke-width: 2; fill: none; }
+    .pole { stroke: black; stroke-width: 3; fill: none; }
+    .wire { stroke: black; stroke-width: 2; fill: none; stroke-linecap: round; }
+    .stake { fill: black; }
+    .pole-label { font-family: sans-serif; font-size: 14px; text-anchor: middle; fill: black; }
+  </style>
+
+  <!-- Ground Line -->
+  <line x1="50" y1="250" x2="550" y2="250" class="ground" data-role="ground"/>
+
+  <!-- Tall Pole (Left) -->
+  <!-- Height 20 ft. Scale: 1 ft = 10 px. Height = 200 px. -->
+  <!-- Base at (50, 250), Top at (50, 50) -->
+  <line x1="50" y1="250" x2="50" y2="50" class="pole" data-role="pole_tall"/>
+
+  <!-- Short Pole (Right) -->
+  <!-- Height 10 ft. Height = 100 px. -->
+  <!-- Base at (550, 250), Top at (550, 150) -->
+  <line x1="550" y1="250" x2="550" y2="150" class="pole" data-role="pole_short"/>
+
+  <!-- Wire -->
+  <!-- Connects Top Tall Pole (50, 50) to Top Short Pole (550, 150) via a stake on the ground. -->
+  <!-- Stake position is arbitrary for the diagram setup, placed at x=300 (midpoint of 50 and 550). -->
+  <!-- Points: (50, 50) -> (300, 250) -> (550, 150) -->
+  <polyline points="50,50 300,250 550,150" class="wire" data-role="wire"/>
+
+  <!-- Stake Marker -->
+  <circle cx="300" cy="250" r="6" class="stake"/>
+
+  <!-- Labels -->
+  <!-- Distance Label -->
+  <text x="300" y="235" class="label">30 ft</text>
+
+  <!-- Tall Pole Height Label -->
+  <text x="50" y="20" class="pole-label">20 ft</text>
+
+  <!-- Short Pole Height Label -->
+  <text x="550" y="130" class="pole-label">10 ft</text>
+
+  <!-- Stake Label -->
+  <text x="300" y="270" class="label">stake</text>
+</svg>
