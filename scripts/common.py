@@ -28,15 +28,27 @@ def build_prompt(regime, problem, variant):
     return load_template(regime).format(problem_text=problem[variant], role_list=roles)
 
 
-def jobs(problems):
-    """Every (problem, wording, prompt, sample) combination, in a fixed order."""
-    for p in problems:
-        for v in VARIANTS:
-            for r in REGIMES:
-                for s in range(1, SAMPLES + 1):
-                    yield {"job_id": f"{p['id']}__{v}__{r}__s{s}", "problem_id": p["id"],
-                           "variant": v, "regime": r, "sample": s,
-                           "prompt": build_prompt(r, p, v)}
+def jobs(problems, condition="none"):
+    """Every (problem, wording, prompt, sample) combination, in a fixed order.
+
+    condition "none" gives the original pilot jobs, ids unchanged. Any other condition
+    (see kg.py) adds knowledge-graph text to the prompt and prefixes the job id with it,
+    e.g. kg_concepts__P1__dense__zero_shot__s1, so all conditions can share one output file.
+    """
+    conds = ["none", "placebo", "kg_concepts", "kg_scene"] if condition == "all" else [condition]
+    for cond in conds:
+        for p in problems:
+            for v in VARIANTS:
+                for r in REGIMES:
+                    prompt = build_prompt(r, p, v)
+                    if cond != "none":
+                        from kg import add_to_prompt
+                        prompt = add_to_prompt(prompt, cond, p["id"])
+                    for s in range(1, SAMPLES + 1):
+                        base = f"{p['id']}__{v}__{r}__s{s}"
+                        yield {"job_id": base if cond == "none" else f"{cond}__{base}",
+                               "condition": cond, "problem_id": p["id"],
+                               "variant": v, "regime": r, "sample": s, "prompt": prompt}
 
 
 def sha(text):

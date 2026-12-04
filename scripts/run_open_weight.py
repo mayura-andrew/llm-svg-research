@@ -14,6 +14,11 @@ Faster options:
                    CUDA_VISIBLE_DEVICES=0 ... --shard 1/2  and  CUDA_VISIBLE_DEVICES=1 ... --shard 2/2.
                    Both write to the same file; each record is appended in one write.
 
+KG experiment (KG_EXPERIMENT.md): --condition placebo|kg_concepts|kg_scene|all adds knowledge-graph
+text to the prompt (built by kg.py, the same text the API runners use). Job ids get the condition as a
+prefix, so every condition shares the model's one output file. A job whose prompt has changed since it
+ran (P3 plain, reworded 4 Dec) counts as not done and is run again; the report keeps the latest record.
+
 Prompts, job ids, temperature and sample count come from common.py, exactly as in run_gemini.py.
 Each model writes to its own file: outputs/open__<model>.jsonl. Every reply is appended straight
 away, so a dropped session loses at most the call in progress; re-running skips jobs that already succeeded.
@@ -25,10 +30,13 @@ A 7-9B model in float16 does not fit one 16 GB T4: use --4bit there and report i
 """
 import argparse
 import datetime as dt
+import json
 import time
 from itertools import groupby
 
-from common import ROOT, append_jsonl, done_job_ids, extract_svg, jobs, load_problems, sha
+from common import ROOT, append_jsonl, extract_svg, jobs, load_problems, sha
+
+CONDITIONS = ["none", "placebo", "kg_concepts", "kg_scene"]      # see KG_EXPERIMENT.md and kg.py
 
 TEMPERATURE = 0.7      # same as run_gemini.py; fixed for the whole study
 TOP_P = 0.95
@@ -50,13 +58,47 @@ def parse_shard(text):
 
 
 def prompt_key(job):
-    return f"{job['problem_id']}__{job['variant']}__{job['regime']}"
+    return f"{job.get('condition', 'none')}__{job['problem_id']}__{job['variant']}__{job['regime']}"
+
+
+def done_prompts(path):
+    """job_id -> prompt_sha of every successful record in an output file."""
+    done = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                if not r.get("error"):
+                    done[r["job_id"]] = r.get("prompt_sha")
+    return done
+
+
+def pending(model, condition="none", only=None, shard=None):
+    """Jobs still to run for a model, in job order: never run, or run with a prompt that has since
+    changed (e.g. P3 plain, reworded on 4 Dec). condition: one of CONDITIONS, "all", or a comma list."""
+    conds = CONDITIONS if condition == "all" else condition.split(",")
+    for c in conds:
+        if c not in CONDITIONS:
+            raise SystemExit(f"unknown condition {c!r}; choose from {', '.join(CONDITIONS)} or all")
+    problems = load_problems()
+    selected = [j for c in conds for j in jobs(problems, c) if not only or j["problem_id"] == only]
+    if shard:
+        k, n = parse_shard(shard)
+        # prompts in a fixed pseudo-random order, so no shard gets all of one condition, regime or wording
+        keys = sorted(dict.fromkeys(prompt_key(j) for j in selected), key=sha)
+        mine = {key for i, key in enumerate(keys) if i % n == k - 1}
+        selected = [j for j in selected if prompt_key(j) in mine]
+    done = done_prompts(out_path(model))
+    return [j for j in selected if j["job_id"] not in done
+            or done[j["job_id"]] not in (None, sha(j["prompt"]))]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="exact Hugging Face model id, pinned")
     ap.add_argument("--only", help="run one problem id only, e.g. P1")
+    ap.add_argument("--condition", default="none",
+                    help="KG condition: none (default), placebo, kg_concepts, kg_scene, all, or a comma list")
     ap.add_argument("--shard", help="K/N: run every N-th prompt starting at the K-th, e.g. 1/2")
     ap.add_argument("--per-prompt", action="store_true",
                     help="generate a prompt's remaining samples in one call (faster; seed per prompt)")
@@ -73,19 +115,13 @@ def main():
     gpu = torch.cuda.get_device_name(0)
     print("GPU:", gpu)
 
-    selected = [j for j in jobs(load_problems()) if not args.only or j["problem_id"] == args.only]
-    if args.shard:
-        k, n = parse_shard(args.shard)
-        # prompts in a fixed pseudo-random order, so no shard gets all of one regime or wording
-        keys = sorted(dict.fromkeys(prompt_key(j) for j in selected), key=sha)
-        mine = {key for i, key in enumerate(keys) if i % n == k - 1}
-        selected = [j for j in selected if prompt_key(j) in mine]
-        print(f"shard {k}/{n}: {len(mine)} of {len(keys)} prompts")
-
     OUT = out_path(args.model)
-    done = done_job_ids(OUT)
-    todo = [j for j in selected if j["job_id"] not in done]
-    print(f"{len(done)} done in file, {len(todo)} to run here -> {OUT}")
+    todo = pending(args.model, args.condition, args.only, args.shard)
+    done = done_prompts(OUT)
+    stale = sum(j["job_id"] in done for j in todo)
+    print(f"condition {args.condition}" + (f", shard {args.shard}" if args.shard else "")
+          + f": {len(todo)} to run here" + (f" ({stale} re-run because their prompt changed)" if stale else "")
+          + f" -> {OUT}")
     if not todo:
         return
 
@@ -125,7 +161,7 @@ def main():
         return replies, n_in
 
     def base_record(job, seed, scope, batch):
-        return {**{k: job[k] for k in ("job_id", "problem_id", "variant", "regime", "sample")},
+        return {**{k: job[k] for k in ("job_id", "condition", "problem_id", "variant", "regime", "sample")},
                 "model": args.model, "temperature": TEMPERATURE, "top_p": TOP_P, "seed": seed,
                 "seed_scope": scope, "batch_size": batch, "load_4bit": args.load_4bit,
                 "thinking": not args.no_thinking, "gpu": gpu,

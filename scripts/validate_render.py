@@ -10,7 +10,7 @@ Writes renders/<blind_id>.png               images to score (names reveal nothin
        scoring/blind_key.csv                blind ID -> condition. DO NOT OPEN until scoring is done.
 
 cairosvg needs the Cairo library. If it will not install on your computer, run this script
-on Google Colab, where it installs with pip.
+in Kaggle or Google Colab, where it installs with pip.
 """
 import csv
 import json

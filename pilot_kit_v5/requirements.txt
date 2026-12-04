@@ -1,0 +1,5 @@
+anthropic         # Claude API (frontier run)
+google-genai      # Gemini API (optional alternative)
+lxml              # parse SVG
+cairosvg          # render SVG to PNG (needs the Cairo library; use Kaggle/Colab if it will not install)
+svgelements       # geometry of shapes after transforms

@@ -18,6 +18,8 @@ Check types (set per problem in problems.json):
   height_ratio    height of role a / height of role b (e.g. a 20 ft pole vs a 10 ft pole = 2)
   gap_ratio       horizontal distance between the centres of roles a and b, divided by the
                   height of role ref (e.g. poles 30 ft apart, tall pole 20 ft = 1.5)
+  contained       a level line spans its container at that height (catches water drawn outside)
+  reaches         the lowest point of a role sits on a target role (catches a wire that never touches the ground)
 Leakage: any 'forbidden' string appears as text in the SVG.
 
 A check is 'NA' when the role it needs is missing; required checks that are NA count as failed.
@@ -73,6 +75,14 @@ def band_width(points, y_lo, y_hi):
     return (max(xs) - min(xs)) if xs else 0.0
 
 
+def width_at(points, y):
+    """Width of a closed outline at height y, from where its edges cross that line."""
+    xs = [x1 + (y - y1) * (x2 - x1) / (y2 - y1)
+          for (x1, y1), (x2, y2) in zip(points, points[1:])
+          if (y1 - y) * (y2 - y) <= 0 and y1 != y2]
+    return (max(xs) - min(xs)) if len(xs) >= 2 else None
+
+
 def svg_text_content(svg_text):
     try:
         root = etree.fromstring(svg_text.encode("utf-8"))
@@ -117,6 +127,29 @@ def run_check(chk, roles, text):
                 return None, "degenerate shape"
             obs = abs(ca - cb) / href
         return abs(obs - chk["expected"]) / chk["expected"] <= chk["tol"], f"observed {obs:.3f}"
+    if t == "contained":
+        # the level line should span the container exactly: wider = water drawn outside, narrower = floating
+        cpts = points_of(roles.get(chk["container"], []), n=4000)
+        lpts = points_of(roles.get(chk["level"], []))
+        if len(cpts) < 3 or not lpts:
+            return None, "role missing or empty"
+        ly = sum(p[1] for p in lpts) / len(lpts)
+        tw = width_at(cpts, ly)
+        if not tw:
+            return False, "container has no width at the level line"
+        obs = (max(p[0] for p in lpts) - min(p[0] for p in lpts)) / tw
+        return abs(obs - 1.0) <= chk["tol"], f"observed {obs:.3f}"
+    if t == "reaches":
+        # the lowest point of role must sit on target (e.g. the wire must touch the ground)
+        p, q = points_of(roles.get(chk["role"], [])), points_of(roles.get(chk["target"], []))
+        r = points_of(roles.get(chk["ref"], []))
+        if len(p) < 2 or not q or len(r) < 2:
+            return None, "role missing or empty"
+        gap = abs(max(y for _, y in p) - sum(y for _, y in q) / len(q))
+        href = bbox(r)[3] - bbox(r)[1]
+        if href <= 0:
+            return None, "degenerate shape"
+        return gap / href <= chk["tol"], f"gap {gap / href:.3f} of reference height"
     pts = points_of(roles.get(chk.get("role") or chk.get("container"), []))
     if len(pts) < 3:
         return None, "role missing or empty"

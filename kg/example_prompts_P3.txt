@@ -1,0 +1,49 @@
+===== placebo =====
+Background knowledge from a mathematics knowledge graph (use it if it helps):
+Concepts this problem uses, with the ideas they build on:
+- Modular arithmetic: Two integers are congruent modulo n when they leave the same remainder after division by n.
+- Binomial coefficient: The binomial coefficient counts the ways to choose k items from n when order does not matter.
+- Median: The median of a list of numbers is the middle value once they are sorted; it is less affected by extreme values than the mean.
+- Complex numbers: A complex number has a real part and an imaginary part; multiplying by i rotates it by a quarter turn.
+- Greatest common divisor: The greatest common divisor of two integers can be found by repeatedly replacing the larger by its remainder on division by the smaller.
+- Exponent laws: Powers with the same base are multiplied by adding their exponents.
+- Union of sets: The union of two sets contains every element that is in at least one of them.
+- Fibonacci sequence: In the Fibonacci sequence each term is the sum of the two terms before it, and the ratio of neighbouring terms approaches the golden ratio.
+- Variance: The variance of a data set is the average squared distance of the values from their mean; its square root is the standard deviation.
+- Degrees in a graph: In any network of points and links, the degrees of all the points add up to twice the number of links.
+- Irrational numbers: An irrational number cannot be written as a fraction of two integers, and its decimal expansion never ends or repeats.
+
+===== kg_concepts =====
+Background knowledge from a mathematics knowledge graph (use it if it helps):
+Concepts this problem uses, with the ideas they build on:
+- "Stretched" (Mathematical English): A wire or rope stretched between two points is pulled tight, so it is a straight line segment, not a curve.
+- Triangle: A triangle has three sides and three angles that add up to 180 degrees.
+- Right triangle (builds on: Triangle): A right triangle has one 90-degree angle; the side opposite it is the hypotenuse, the longest side.
+- Pythagorean theorem (builds on: Right triangle): In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.
+- Distance between two points (builds on: Pythagorean theorem): The straight-line distance between two points is the hypotenuse of a right triangle whose legs are the horizontal and vertical gaps.
+- Optimization: To find a smallest or largest value, describe the quantity with a variable, such as an unknown distance, and look for where it is least or greatest; the diagram shows the variable, not its best value.
+- Ratio and proportion: Two quantities are in proportion when one is always the same multiple of the other.
+- Scale drawing (builds on: Ratio and proportion): In a drawing to scale, every length is multiplied by the same factor, so the ratios between lengths in the drawing equal the ratios in the real object.
+- Screen coordinates: In SVG the y-axis points down: a point with a larger y value is lower on the page.
+
+===== kg_scene =====
+Background knowledge from a mathematics knowledge graph (use it if it helps):
+Concepts this problem uses, with the ideas they build on:
+- "Stretched" (Mathematical English): A wire or rope stretched between two points is pulled tight, so it is a straight line segment, not a curve.
+- Triangle: A triangle has three sides and three angles that add up to 180 degrees.
+- Right triangle (builds on: Triangle): A right triangle has one 90-degree angle; the side opposite it is the hypotenuse, the longest side.
+- Pythagorean theorem (builds on: Right triangle): In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.
+- Distance between two points (builds on: Pythagorean theorem): The straight-line distance between two points is the hypotenuse of a right triangle whose legs are the horizontal and vertical gaps.
+- Optimization: To find a smallest or largest value, describe the quantity with a variable, such as an unknown distance, and look for where it is least or greatest; the diagram shows the variable, not its best value.
+- Ratio and proportion: Two quantities are in proportion when one is always the same multiple of the other.
+- Scale drawing (builds on: Ratio and proportion): In a drawing to scale, every length is multiplied by the same factor, so the ratios between lengths in the drawing equal the ratios in the real object.
+- Screen coordinates: In SVG the y-axis points down: a point with a larger y value is lower on the page.
+
+The situation in this problem, as facts (object | relation | value):
+- ground | shape | a flat horizontal line
+- pole A | stands | upright on the ground, 20 ft tall
+- pole B | stands | upright on the ground, 10 ft tall
+- pole A to pole B | distance | 30 ft along the ground
+- stake | position | on the ground between the poles, at an unknown distance x from pole A
+- wire | shape | two straight segments: top of pole A to the stake, and the stake to the top of pole B
+

@@ -1,0 +1,5 @@
+label,dense,plain,n
+Gemma 4 12B\\zero-shot,7,0,30
+Gemma 4 12B\\planning,67,73,30
+Qwen3.5 9B\\zero-shot,0,7,30
+Qwen3.5 9B\\planning,53,60,30

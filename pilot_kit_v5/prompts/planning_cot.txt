@@ -1,0 +1,22 @@
+You are making a diagram to help a student understand the set-up of a mathematics word problem.
+
+Problem:
+{problem_text}
+
+Draw one clear, schematic diagram of the situation described in the problem, as a single SVG.
+
+First, plan the diagram inside <plan> and </plan>:
+(a) List the objects and the quantities the problem gives.
+(b) Decide the orientation of each object (which way up it is, what is above or below what).
+(c) Choose a viewBox, then compute the (x, y) coordinates of the key points. Remember that in SVG the y-axis points DOWN.
+(d) Check that lengths in the drawing are in the same proportions as in the problem, and fix any that are not.
+
+Then output the SVG.
+
+Rules:
+1. After </plan>, output only the SVG code, starting with <svg and ending with </svg>.
+2. Include a viewBox attribute.
+3. Show the objects, their shapes and positions, and label the quantities that the problem gives.
+4. Do not solve the problem. Do not show the answer, a formula for it, or any value the student must calculate.
+5. Add a data-role attribute to the element that draws each of these objects:
+{role_list}

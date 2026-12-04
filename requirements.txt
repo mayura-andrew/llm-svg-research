@@ -1,4 +1,5 @@
-google-genai      # Gemini API (frontier run)
+anthropic         # Claude API (frontier run)
+google-genai      # Gemini API (optional alternative)
 lxml              # parse SVG
-cairosvg          # render SVG to PNG (needs the Cairo library; run on Colab if it will not install)
+cairosvg          # render SVG to PNG (needs the Cairo library; use Kaggle/Colab if it will not install)
 svgelements       # geometry of shapes after transforms

@@ -1,0 +1,552 @@
+{
+  "version": "kg-v1 (4 Dec 2026)",
+  "about": "A small hand-built mathematics knowledge graph for the pilot problems P1-P5. Concept nodes are generic: none names a problem, a number from a problem, or an answer. Prerequisite edges point from a concept to the ideas it builds on. 'vocabulary' nodes are Mathematical English terms whose meaning carries geometry. 'problem_links' (which concepts a problem uses) and 'scenes' (the problem's situation as facts) are curated by hand, so this pilot tests a gold-standard KG, an upper bound for automatic linking. 'placebo' nodes are true but irrelevant facts, used to match prompt length.",
+  "concepts": [
+    {
+      "id": "ratio_proportion",
+      "name": "Ratio and proportion",
+      "kind": "concept",
+      "text": "Two quantities are in proportion when one is always the same multiple of the other.",
+      "needs": []
+    },
+    {
+      "id": "scale_drawing",
+      "name": "Scale drawing",
+      "kind": "diagram_convention",
+      "text": "In a drawing to scale, every length is multiplied by the same factor, so the ratios between lengths in the drawing equal the ratios in the real object.",
+      "needs": [
+        "ratio_proportion"
+      ]
+    },
+    {
+      "id": "svg_coordinates",
+      "name": "Screen coordinates",
+      "kind": "diagram_convention",
+      "text": "In SVG the y-axis points down: a point with a larger y value is lower on the page.",
+      "needs": []
+    },
+    {
+      "id": "triangle",
+      "name": "Triangle",
+      "kind": "concept",
+      "text": "A triangle has three sides and three angles that add up to 180 degrees.",
+      "needs": []
+    },
+    {
+      "id": "right_triangle",
+      "name": "Right triangle",
+      "kind": "concept",
+      "text": "A right triangle has one 90-degree angle; the side opposite it is the hypotenuse, the longest side.",
+      "needs": [
+        "triangle"
+      ]
+    },
+    {
+      "id": "pythagorean_theorem",
+      "name": "Pythagorean theorem",
+      "kind": "concept",
+      "text": "In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.",
+      "needs": [
+        "right_triangle"
+      ]
+    },
+    {
+      "id": "similar_triangles",
+      "name": "Similar triangles",
+      "kind": "concept",
+      "text": "Two triangles with the same angles are similar: their corresponding sides are in the same ratio.",
+      "needs": [
+        "triangle",
+        "ratio_proportion"
+      ]
+    },
+    {
+      "id": "isosceles_triangle",
+      "name": "Isosceles triangle",
+      "kind": "concept",
+      "text": "An isosceles triangle has two equal sides; the third side is its base, and the vertex opposite the base is its apex.",
+      "needs": [
+        "triangle"
+      ]
+    },
+    {
+      "id": "solid_vertex_base",
+      "name": "Vertex and base of a solid",
+      "kind": "concept",
+      "text": "A cone or pyramid has a flat base and a single point, the vertex (apex), opposite the base.",
+      "needs": []
+    },
+    {
+      "id": "cross_section",
+      "name": "Cross-section",
+      "kind": "concept",
+      "text": "A cross-section is the flat shape you get when you slice a solid with a plane; slicing a cone or pyramid parallel to its base gives a smaller copy of the base.",
+      "needs": [
+        "solid_vertex_base",
+        "similar_triangles"
+      ]
+    },
+    {
+      "id": "volume_cone",
+      "name": "Volume of a cone",
+      "kind": "concept",
+      "text": "The volume of a cone is one third of the area of its base times its height.",
+      "needs": [
+        "solid_vertex_base"
+      ]
+    },
+    {
+      "id": "voc_inverted",
+      "name": "\"Inverted\" (Mathematical English)",
+      "kind": "vocabulary",
+      "text": "An inverted cone, pyramid or triangle is upside down: its vertex points down and its wide base is at the top.",
+      "needs": [
+        "solid_vertex_base"
+      ]
+    },
+    {
+      "id": "voc_altitude",
+      "name": "\"Altitude\" (Mathematical English)",
+      "kind": "vocabulary",
+      "text": "The altitude of a cone, pyramid or triangle is its height, measured from the base to the vertex at a right angle to the base.",
+      "needs": [
+        "solid_vertex_base"
+      ]
+    },
+    {
+      "id": "voc_stretched",
+      "name": "\"Stretched\" (Mathematical English)",
+      "kind": "vocabulary",
+      "text": "A wire or rope stretched between two points is pulled tight, so it is a straight line segment, not a curve.",
+      "needs": []
+    },
+    {
+      "id": "voc_leaning",
+      "name": "\"Leaning against\" (Mathematical English)",
+      "kind": "vocabulary",
+      "text": "A ladder leaning against a wall touches the wall at its top end and stands on the ground at its bottom end.",
+      "needs": []
+    },
+    {
+      "id": "liquid_surface",
+      "name": "Liquid surface",
+      "kind": "concept",
+      "text": "The surface of a liquid at rest is horizontal, and the liquid stays inside its container.",
+      "needs": []
+    },
+    {
+      "id": "liquid_depth",
+      "name": "Depth of a liquid",
+      "kind": "concept",
+      "text": "The depth of a liquid in a container is measured upward from the lowest point of the container to the liquid's surface.",
+      "needs": [
+        "liquid_surface"
+      ]
+    },
+    {
+      "id": "depth_below_surface",
+      "name": "Depth below the surface",
+      "kind": "concept",
+      "text": "When finding pressure, depth means the distance measured downward from the liquid's surface to a point in the liquid.",
+      "needs": [
+        "liquid_surface"
+      ]
+    },
+    {
+      "id": "work_lifting_liquid",
+      "name": "Work to pump out a liquid",
+      "kind": "concept",
+      "text": "To pump a liquid out of a tank, think of it as thin horizontal layers; each layer is lifted a different distance, from its own height up to the outlet.",
+      "needs": [
+        "cross_section",
+        "liquid_depth"
+      ]
+    },
+    {
+      "id": "hydrostatic_pressure",
+      "name": "Hydrostatic pressure",
+      "kind": "concept",
+      "text": "Pressure in a liquid grows in proportion to the depth below the surface, so the deepest parts of a submerged wall feel the most pressure.",
+      "needs": [
+        "depth_below_surface",
+        "ratio_proportion"
+      ]
+    },
+    {
+      "id": "hydrostatic_force",
+      "name": "Force of a liquid on a wall",
+      "kind": "concept",
+      "text": "The force on a vertical wall is found by splitting it into thin horizontal strips, each at its own depth below the surface and with its own width.",
+      "needs": [
+        "hydrostatic_pressure",
+        "cross_section"
+      ]
+    },
+    {
+      "id": "related_rates",
+      "name": "Related rates",
+      "kind": "concept",
+      "text": "When two quantities are linked by an equation and both change over time, their rates of change are linked too; a diagram labels the changing quantities as variables, not as fixed numbers.",
+      "needs": [
+        "ratio_proportion"
+      ]
+    },
+    {
+      "id": "optimization",
+      "name": "Optimization",
+      "kind": "concept",
+      "text": "To find a smallest or largest value, describe the quantity with a variable, such as an unknown distance, and look for where it is least or greatest; the diagram shows the variable, not its best value.",
+      "needs": []
+    },
+    {
+      "id": "distance_two_points",
+      "name": "Distance between two points",
+      "kind": "concept",
+      "text": "The straight-line distance between two points is the hypotenuse of a right triangle whose legs are the horizontal and vertical gaps.",
+      "needs": [
+        "pythagorean_theorem"
+      ]
+    }
+  ],
+  "problem_links": {
+    "P1": [
+      "voc_inverted",
+      "cross_section",
+      "similar_triangles",
+      "liquid_depth",
+      "liquid_surface",
+      "work_lifting_liquid",
+      "scale_drawing",
+      "svg_coordinates"
+    ],
+    "P2": [
+      "voc_inverted",
+      "voc_altitude",
+      "volume_cone",
+      "similar_triangles",
+      "liquid_depth",
+      "liquid_surface",
+      "related_rates",
+      "scale_drawing",
+      "svg_coordinates"
+    ],
+    "P3": [
+      "voc_stretched",
+      "distance_two_points",
+      "optimization",
+      "scale_drawing",
+      "svg_coordinates"
+    ],
+    "P4": [
+      "voc_inverted",
+      "isosceles_triangle",
+      "depth_below_surface",
+      "hydrostatic_force",
+      "liquid_surface",
+      "scale_drawing",
+      "svg_coordinates"
+    ],
+    "P5": [
+      "voc_leaning",
+      "right_triangle",
+      "pythagorean_theorem",
+      "related_rates",
+      "scale_drawing",
+      "svg_coordinates"
+    ]
+  },
+  "scenes": {
+    "P1": [
+      [
+        "tank",
+        "shape",
+        "square pyramid, drawn as its side view (a triangle)"
+      ],
+      [
+        "tank",
+        "vertex",
+        "at the bottom"
+      ],
+      [
+        "tank",
+        "top",
+        "a square 10 ft on each side, horizontal, at the top"
+      ],
+      [
+        "tank",
+        "height",
+        "18 ft, from vertex to top"
+      ],
+      [
+        "water",
+        "depth",
+        "12 ft, measured up from the vertex"
+      ],
+      [
+        "water surface",
+        "position",
+        "horizontal, inside the tank, below the top"
+      ],
+      [
+        "water",
+        "leaves through",
+        "the top edge of the tank"
+      ]
+    ],
+    "P2": [
+      [
+        "tank",
+        "shape",
+        "cone, drawn as its side view (a triangle)"
+      ],
+      [
+        "tank",
+        "vertex",
+        "at the bottom"
+      ],
+      [
+        "tank",
+        "top",
+        "a circle of radius 4 m, horizontal, at the top"
+      ],
+      [
+        "tank",
+        "height",
+        "10 m, from vertex to top"
+      ],
+      [
+        "water",
+        "depth",
+        "6 m, measured up from the vertex"
+      ],
+      [
+        "water surface",
+        "position",
+        "horizontal, inside the tank; its radius is an unknown, label it r"
+      ],
+      [
+        "water",
+        "flow",
+        "draining out through the bottom"
+      ]
+    ],
+    "P3": [
+      [
+        "ground",
+        "shape",
+        "a flat horizontal line"
+      ],
+      [
+        "pole A",
+        "stands",
+        "upright on the ground, 20 ft tall"
+      ],
+      [
+        "pole B",
+        "stands",
+        "upright on the ground, 10 ft tall"
+      ],
+      [
+        "pole A to pole B",
+        "distance",
+        "30 ft along the ground"
+      ],
+      [
+        "stake",
+        "position",
+        "on the ground between the poles, at an unknown distance x from pole A"
+      ],
+      [
+        "wire",
+        "shape",
+        "two straight segments: top of pole A to the stake, and the stake to the top of pole B"
+      ]
+    ],
+    "P4": [
+      [
+        "trough end",
+        "shape",
+        "isosceles triangle"
+      ],
+      [
+        "trough end",
+        "vertex",
+        "at the bottom"
+      ],
+      [
+        "trough end",
+        "top side",
+        "6 m wide, horizontal, at the top"
+      ],
+      [
+        "trough end",
+        "height",
+        "4 m, from the top side down to the vertex"
+      ],
+      [
+        "water surface",
+        "position",
+        "level with the top side (the trough is full)"
+      ],
+      [
+        "depth",
+        "measured",
+        "downward from the water surface"
+      ],
+      [
+        "trough",
+        "length",
+        "12 m, perpendicular to the end shown"
+      ]
+    ],
+    "P5": [
+      [
+        "wall",
+        "shape",
+        "vertical line"
+      ],
+      [
+        "ground",
+        "shape",
+        "horizontal line, meeting the wall at a right angle"
+      ],
+      [
+        "ladder",
+        "shape",
+        "straight segment, 10 ft long"
+      ],
+      [
+        "ladder",
+        "top end",
+        "touches the wall"
+      ],
+      [
+        "ladder",
+        "bottom end",
+        "on the ground, 5 ft from the wall"
+      ],
+      [
+        "ladder top",
+        "moves",
+        "down the wall"
+      ],
+      [
+        "ladder bottom",
+        "moves",
+        "away from the wall along the ground"
+      ],
+      [
+        "unknowns",
+        "labels",
+        "x for the bottom's distance from the wall, y for the top's height"
+      ]
+    ]
+  },
+  "placebo": [
+    {
+      "id": "pl_primes",
+      "name": "Prime numbers",
+      "text": "A prime number has exactly two positive divisors, one and itself; there are infinitely many primes."
+    },
+    {
+      "id": "pl_log",
+      "name": "Logarithm of a product",
+      "text": "The logarithm of a product equals the sum of the logarithms of its factors, in any base."
+    },
+    {
+      "id": "pl_matrix",
+      "name": "Matrix multiplication",
+      "text": "Two matrices can be multiplied only when the first has as many columns as the second has rows; the order of the factors matters."
+    },
+    {
+      "id": "pl_independent",
+      "name": "Independent events",
+      "text": "For independent events, the probability that both happen is the product of their separate probabilities."
+    },
+    {
+      "id": "pl_arith_series",
+      "name": "Arithmetic series",
+      "text": "The sum of an arithmetic sequence equals the number of terms times the average of the first and last terms."
+    },
+    {
+      "id": "pl_euler",
+      "name": "Euler's polyhedron formula",
+      "text": "For a convex polyhedron, the number of vertices minus edges plus faces is always two."
+    },
+    {
+      "id": "pl_modular",
+      "name": "Modular arithmetic",
+      "text": "Two integers are congruent modulo n when they leave the same remainder after division by n."
+    },
+    {
+      "id": "pl_binomial",
+      "name": "Binomial coefficient",
+      "text": "The binomial coefficient counts the ways to choose k items from n when order does not matter."
+    },
+    {
+      "id": "pl_median",
+      "name": "Median",
+      "text": "The median of a list of numbers is the middle value once they are sorted; it is less affected by extreme values than the mean."
+    },
+    {
+      "id": "pl_complex",
+      "name": "Complex numbers",
+      "text": "A complex number has a real part and an imaginary part; multiplying by i rotates it by a quarter turn."
+    },
+    {
+      "id": "pl_gcd",
+      "name": "Greatest common divisor",
+      "text": "The greatest common divisor of two integers can be found by repeatedly replacing the larger by its remainder on division by the smaller."
+    },
+    {
+      "id": "pl_exponent",
+      "name": "Exponent laws",
+      "text": "Powers with the same base are multiplied by adding their exponents."
+    },
+    {
+      "id": "pl_sets",
+      "name": "Union of sets",
+      "text": "The union of two sets contains every element that is in at least one of them."
+    },
+    {
+      "id": "pl_fib",
+      "name": "Fibonacci sequence",
+      "text": "In the Fibonacci sequence each term is the sum of the two terms before it, and the ratio of neighbouring terms approaches the golden ratio."
+    },
+    {
+      "id": "pl_variance",
+      "name": "Variance",
+      "text": "The variance of a data set is the average squared distance of the values from their mean; its square root is the standard deviation."
+    },
+    {
+      "id": "pl_graph_degree",
+      "name": "Degrees in a graph",
+      "text": "In any network of points and links, the degrees of all the points add up to twice the number of links."
+    },
+    {
+      "id": "pl_irrational",
+      "name": "Irrational numbers",
+      "text": "An irrational number cannot be written as a fraction of two integers, and its decimal expansion never ends or repeats."
+    },
+    {
+      "id": "pl_function_inverse",
+      "name": "Inverse function",
+      "text": "A function has an inverse only if it never gives the same output for two different inputs."
+    },
+    {
+      "id": "pl_geometric_series",
+      "name": "Geometric series",
+      "text": "An infinite geometric series has a finite sum only when the common ratio lies strictly between minus one and one."
+    },
+    {
+      "id": "pl_permutation",
+      "name": "Permutations",
+      "text": "The number of ways to arrange distinct objects in a row is the product of all whole numbers from one up to the number of objects."
+    },
+    {
+      "id": "pl_divisibility",
+      "name": "Divisibility by three",
+      "text": "A whole number is divisible by three exactly when the sum of its digits is divisible by three."
+    }
+  ]
+}
